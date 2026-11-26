@@ -1,0 +1,458 @@
+{
+ "format": "mmc",
+ "version": 1,
+ "id": "tieng-anh-6-global-success-unit-4",
+ "name": {
+  "vi": "Tiếng Anh 6 Global Success (Unit 4)",
+  "en": "English 6 Global Success (Unit 4)"
+ },
+ "icon": "📗",
+ "units": [
+  {
+   "title": "Unit 4: My Neighbourhood – Phần 1/6",
+   "icon": "🏘️",
+   "words": [
+    {
+     "word": "neighbourhood",
+     "ipa": "/ˈneɪ.bə.hʊd/",
+     "pos": "n",
+     "meaning": "khu dân cư, khu phố",
+     "example": "There is a small park in my neighbourhood.",
+     "example_vi": "Có một công viên nhỏ trong khu phố của tôi.",
+     "icon": "🏘️",
+     "image": ""
+    },
+    {
+     "word": "direction",
+     "ipa": "/dəˈrek.ʃən/",
+     "pos": "n",
+     "meaning": "phương hướng, sự chỉ đường",
+     "example": "Excuse me, can you give me a direction to the post office?",
+     "example_vi": "Xin lỗi, bạn có thể chỉ đường cho tôi đến bưu điện không?",
+     "icon": "🧭",
+     "image": ""
+    },
+    {
+     "word": "cross the road",
+     "ipa": "/krɒs ðə rəʊd/",
+     "pos": "v",
+     "meaning": "băng qua đường",
+     "example": "Look left and right before you cross the road.",
+     "example_vi": "Hãy nhìn trái và phải trước khi băng qua đường.",
+     "icon": "🚸",
+     "image": ""
+    },
+    {
+     "word": "turn left",
+     "ipa": "/tɜːn left/",
+     "pos": "v",
+     "meaning": "rẽ trái",
+     "example": "Go to the end of the street and turn left.",
+     "example_vi": "Đi đến cuối phố rồi rẽ trái.",
+     "icon": "⬅️",
+     "image": ""
+    },
+    {
+     "word": "turn right",
+     "ipa": "/tɜːn raɪt/",
+     "pos": "v",
+     "meaning": "rẽ phải",
+     "example": "Turn right at the traffic lights, and the bank is there.",
+     "example_vi": "Rẽ phải ở đèn giao thông, ngân hàng ở ngay đó.",
+     "icon": "➡️",
+     "image": ""
+    },
+    {
+     "word": "go straight",
+     "ipa": "/ɡəʊ streɪt/",
+     "pos": "v",
+     "meaning": "đi thẳng",
+     "example": "Go straight on and you will see the library.",
+     "example_vi": "Đi thẳng tiếp và bạn sẽ thấy thư viện.",
+     "icon": "⬆️",
+     "image": ""
+    },
+    {
+     "word": "suggestion",
+     "ipa": "/səˈdʒes.tʃən/",
+     "pos": "n",
+     "meaning": "lời gợi ý, đề xuất",
+     "example": "Mai made a suggestion to visit the museum on Sunday.",
+     "example_vi": "Mai đưa ra gợi ý đi thăm bảo tàng vào Chủ nhật.",
+     "icon": "💡",
+     "image": ""
+    }
+   ]
+  },
+  {
+   "title": "Unit 4: My Neighbourhood – Phần 2/6",
+   "icon": "🏘️",
+   "words": [
+    {
+     "word": "square",
+     "ipa": "/skweə(r)/",
+     "pos": "n",
+     "meaning": "quảng trường",
+     "example": "People fly kites in the square in the evening.",
+     "example_vi": "Mọi người thả diều ở quảng trường vào buổi tối.",
+     "icon": "⛲",
+     "image": ""
+    },
+    {
+     "word": "art gallery",
+     "ipa": "/ˈɑːt ˌɡæl.ər.i/",
+     "pos": "n",
+     "meaning": "phòng trưng bày tranh",
+     "example": "The art gallery has many paintings by young artists.",
+     "example_vi": "Phòng trưng bày tranh có nhiều bức vẽ của các họa sĩ trẻ.",
+     "icon": "🖼️",
+     "image": ""
+    },
+    {
+     "word": "cathedral",
+     "ipa": "/kəˈθiː.drəl/",
+     "pos": "n",
+     "meaning": "nhà thờ lớn",
+     "example": "The old cathedral in the city centre has two tall towers.",
+     "example_vi": "Nhà thờ lớn cổ ở trung tâm thành phố có hai ngọn tháp cao.",
+     "icon": "⛪",
+     "image": ""
+    },
+    {
+     "word": "temple",
+     "ipa": "/ˈtem.pəl/",
+     "pos": "n",
+     "meaning": "đền, chùa",
+     "example": "My grandma goes to the temple on the first day of the month.",
+     "example_vi": "Bà tôi đi chùa vào ngày mùng một hằng tháng.",
+     "icon": "🛕",
+     "image": ""
+    },
+    {
+     "word": "railway station",
+     "ipa": "/ˈreɪl.weɪ ˌsteɪ.ʃən/",
+     "pos": "n",
+     "meaning": "ga tàu hỏa",
+     "example": "The train leaves the railway station at seven o'clock.",
+     "example_vi": "Tàu rời ga tàu hỏa lúc bảy giờ.",
+     "icon": "🚉",
+     "image": ""
+    },
+    {
+     "word": "crowded",
+     "ipa": "/ˈkraʊ.dɪd/",
+     "pos": "adj",
+     "meaning": "đông đúc",
+     "example": "The beach is very crowded in summer.",
+     "example_vi": "Bãi biển rất đông đúc vào mùa hè.",
+     "icon": "👥",
+     "image": ""
+    },
+    {
+     "word": "peaceful",
+     "ipa": "/ˈpiːs.fəl/",
+     "pos": "adj",
+     "meaning": "yên bình",
+     "example": "It is peaceful here because there are no cars.",
+     "example_vi": "Ở đây yên bình vì không có xe cộ.",
+     "icon": "🕊️",
+     "image": ""
+    }
+   ]
+  },
+  {
+   "title": "Unit 4: My Neighbourhood – Phần 3/6",
+   "icon": "🏘️",
+   "words": [
+    {
+     "word": "modern",
+     "ipa": "/ˈmɒd.ən/",
+     "pos": "adj",
+     "meaning": "hiện đại",
+     "example": "Our town has a modern hospital now.",
+     "example_vi": "Thị trấn của chúng tôi giờ có một bệnh viện hiện đại.",
+     "icon": "🏙️",
+     "image": ""
+    },
+    {
+     "word": "busy",
+     "ipa": "/ˈbɪz.i/",
+     "pos": "adj",
+     "meaning": "nhộn nhịp, bận rộn",
+     "example": "The market is busy in the morning.",
+     "example_vi": "Khu chợ nhộn nhịp vào buổi sáng.",
+     "icon": "🚦",
+     "image": ""
+    },
+    {
+     "word": "boring",
+     "ipa": "/ˈbɔː.rɪŋ/",
+     "pos": "adj",
+     "meaning": "nhàm chán",
+     "example": "Living here is boring because there is nothing to do.",
+     "example_vi": "Sống ở đây nhàm chán vì chẳng có gì để làm.",
+     "icon": "🥱",
+     "image": ""
+    },
+    {
+     "word": "convenient",
+     "ipa": "/kənˈviː.ni.ənt/",
+     "pos": "adj",
+     "meaning": "tiện lợi",
+     "example": "It is convenient to live near a bus stop.",
+     "example_vi": "Sống gần trạm xe buýt thì rất tiện lợi.",
+     "icon": "👍",
+     "image": ""
+    },
+    {
+     "word": "expensive",
+     "ipa": "/ɪkˈspen.sɪv/",
+     "pos": "adj",
+     "meaning": "đắt",
+     "example": "Houses in the city centre are very expensive.",
+     "example_vi": "Nhà ở trung tâm thành phố rất đắt.",
+     "icon": "💰",
+     "image": ""
+    },
+    {
+     "word": "comparative",
+     "ipa": "/kəmˈpær.ə.tɪv/",
+     "pos": "n, adj",
+     "meaning": "(dạng) so sánh hơn",
+     "example": "\"Bigger\" is the comparative form of \"big\".",
+     "example_vi": "\"Bigger\" là dạng so sánh hơn của \"big\".",
+     "icon": "⚖️",
+     "image": ""
+    },
+    {
+     "word": "noisy",
+     "ipa": "/ˈnɔɪ.zi/",
+     "pos": "adj",
+     "meaning": "ồn ào",
+     "example": "My street is noisy because of the traffic.",
+     "example_vi": "Con phố của tôi ồn ào vì xe cộ.",
+     "icon": "🔊",
+     "image": ""
+    }
+   ]
+  },
+  {
+   "title": "Unit 4: My Neighbourhood – Phần 4/6",
+   "icon": "🏘️",
+   "words": [
+    {
+     "word": "clean",
+     "ipa": "/kliːn/",
+     "pos": "adj",
+     "meaning": "sạch sẽ",
+     "example": "We keep our neighbourhood clean by picking up rubbish.",
+     "example_vi": "Chúng tôi giữ khu phố sạch sẽ bằng cách nhặt rác.",
+     "icon": "🧹",
+     "image": ""
+    },
+    {
+     "word": "cheap",
+     "ipa": "/tʃiːp/",
+     "pos": "adj",
+     "meaning": "rẻ",
+     "example": "The food at this stall is cheap and tasty.",
+     "example_vi": "Đồ ăn ở quầy này rẻ và ngon.",
+     "icon": "🏷️",
+     "image": ""
+    },
+    {
+     "word": "friendly",
+     "ipa": "/ˈfrend.li/",
+     "pos": "adj",
+     "meaning": "thân thiện",
+     "example": "The shopkeeper is friendly and always smiles.",
+     "example_vi": "Bác chủ cửa hàng thân thiện và luôn mỉm cười.",
+     "icon": "😊",
+     "image": ""
+    },
+    {
+     "word": "suburb",
+     "ipa": "/ˈsʌb.ɜːb/",
+     "pos": "n",
+     "meaning": "vùng ngoại ô",
+     "example": "They moved to a quiet suburb outside Hai Phong.",
+     "example_vi": "Họ chuyển đến một vùng ngoại ô yên tĩnh bên ngoài Hải Phòng.",
+     "icon": "🏡",
+     "image": ""
+    },
+    {
+     "word": "outdoor",
+     "ipa": "/ˈaʊt.dɔː(r)/",
+     "pos": "adj",
+     "meaning": "ngoài trời",
+     "example": "Our school has an outdoor sports field.",
+     "example_vi": "Trường chúng tôi có một sân thể thao ngoài trời.",
+     "icon": "🌳",
+     "image": ""
+    },
+    {
+     "word": "market",
+     "ipa": "/ˈmɑː.kɪt/",
+     "pos": "n",
+     "meaning": "chợ",
+     "example": "We buy fresh fish at the market.",
+     "example_vi": "Chúng tôi mua cá tươi ở chợ.",
+     "icon": "🛒",
+     "image": ""
+    },
+    {
+     "word": "restaurant",
+     "ipa": "/ˈres.trɒnt/",
+     "pos": "n",
+     "meaning": "nhà hàng",
+     "example": "Let's have dinner at the new restaurant tonight.",
+     "example_vi": "Tối nay mình đi ăn tối ở nhà hàng mới nhé.",
+     "icon": "🍽️",
+     "image": ""
+    }
+   ]
+  },
+  {
+   "title": "Unit 4: My Neighbourhood – Phần 5/6",
+   "icon": "🏘️",
+   "words": [
+    {
+     "word": "traffic",
+     "ipa": "/ˈtræf.ɪk/",
+     "pos": "n",
+     "meaning": "giao thông, xe cộ",
+     "example": "There is a lot of traffic at eight in the morning.",
+     "example_vi": "Có rất nhiều xe cộ lúc tám giờ sáng.",
+     "icon": "🚗",
+     "image": ""
+    },
+    {
+     "word": "factory",
+     "ipa": "/ˈfæk.tər.i/",
+     "pos": "n",
+     "meaning": "nhà máy",
+     "example": "This factory makes shoes and bags.",
+     "example_vi": "Nhà máy này sản xuất giày và túi.",
+     "icon": "🏭",
+     "image": ""
+    },
+    {
+     "word": "building",
+     "ipa": "/ˈbɪl.dɪŋ/",
+     "pos": "n",
+     "meaning": "tòa nhà",
+     "example": "My aunt lives on the tenth floor of that building.",
+     "example_vi": "Dì tôi sống ở tầng mười của tòa nhà đó.",
+     "icon": "🏢",
+     "image": ""
+    },
+    {
+     "word": "park",
+     "ipa": "/pɑːk/",
+     "pos": "n",
+     "meaning": "công viên",
+     "example": "I ride my bike in the park on Saturdays.",
+     "example_vi": "Tôi đạp xe trong công viên vào các ngày thứ Bảy.",
+     "icon": "🌲",
+     "image": ""
+    },
+    {
+     "word": "countryside",
+     "ipa": "/ˈkʌn.tri.saɪd/",
+     "pos": "n",
+     "meaning": "vùng nông thôn",
+     "example": "The air in the countryside is fresh.",
+     "example_vi": "Không khí ở vùng nông thôn trong lành.",
+     "icon": "🌾",
+     "image": ""
+    },
+    {
+     "word": "delicious",
+     "ipa": "/dɪˈlɪʃ.əs/",
+     "pos": "adj",
+     "meaning": "ngon",
+     "example": "Mum's noodle soup is delicious.",
+     "example_vi": "Món bún nước của mẹ rất ngon.",
+     "icon": "😋",
+     "image": ""
+    },
+    {
+     "word": "seafood",
+     "ipa": "/ˈsiː.fuːd/",
+     "pos": "n",
+     "meaning": "hải sản",
+     "example": "Hai Phong is famous for its seafood.",
+     "example_vi": "Hải Phòng nổi tiếng với hải sản.",
+     "icon": "🦐",
+     "image": ""
+    }
+   ]
+  },
+  {
+   "title": "Unit 4: My Neighbourhood – Phần 6/6",
+   "icon": "🏘️",
+   "words": [
+    {
+     "word": "helpful",
+     "ipa": "/ˈhelp.fəl/",
+     "pos": "adj",
+     "meaning": "hay giúp đỡ, hữu ích",
+     "example": "The librarian is very helpful when I look for books.",
+     "example_vi": "Cô thủ thư rất hay giúp đỡ khi tôi tìm sách.",
+     "icon": "🤝",
+     "image": ""
+    },
+    {
+     "word": "beautiful",
+     "ipa": "/ˈbjuː.tɪ.fəl/",
+     "pos": "adj",
+     "meaning": "đẹp",
+     "example": "There is a beautiful lake near my house.",
+     "example_vi": "Có một hồ nước đẹp gần nhà tôi.",
+     "icon": "🌸",
+     "image": ""
+    },
+    {
+     "word": "quiet",
+     "ipa": "/ˈkwaɪ.ət/",
+     "pos": "adj",
+     "meaning": "yên tĩnh",
+     "example": "Please be quiet in the library.",
+     "example_vi": "Hãy giữ yên tĩnh trong thư viện.",
+     "icon": "🤫",
+     "image": ""
+    },
+    {
+     "word": "narrow",
+     "ipa": "/ˈnær.əʊ/",
+     "pos": "adj",
+     "meaning": "hẹp",
+     "example": "The lane to my house is narrow, so cars can't go in.",
+     "example_vi": "Con ngõ vào nhà tôi hẹp nên ô tô không vào được.",
+     "icon": "↔️",
+     "image": ""
+    },
+    {
+     "word": "tourist",
+     "ipa": "/ˈtʊə.rɪst/",
+     "pos": "n",
+     "meaning": "khách du lịch",
+     "example": "A tourist asked me the way to the old town.",
+     "example_vi": "Một khách du lịch hỏi tôi đường đến phố cổ.",
+     "icon": "🧳",
+     "image": ""
+    },
+    {
+     "word": "community",
+     "ipa": "/kəˈmjuː.nə.ti/",
+     "pos": "n",
+     "meaning": "cộng đồng",
+     "example": "Everyone in our community helps clean the streets.",
+     "example_vi": "Mọi người trong cộng đồng chúng tôi cùng giúp dọn dẹp đường phố.",
+     "icon": "🫂",
+     "image": ""
+    }
+   ]
+  }
+ ]
+}
