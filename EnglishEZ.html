@@ -984,6 +984,12 @@ function bump(kind, n = 1){
   store(DKEY, DAY);
 }
 function today(){ return DAY[dayKey()] || {learn:0, review:0}; }
+// Giới hạn ôn tập: tối đa 100 từ/câu/động từ mỗi ngày (cộng chung từ vựng + ngữ pháp + động từ).
+const REVIEW_CAP = 100;
+function reviewedToday(){ return today().rwords || 0; }
+function reviewLeft(){ return Math.max(0, REVIEW_CAP - reviewedToday()); }
+function capMsg(){ return bi(`🎯 Hôm nay đã ôn đủ ${REVIEW_CAP} từ — đạt giới hạn rồi! Mai quay lại học tiếp nhé.`, `🎯 You've reviewed ${REVIEW_CAP} words today — daily limit reached! Come back tomorrow.`); }
+function capBlocked(){ if(reviewLeft() > 0) return false; toast(capMsg()); return true; }
 function streak(){
   const d = new Date();
   const act = k => DAY[k] && ((DAY[k].learn || 0) + (DAY[k].review || 0) + (DAY[k].vlearn || 0) + (DAY[k].vreview || 0)) > 0;
@@ -1155,7 +1161,9 @@ function srsPanel(L, unit, startFn, emptyMsg, sub){
       </div>
       <div class="labs">${[1,2,3,4,5].map(b => `<div class="lab">${b}</div>`).join('')}</div>
       <p class="due">${esc(t('due_now'))} <b>${due}</b> ${esc(unit)}</p>
-      <button class="cta" ${due ? '' : 'disabled'} onclick="${startFn}()">${esc(t('review_now'))}</button>
+      <p class="tag center" style="margin:-6px 0 10px">${esc(bi('Đã ôn hôm nay','Reviewed today'))}: <b>${reviewedToday()}/${REVIEW_CAP}</b></p>
+      ${reviewLeft() ? `<button class="cta" ${due ? '' : 'disabled'} onclick="${startFn}()">${esc(t('review_now'))}</button>`
+        : `<p class="qtoday" style="justify-content:center;text-align:center">${esc(capMsg())}</p><button class="cta" disabled>${esc(t('review_now'))}</button>`}
       ${L.length ? '' : `<p class="tag center">${esc(emptyMsg)}</p>`}
     </div>`;
 }
@@ -1195,11 +1203,13 @@ function reviewView(){
     </div>` + srsPanel(learned(), t('words'), 'startReview', t('review_empty'), t('review_sub'));
 }
 function startReview(){
-  const list = learned().filter(isDue).sort((a,b) => P[a.k].next - P[b.k].next).slice(0, 20);
+  if(capBlocked()) return;
+  const list = learned().filter(isDue).sort((a,b) => P[a.k].next - P[b.k].next).slice(0, Math.min(20, reviewLeft()));
   if(list.length) startRide(t('review_title'), () => runQuiz(list, 'review_title', 'back_review', () => { S.rv = 'vocab'; go('review'); }, 'review'), true);
 }
 function startGReview(){
-  const list = gLearned().filter(isDue).sort((a,b) => P[a.k].next - P[b.k].next).slice(0, 20);
+  if(capBlocked()) return;
+  const list = gLearned().filter(isDue).sort((a,b) => P[a.k].next - P[b.k].next).slice(0, Math.min(20, reviewLeft()));
   if(list.length) startRide(bi('Ôn ngữ pháp','Grammar review'), () => runQuiz(list, bi('Ôn ngữ pháp','Grammar review'), 'back_grammar', () => { S.rv = 'grammar'; go('review'); }, 'greview'), true);
 }
 
@@ -1767,7 +1777,9 @@ function next(){
 function commit(){
   if(!Q || Q.committed || (Q.mode !== 'review' && Q.mode !== 'greview' && Q.mode !== 'vreview')) return;
   Q.committed = true;
-  Q.words.forEach(wd => { if(wd.k in Q.res) applyAnswer(wd, Q.res[wd.k]); });
+  let n = 0;
+  Q.words.forEach(wd => { if(wd.k in Q.res){ applyAnswer(wd, Q.res[wd.k]); n++; } });
+  if(n) bump('rwords', n);
 }
 // Hoàn thành bài học: mọi câu đã được trả lời đúng, lúc này mới lưu từ vào Sổ tay (cấp 1).
 function saveLearned(){
@@ -1804,6 +1816,7 @@ function finish(){
       <p class="sub">${esc(t('first', Q.ok, Q.first, pct))}</p>
       ${fresh ? `<p class="qtoday" style="justify-content:center">🎉 ${esc(bi(`Hoàn thành nhiệm vụ hôm nay! +${money(DAILY_REWARD)} đã vào quỹ.`, `Today's quests done! +${money(DAILY_REWARD)} went into your fund.`))}</p>
         <button class="cta orange" onclick="go('quest')">${esc(bi('Xem nhiệm vụ','See quests'))}</button>` : ''}
+      ${(Q.mode === 'review' || Q.mode === 'greview' || Q.mode === 'vreview') && !reviewLeft() ? `<p class="qtoday" style="justify-content:center;text-align:center">${esc(capMsg())}</p>` : ''}
       <button class="cta" onclick="endSession()">${esc(t(Q.backKey))}</button>
     </div>`;
 }
@@ -2019,7 +2032,7 @@ function questState(){
   const list = [
     {id:'learn', icon:'📚', tab:'new', name: bi('Học 1 bài từ mới', 'Learn 1 new lesson'), cur: anyNew ? (d.lessons || 0) : 1, goal:1},
     {id:'review', icon:'🔁', tab:'review', rv:'vocab', name: bi('Hoàn thành 1 lượt ôn từ vựng', 'Finish 1 vocabulary review'),
-      cur: (d.rsess || 0) || (nothingDue ? 1 : 0), goal:1, note: !d.rsess && nothingDue ? bi('Hôm nay không có từ đến hạn ôn', 'No words due today') : ''},
+      cur: (d.rsess || 0) || (nothingDue || !reviewLeft() ? 1 : 0), goal:1, note: !d.rsess && nothingDue ? bi('Hôm nay không có từ đến hạn ôn', 'No words due today') : !d.rsess && !reviewLeft() ? bi('Đã đạt giới hạn ôn 100 từ hôm nay', 'Daily review limit reached') : ''},
     {id:'grammar', icon:'✍️', name: bi('Học hoặc ôn 1 bài ngữ pháp', 'Learn or review 1 grammar lesson'), cur: d.gsess || 0, goal:1}
   ];
   list.forEach(q => q.ok = q.cur >= q.goal);
@@ -2973,7 +2986,8 @@ function vtRows(){
 
 /* ---------- Tab Ôn tập → Ôn động từ ---------- */
 function startVReview(){
-  const list = vLearned().filter(isDue).sort((a, b) => P[a.k].next - P[b.k].next).slice(0, 20);
+  if(capBlocked()) return;
+  const list = vLearned().filter(isDue).sort((a, b) => P[a.k].next - P[b.k].next).slice(0, Math.min(20, reviewLeft()));
   if(list.length) startRide(bi('Ôn động từ', 'Verb review'), () => runQuiz(list, bi('Ôn động từ', 'Verb review'), 'back_verbs', () => { S.rv = 'verb'; go('review'); }, 'vreview'), true);
 }
 
