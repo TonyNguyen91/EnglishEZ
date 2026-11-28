@@ -2032,8 +2032,7 @@ function questState(){
   const list = [
     {id:'learn', icon:'📚', tab:'new', name: bi('Học 1 bài từ mới', 'Learn 1 new lesson'), cur: anyNew ? (d.lessons || 0) : 1, goal:1},
     {id:'review', icon:'🔁', tab:'review', rv:'vocab', name: bi('Hoàn thành 1 lượt ôn từ vựng', 'Finish 1 vocabulary review'),
-      cur: (d.rsess || 0) || (nothingDue || !reviewLeft() ? 1 : 0), goal:1, note: !d.rsess && nothingDue ? bi('Hôm nay không có từ đến hạn ôn', 'No words due today') : !d.rsess && !reviewLeft() ? bi('Đã đạt giới hạn ôn 100 từ hôm nay', 'Daily review limit reached') : ''},
-    {id:'grammar', icon:'✍️', name: bi('Học hoặc ôn 1 bài ngữ pháp', 'Learn or review 1 grammar lesson'), cur: d.gsess || 0, goal:1}
+      cur: (d.rsess || 0) || (nothingDue || !reviewLeft() ? 1 : 0), goal:1, note: !d.rsess && nothingDue ? bi('Hôm nay không có từ đến hạn ôn', 'No words due today') : !d.rsess && !reviewLeft() ? bi('Đã đạt giới hạn ôn 100 từ hôm nay', 'Daily review limit reached') : ''}
   ];
   list.forEach(q => q.ok = q.cur >= q.goal);
   return {list, n: list.filter(q => q.ok).length, all: list.every(q => q.ok)};
@@ -2142,10 +2141,6 @@ function withdraw(){
 function questGo(id){
   const q = questState().list.find(x => x.id === id);
   if(!q || q.ok) return;
-  if(q.id === 'grammar'){
-    if(gLearned().some(isDue)){ S.rv = 'grammar'; go('review'); } else { S.nv = 'grammar'; go('new'); }
-    return;
-  }
   if(q.rv) S.rv = q.rv;
   if(q.tab === 'new') S.nv = 'vocab';
   go(q.tab);
