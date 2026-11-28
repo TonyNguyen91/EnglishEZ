@@ -1780,6 +1780,7 @@ function commit(){
   let n = 0;
   Q.words.forEach(wd => { if(wd.k in Q.res){ applyAnswer(wd, Q.res[wd.k]); n++; } });
   if(n) bump('rwords', n);
+  if(n && Q.mode === 'review') bump('rvocab', n);   // riêng từ vựng, cho nhiệm vụ ôn 40 từ
 }
 // Hoàn thành bài học: mọi câu đã được trả lời đúng, lúc này mới lưu từ vào Sổ tay (cấp 1).
 function saveLearned(){
@@ -2013,6 +2014,7 @@ function closeSheet(){ document.getElementById('sheet').classList.remove('open')
      fund:number, log:[{ts, day, amt, kind, vi, en}], pen:{ "YYYY-MM-DD": amt }, checked:"YYYY-MM-DD" } */
 const RKEY = 'mochi-vi-rewards', DAD = 'bố mẹ', KID = 'bé', DAD_PIN = '123456', DAILY_REWARD = 10000;
 const STREAK_LOSS = 50000, IDLE_FINE = 5000;
+const NEW_GOAL = 10, REVIEW_GOAL = 40;   // nhiệm vụ ngày: học 10 từ mới, ôn tối thiểu 40 từ vựng
 const MILESTONES = [
   {n:10, amt:200000, icon:'🔥', vi:'10 ngày liên tiếp', en:'10-day streak'},
   {n:30, amt:500000, icon:'🌙', vi:'1 tháng liên tiếp', en:'1-month streak'},
@@ -2029,10 +2031,14 @@ function questState(){
   const d = today(), L = learned(), eod = new Date(); eod.setHours(23, 59, 59, 999);
   const anyNew = ALL.some(wd => !wd.custom && !P[wd.k]);
   const nothingDue = L.length > 0 && !L.some(wd => P[wd.k].next <= eod.getTime());
+  const dueNow = L.filter(wd => P[wd.k].next <= eod.getTime()).length;
+  const nNew = (d.learn || 0) + (d.vlearn || 0), nRev = d.rvocab || 0;
   const list = [
-    {id:'learn', icon:'📚', tab:'new', name: bi('Học 1 bài từ mới', 'Learn 1 new lesson'), cur: anyNew ? (d.lessons || 0) : 1, goal:1},
-    {id:'review', icon:'🔁', tab:'review', rv:'vocab', name: bi('Hoàn thành 1 lượt ôn từ vựng', 'Finish 1 vocabulary review'),
-      cur: (d.rsess || 0) || (nothingDue || !reviewLeft() ? 1 : 0), goal:1, note: !d.rsess && nothingDue ? bi('Hôm nay không có từ đến hạn ôn', 'No words due today') : !d.rsess && !reviewLeft() ? bi('Đã đạt giới hạn ôn 100 từ hôm nay', 'Daily review limit reached') : ''}
+    {id:'learn', icon:'📚', tab:'new', name: bi(`Học ${NEW_GOAL} từ mới`, `Learn ${NEW_GOAL} new words`),
+      cur: anyNew ? nNew : NEW_GOAL, goal:NEW_GOAL, note: !anyNew && nNew < NEW_GOAL ? bi('Đã học hết từ mới hiện có', 'No new words left') : ''},
+    {id:'review', icon:'🔁', tab:'review', rv:'vocab', name: bi(`Ôn tập ít nhất ${REVIEW_GOAL} từ vựng`, `Review at least ${REVIEW_GOAL} words`),
+      cur: (nothingDue || dueNow === 0 || !reviewLeft()) ? Math.max(nRev, REVIEW_GOAL) : nRev, goal:REVIEW_GOAL,
+      note: nRev < REVIEW_GOAL && (nothingDue || dueNow === 0) ? bi('Hôm nay đã hết từ đến hạn ôn', 'No more words due today') : nRev < REVIEW_GOAL && !reviewLeft() ? bi('Đã đạt giới hạn ôn 100 từ hôm nay', 'Daily review limit reached') : ''}
   ];
   list.forEach(q => q.ok = q.cur >= q.goal);
   return {list, n: list.filter(q => q.ok).length, all: list.every(q => q.ok)};
