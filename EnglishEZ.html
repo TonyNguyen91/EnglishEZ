@@ -435,8 +435,12 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 #wpop .wchip.on::before{content:'✓ ';color:var(--main)}
 #wpop .wgdef{font-size:13.5px;color:var(--muted);margin-top:7px;line-height:1.4;overflow-wrap:anywhere}
 #wpop .wgdef em{display:block;color:var(--ink);font-style:normal;margin-top:2px}
-#wpop .wsave{position:sticky;bottom:calc(-22px - env(safe-area-inset-bottom));background:var(--card);padding:10px 0 4px;margin-top:6px;border-top:1px dashed var(--chip)}
-#wpop .wsave .wvin{font-size:17px;margin-bottom:8px}
+#wpop .wgsave{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
+#wpop .wgsave input{flex:1 1 180px;min-width:0;font-size:16px;margin:0}
+#wpop .wgsave .mini{white-space:nowrap}
+#wpop .wgok{font-size:13px;font-weight:700;color:var(--dark);margin-top:8px}
+#wpop .wgrp.saved{border-color:var(--main)}
+#wpop .wall{margin:12px 0 4px;width:100%}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ---------- Nhiệm vụ và quỹ thưởng ---------- */
@@ -720,7 +724,7 @@ function rebuildModules(){
 }
 let ALL = [];
 function mkCustom(c){
-  const o = {w:c.w, vi:c.vi, icon:'📌', custom:true, m:MODULES[0], k:'custom:'+c.w};
+  const o = {w:c.w, vi:c.vi, icon:'📌', custom:true, m:MODULES[0], k:'custom:'+c.w+(c.p?'#'+c.p:'')};
   ['ipa','pos','ex','exVi'].forEach(f => { if(c[f]) o[f] = c[f]; });
   return o;
 }
@@ -1564,7 +1568,7 @@ function wpAdd(){
   if(!wd){
     if(!WP.d) return;
     const d = WP.d, w = d.word, ctxOk = WP.ctx && reW(w).test(WP.ctx);
-    let c = CUSTOM.find(x => x.w.toLowerCase() === w.toLowerCase());
+    let c = CUSTOM.find(x => !x.p && x.w.toLowerCase() === w.toLowerCase());
     if(!c){
       c = {w, vi: d.vi, ipa: d.ipa || '', pos: d.pos || ''};
       if(d.ex && reW(w).test(d.ex)){ c.ex = d.ex; c.exVi = d.exVi || ''; }
@@ -1668,17 +1672,18 @@ async function wpOnline(){
   if(!web){ WP.ws = 'err'; renderWP(); return; }
   WP.web = web; WP.ws = 'web';
   // Chọn sẵn nghĩa phổ biến nhất của từ loại khớp với từ trong bài (nếu có), không thì của từ loại đầu tiên.
-  const want = WP.wd && WP.wd.pos ? WP.wd.pos.toLowerCase() : '';
-  const gi = Math.max(0, web.groups.findIndex(G => G.vi.length && (!want || want.includes(G.pos))));
-  WP.sel = web.groups[gi] && web.groups[gi].vi.length ? [gi + ':0'] : [];
-  WP.vin = null;
+  // Chọn sẵn nghĩa phổ biến nhất của mỗi từ loại; mỗi từ loại lưu thành một thẻ riêng trong Sổ tay.
+  WP.sel = web.groups.map((G, gi) => G.vi.length ? gi + ':0' : '').filter(Boolean);
+  WP.vin = {};
   renderWP();
 }
-function wpSelText(){
-  const web = WP.web, out = [];
-  WP.sel.forEach(k => { const [gi, ti] = k.split(':').map(Number), x = web.groups[gi] && web.groups[gi].vi[ti]; if(x && !out.includes(x.t)) out.push(x.t); });
+function wpSelText(gi){
+  const G = WP.web.groups[gi], out = [];
+  WP.sel.forEach(k => { const [g, ti] = k.split(':').map(Number), x = g === gi && G.vi[ti]; if(x && !out.includes(x.t)) out.push(x.t); });
   return out.join(', ');
 }
+const posKey = G => G.pos || 'other';
+function wpCust(G){ const w = WP.web.word.toLowerCase(); return CUSTOM.find(x => x.p === posKey(G) && x.w.toLowerCase() === w); }
 function wpWebHTML(){
   const noLocal = WP.st !== 'ok';
   const manual = noLocal ? `<div class="wman"><input id="wpman" lang="vi" placeholder="${esc(bi('Hoặc tự nhập nghĩa tiếng Việt…', 'Or type the Vietnamese meaning…'))}" autocomplete="off">
@@ -1692,65 +1697,66 @@ function wpWebHTML(){
       <button class="${WP.pf ? '' : 'on'}" onclick="wpPosF('')">${esc(bi('Tất cả', 'All'))} · ${web.groups.length}</button>
       ${web.groups.map(G => `<button class="${WP.pf === G.pos ? 'on' : ''}" data-p="${esc(G.pos)}" onclick="wpPosF(this.dataset.p)">${esc(posName(G.pos))}</button>`).join('')}
     </div>` : '';
-  const cust = CUSTOM.find(x => x.w.toLowerCase() === web.word.toLowerCase());
-  const vin = WP.vin != null ? WP.vin : wpSelText();
+  const vinOf = gi => WP.vin[gi] != null ? WP.vin[gi] : wpSelText(gi);
+  const nSel = web.groups.filter((G, gi) => vinOf(gi).trim()).length;
   return `
-    <div class="wsec">🌐 ${esc(bi('Từ điển trên mạng', 'Online dictionary'))} <small>${esc(bi('· chạm để chọn nghĩa muốn lưu', '· tap meanings to save'))}</small></div>
+    <div class="wsec">🌐 ${esc(bi('Từ điển trên mạng', 'Online dictionary'))} <small>${esc(bi('· chọn nghĩa, lưu riêng từng từ loại', '· pick meanings, save each part of speech'))}</small></div>
     ${filt}
-    ${show.map(([G, gi]) => `<div class="wgrp">
+    ${show.map(([G, gi]) => {
+      const c = wpCust(G), k = c && 'custom:' + c.w + '#' + c.p, lv = k && P[k] ? P[k].box : 0;
+      return `<div class="wgrp ${c ? 'saved' : ''}">
       <span class="wpos">${esc(posName(G.pos))}${SET.lang !== 'en' && G.pos ? ` <i>${esc(G.pos)}</i>` : ''}</span>
       ${G.vi.length ? `<div class="wchips">${G.vi.map((x, ti) => `<button class="wchip ${WP.sel.includes(gi + ':' + ti) ? 'on' : ''}" onclick="wpPick(${gi},${ti})"><span lang="vi">${esc(x.t)}</span>${x.rev ? `<small lang="en">${esc(x.rev)}</small>` : ''}</button>`).join('')}</div>` : ''}
       ${G.defs.slice(0, 2).map(d => `<div class="wgdef" lang="en">📖 ${esc(d.def)}${d.ex ? `<em>“${hl(d.ex, web.word)}”</em>` : ''}</div>`).join('')}
-    </div>`).join('')}
+      ${c ? `<div class="wgok">✓ ${esc(bi('Đã có trong Sổ tay', 'In notebook'))}${lv ? ' · ' + esc(bi('cấp ', 'level ')) + lv : ''}: <span lang="vi">${esc(c.vi)}</span></div>` : ''}
+      <div class="wgsave">
+        <input id="wpvi${gi}" lang="vi" value="${esc(vinOf(gi))}" oninput="WP.vin[${gi}]=this.value" placeholder="${esc(bi('Chọn nghĩa ở trên hoặc tự nhập…', 'Pick meanings above or type…'))}" autocomplete="off">
+        <button class="mini" onclick="wpWebSave([${gi}])">${c ? '🔄 ' + esc(bi('Cập nhật', 'Update')) : '➕ ' + esc(bi('Lưu ' + posName(G.pos), 'Save ' + posName(G.pos)))}</button>
+      </div>
+    </div>`; }).join('')}
+    ${nSel > 1 ? `<button class="cta wall" onclick="wpWebSave(null)">➕ ${esc(bi(`Lưu cả ${nSel} từ loại đã chọn (mỗi loại một thẻ)`, `Save all ${nSel} chosen parts of speech (one card each)`))}</button>` : ''}
     ${web.audio ? `<button class="btn ghost" style="margin-top:4px" data-src="${esc(web.audio)}" onclick="playUrl(this.dataset.src)">🗣️ ${esc(bi('Nghe giọng người thật', 'Hear a real voice'))}</button>` : ''}
-    <div class="wsave">
-      <label class="wweb" for="wpvi">✏️ ${esc(bi('Nghĩa sẽ lưu (dịch tự động – sửa lại nếu chưa đúng)', 'Meaning to save (automatic – edit if needed)'))}</label>
-      <input id="wpvi" class="wvin" lang="vi" value="${esc(vin)}" oninput="WP.vin=this.value" placeholder="${esc(bi('Chọn nghĩa ở trên hoặc tự nhập…', 'Pick meanings above or type…'))}" autocomplete="off">
-      <div class="wbtns"><button class="cta" onclick="wpWebSave()">${cust ? '🔄 ' + esc(bi('Cập nhật nghĩa trong Sổ tay', 'Update notebook meaning')) : '➕ ' + esc(bi(WP.st === 'ok' ? 'Lưu nghĩa đã chọn vào Sổ tay' : 'Thêm vào Sổ tay (cấp 1)', WP.st === 'ok' ? 'Save chosen meanings' : 'Add to notebook (level 1)'))}</button></div>
-    </div>`;
+    <p class="wsrc">${esc(bi('Nghĩa dịch tự động – sửa lại trong ô nếu chưa đúng trước khi lưu.', 'Automatic translation – edit the box before saving if needed.'))}</p>`;
 }
 function wpPick(gi, ti){
   if(!WP || !WP.web) return;
   const k = gi + ':' + ti, i = WP.sel.indexOf(k);
   if(i >= 0) WP.sel.splice(i, 1); else WP.sel.push(k);
-  WP.vin = null;   // chọn lại nghĩa → ô nghĩa tự điền theo lựa chọn
+  delete WP.vin[gi];   // chọn lại nghĩa → ô nghĩa của từ loại đó tự điền theo lựa chọn
   const sc = document.getElementById('wpbody').scrollTop;
   renderWP(); document.getElementById('wpbody').scrollTop = sc;
 }
 function wpPosF(p){ if(!WP) return; WP.pf = p; renderWP(); }
-// Lưu nghĩa đã chọn thành từ tự thêm trong Sổ tay (cấp 1). Đã có thì cập nhật nghĩa.
-async function wpWebSave(){
+// Lưu từng từ loại thành một thẻ riêng trong Sổ tay (cấp 1), key custom:<từ>#<từ loại>. Đã có thì cập nhật nghĩa.
+// gis = danh sách từ loại cần lưu; null = mọi từ loại có nghĩa trong ô.
+async function wpWebSave(gis){
   if(!WP || !WP.web || WP.saving) return;
-  const el = document.getElementById('wpvi'), vi = (el && el.value.trim() || '').slice(0, 160);
-  if(!vi){ toast(bi('Chọn hoặc nhập nghĩa tiếng Việt trước nhé.', 'Pick or type a Vietnamese meaning first.')); if(el) el.focus(); return; }
   const w0 = WP, web = WP.web, w = web.word, re = reW(w);
-  const gis = [...new Set(WP.sel.map(k => +k.split(':')[0]))];
-  const useG = gis.length ? gis.map(i => web.groups[i]).filter(Boolean) : web.groups;
-  const pos = [...new Set(useG.map(G => G.pos).filter(Boolean))].join(', ');
-  // Câu ví dụ: ưu tiên câu trong bài đang học (có chứa từ), rồi câu ví dụ của từ loại đã chọn.
-  let ex = '';
-  if(web.ctx && re.test(web.ctx) && web.ctx.length <= 160) ex = web.ctx;
-  if(!ex) useG.some(G => G.defs.some(d => { if(d.ex && re.test(d.ex)){ ex = d.ex; return true; } }));
+  const val = gi => { const el = document.getElementById('wpvi' + gi); return ((el ? el.value : (WP.vin[gi] ?? wpSelText(gi))) || '').trim().slice(0, 160); };
+  if(!gis) gis = web.groups.map((G, gi) => gi).filter(gi => val(gi));
+  const jobs = gis.map(gi => ({G: web.groups[gi], vi: val(gi)})).filter(j => j.G && j.vi);
+  if(!jobs.length){ toast(bi('Chọn hoặc nhập nghĩa tiếng Việt trước nhé.', 'Pick or type a Vietnamese meaning first.')); const el = document.getElementById('wpvi' + gis[0]); if(el) el.focus(); return; }
   WP.saving = true; toast(bi('⏳ Đang lưu…', '⏳ Saving…'));
-  let exVi = '';
-  if(ex){ try{ exVi = await trSentence(ex); }catch(e){} }
-  w0.saving = false;
-  let c = CUSTOM.find(x => x.w.toLowerCase() === w.toLowerCase());
-  const upd = !!c;
-  if(!c){ c = {w}; CUSTOM.push(c); }
-  c.vi = vi; if(web.ipa) c.ipa = web.ipa; if(pos) c.pos = pos;
-  if(ex){ c.ex = ex; c.exVi = exVi; }
-  store(CKEY, CUSTOM);
-  const k = 'custom:' + c.w, i = ALL.findIndex(x => x.k === k), wd = mkCustom(c);
-  if(i >= 0) ALL[i] = wd; else ALL.push(wd);
-  const fresh = !P[k];
-  if(fresh){ P[k] = {box:1, next: Date.now() + INTERVALS[1]}; save(); bump('learn'); }
-  toast(upd ? bi('🔄 Đã cập nhật nghĩa "' + c.w + '" trong Sổ tay', '🔄 Updated "' + c.w + '" in notebook')
-            : bi('📒 Đã thêm "' + c.w + '" vào Sổ tay · cấp 1', '📒 Added "' + c.w + '" to notebook · level 1'));
-  if(WP === w0){
-    if(WP.st !== 'ok' || (WP.wd && WP.wd.custom)){ WP.wd = wd; WP.st = 'ok'; }
-    WP.vin = null; renderWP();
+  const names = [];
+  for(const {G, vi} of jobs){
+    // Câu ví dụ: câu ví dụ của đúng từ loại; không có thì dùng câu đang học (có chứa từ).
+    let ex = (G.defs.find(d => d.ex && re.test(d.ex)) || {}).ex || '';
+    if(!ex && web.ctx && re.test(web.ctx) && web.ctx.length <= 160) ex = web.ctx;
+    let exVi = '';
+    if(ex){ try{ exVi = await trSentence(ex); }catch(e){} }
+    let c = CUSTOM.find(x => x.p === posKey(G) && x.w.toLowerCase() === w.toLowerCase());
+    if(!c){ c = {w, p: posKey(G)}; CUSTOM.push(c); }
+    c.vi = vi; if(web.ipa) c.ipa = web.ipa; if(G.pos) c.pos = G.pos;
+    if(ex){ c.ex = ex; c.exVi = exVi; }
+    const k = 'custom:' + c.w + '#' + c.p, i = ALL.findIndex(x => x.k === k), wd = mkCustom(c);
+    if(i >= 0) ALL[i] = wd; else ALL.push(wd);
+    if(!P[k]){ P[k] = {box:1, next: Date.now() + INTERVALS[1]}; bump('learn'); }
+    names.push(posName(G.pos));
   }
+  store(CKEY, CUSTOM); save();
+  w0.saving = false;
+  toast(bi(`📒 Đã lưu "${w}" (${names.join(', ')}) vào Sổ tay`, `📒 Saved "${w}" (${names.join(', ')}) to notebook`));
+  if(WP === w0){ jobs.forEach(j => delete WP.vin[web.groups.indexOf(j.G)]); const sc = document.getElementById('wpbody').scrollTop; renderWP(); document.getElementById('wpbody').scrollTop = sc; }
   if(!Q && S.tab === 'book' && document.getElementById('rows')) updateBook();
   if(!Q && S.tab === 'lookup' && document.getElementById('lres')) renderRes();
 }
@@ -2469,7 +2475,7 @@ function updateBook(){
     ? rows.map(wd => `
       <div class="row">
         <span class="ic">${pic(wd, 'pic')}</span>
-        <div class="wd"><b lang="en">${esc(wd.w)}</b>${wd.ipa ? ` <span class="ipa-s">${esc(wd.ipa)}</span>` : ''}${wd.ex ? `<small lang="en">${esc(wd.ex)}</small>` : `<small>${esc(t('looked'))}</small>`}</div>
+        <div class="wd"><b lang="en">${esc(wd.w)}</b>${wd.pos ? ` <i class="ipa-s">${esc(posName(wd.pos))}</i>` : ''}${wd.ipa ? ` <span class="ipa-s">${esc(wd.ipa)}</span>` : ''}${wd.ex ? `<small lang="en">${esc(wd.ex)}</small>` : `<small>${esc(t('looked'))}</small>`}</div>
         <div class="vi2">${esc(wd.vi)}</div>
         <div class="when ${isDue(wd) ? 'isdue' : ''}">${esc(fmt(P[wd.k].next))}</div>
         <button class="speak" data-w="${esc(wd.w)}" onclick="speak(this.dataset.w)">🔊</button>
