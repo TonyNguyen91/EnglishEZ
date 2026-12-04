@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#398712">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <title>EnglishEZ</title>
 <style id="pico">
 /* Pico CSS v2.1.1 (green) | MIT License | https://picocss.com */
@@ -498,6 +499,7 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 .fund .fn{font-size:14px;color:var(--muted)}
 .fund .cta{margin:10px 0 0;width:100%;font-size:17px;padding:13px}
 @media (max-width:600px){.qhero .art{width:100px;height:100px}}
+@media (min-width:601px){.qhero .art{right:120px}}
 
 /* ---------- Module động từ bất quy tắc ---------- */
 .vicon{font-size:56px;line-height:1.1;margin:2px 0}
@@ -700,10 +702,48 @@ function dayKey(d = new Date()){
   return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
 }
 
-let SET = Object.assign({lang:'vi', vol:80, dark:false, voice:''}, load(SKEY, {}));
-let PROF = Object.assign({nick:'', avatar:'', start: dayKey()}, load(PKEY, {}));
+/* Dữ liệu đọc từ máy hoặc từ file hồ sơ có thể hỏng / sai cấu trúc → làm sạch trước khi dùng để app không bị trắng màn hình. */
+function isObj(v){ return !!v && typeof v === 'object' && !Array.isArray(v); }
+function fixSET(v){
+  const o = Object.assign({lang:'vi', vol:80, dark:false, voice:''}, isObj(v) ? v : {});
+  if(o.lang !== 'en') o.lang = 'vi';
+  o.vol = Math.max(0, Math.min(100, Number.isFinite(+o.vol) ? +o.vol : 80));
+  o.voice = typeof o.voice === 'string' ? o.voice : ''; o.dark = !!o.dark;
+  if(o.pinH != null && typeof o.pinH !== 'string') delete o.pinH;
+  return o;
+}
+function fixPROF(v){
+  const o = Object.assign({nick:'', avatar:'', start: dayKey()}, isObj(v) ? v : {});
+  o.nick = typeof o.nick === 'string' ? o.nick : String(o.nick ?? '');
+  o.avatar = typeof o.avatar === 'string' && /^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=]+$/i.test(o.avatar) ? o.avatar : '';
+  o.emoji = typeof o.emoji === 'string' ? o.emoji : '';
+  o.start = typeof o.start === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(o.start) ? o.start : dayKey();
+  return o;
+}
+function fixP(v){
+  const o = {};
+  if(isObj(v)) Object.entries(v).forEach(([k, x]) => {
+    if(!isObj(x)) return;
+    const box = Math.max(1, Math.min(5, Math.round(+x.box) || 1)), next = Number.isFinite(+x.next) ? +x.next : 0;
+    o[k] = {box, next};
+  });
+  return o;
+}
+function fixCUSTOM(v){ return Array.isArray(v) ? v.filter(c => isObj(c) && typeof c.w === 'string' && c.w.trim() && typeof c.vi === 'string') : []; }
+function fixObj(v){ return isObj(v) ? v : {}; }
+function fixRW(v){
+  const o = Object.assign({days:{}, bonus:[]}, isObj(v) ? v : {});
+  o.days = fixObj(o.days); o.bonus = Array.isArray(o.bonus) ? o.bonus.filter(isObj) : [];
+  if(o.log != null && !Array.isArray(o.log)) o.log = [];
+  if(o.pen != null && !isObj(o.pen)) o.pen = {};
+  if(o.fund != null && !Number.isFinite(+o.fund)) delete o.fund; else if(o.fund != null) o.fund = +o.fund;
+  if(o.checked != null && typeof o.checked !== 'string') delete o.checked;
+  return o;
+}
+let SET = fixSET(load(SKEY, {}));
+let PROF = fixPROF(load(PKEY, {}));
 if(!localStorage.getItem(PKEY)) store(PKEY, PROF);
-let P = load(KEY, {}), DAY = load(DKEY, {}), CUSTOM = load(CKEY, []);
+let P = fixP(load(KEY, {})), DAY = fixObj(load(DKEY, {})), CUSTOM = fixCUSTOM(load(CKEY, []));
 
 // Module có "units" thì mỗi unit là một bài; không có thì chia 5 từ một bài.
 function prepModule(m){
@@ -887,8 +927,8 @@ async function shareOrDownload(file){
 }
 function pic(wd, cls){
   return wd.img
-    ? `<img class="${cls}" src="${esc(wd.img)}" alt="" data-ic="${esc(wd.icon || '🖼️')}" onerror="this.outerHTML=this.dataset.ic">`
-    : (wd.icon || '🖼️');
+    ? `<img class="${cls}" src="${esc(wd.img)}" alt="" data-ic="${esc(wd.icon || '🖼️')}" onerror="this.replaceWith(this.dataset.ic)">`
+    : esc(wd.icon || '🖼️');
 }
 function ipaLine(wd){
   return wd.ipa || wd.pos ? `<div class="ipa">${esc(wd.ipa || '')}${wd.ipa && wd.pos ? ' · ' : ''}${wd.pos ? '<i>' + esc(wd.pos) + '</i>' : ''}</div>` : '';
@@ -1023,7 +1063,7 @@ function streak(){
 // Ảnh đại diện: ảnh từ máy (PROF.avatar) hoặc một biểu tượng dễ thương có sẵn (PROF.emoji).
 const AVATARS = ['🐰','🐱','🐼','🦄','🐻','🐥','🦊','🐨','🐸','🐯','🐹','🐧','🐶','🦋','🐙','🐳','🍓','🌸','👸','🧚'];
 function avatarHTML(cls){
-  return PROF.avatar ? `<img class="${cls}" src="${PROF.avatar}" alt="">` : `<div class="${cls} emo">${esc(PROF.emoji || '🙂')}</div>`;
+  return PROF.avatar ? `<img class="${cls}" src="${esc(PROF.avatar)}" alt="">` : `<div class="${cls} emo">${esc(PROF.emoji || '🙂')}</div>`;
 }
 function pickAvatar(e){ PROF.emoji = e; PROF.avatar = ''; saveProf(); renderSettings(); renderNav(); }
 
@@ -1044,7 +1084,7 @@ function renderNav(){
 function focusMode(on){ document.body.classList.toggle('focus', !!on); }
 // Nút Cài đặt: ảnh đại diện + huy hiệu bánh răng + chữ "Cài đặt" cho dễ nhận ra.
 function gearBtn(){
-  const face = PROF.avatar ? `<img class="av" src="${PROF.avatar}" alt="">` : `<span class="avemo">${esc(PROF.emoji || '🙂')}</span>`;
+  const face = PROF.avatar ? `<img class="av" src="${esc(PROF.avatar)}" alt="">` : `<span class="avemo">${esc(PROF.emoji || '🙂')}</span>`;
   return `<button class="hgear" onclick="openSettings()" aria-label="${esc(t('settings'))}"><span class="hface">${face}</span><span class="gbadge" aria-hidden="true">⚙️</span><span class="glabel">${esc(t('settings'))}</span></button>`;
 }
 const HEAD_ICON = {lookup:'🔍', new:'🌷', review:'🧁', book:'📒', quest:'⭐'};
@@ -1057,7 +1097,7 @@ function greet(){
 // Tiêu đề trên cùng kiểu dễ thương: huy hiệu biểu tượng, lời chào, tên tab (hoặc nút chọn học phần), ảnh đại diện.
 function head(title, main, icon, extra){
   return `<header class="mhead"><span class="deco" aria-hidden="true"><i>✨</i><i>💖</i><i>⭐</i><i>🤍</i></span>
-    <span class="hbadge" aria-hidden="true">${icon || HEAD_ICON[S.tab] || '🌸'}</span>
+    <span class="hbadge" aria-hidden="true">${esc(icon || HEAD_ICON[S.tab] || '🌸')}</span>
     <div class="ht"><small class="hi">${esc(greet())}</small>${main || `<h1>${esc(title)}</h1>`}</div>${extra || ''}${gearBtn()}</header>`;
 }
 let SW_RELOAD = false;
@@ -1242,7 +1282,7 @@ function curModule(){
 }
 function thumb(wd){
   if(!wd) return '📘';
-  return wd.img ? `<img src="${esc(wd.img)}" alt="" data-ic="${esc(wd.icon || '🖼️')}" onerror="this.outerHTML=this.dataset.ic">` : esc(wd.icon || '🖼️');
+  return wd.img ? `<img src="${esc(wd.img)}" alt="" data-ic="${esc(wd.icon || '🖼️')}" onerror="this.replaceWith(this.dataset.ic)">` : esc(wd.icon || '🖼️');
 }
 function newSeg(){
   return `<div class="seg2">
@@ -1272,7 +1312,7 @@ function newView(){
 function pickModule(){
   sheet(`<h3>${esc(bi('Chọn học phần','Choose a course'))}</h3>${MODULES.map((m, i) => {
     const n = m.words.filter(wd => P[wd.k]).length;
-    return `<button class="mrow ${m === S.mod ? 'on' : ''}" onclick="openMod(${i})"><span class="mi">${m.icon}</span>
+    return `<button class="mrow ${m === S.mod ? 'on' : ''}" onclick="openMod(${i})"><span class="mi">${esc(m.icon)}</span>
       <span class="mt"><b>${esc(modName(m))}</b>${m.user ? `<span class="badge">${esc(t('imported'))}</span>` : ''}<small>${esc(t('learned_of', n, m.words.length))}</small>
       <span class="bar" style="display:block;height:7px;margin-top:6px"><i style="width:${n/m.words.length*100}%"></i></span></span></button>`;
   }).join('')}`);
@@ -1776,7 +1816,13 @@ function wpManual(){
   WP.d = {word: WP.forms[0], ipa: '', pos: '', vi: vi.slice(0, 120), form: '', ex: '', exVi: ''};
   wpAdd();
 }
-document.addEventListener('keydown', e => { if(e.key === 'Escape' && WP) closeWP(); });
+document.addEventListener('keydown', e => {
+  if(e.key !== 'Escape') return;
+  if(WP) closeWP();
+  else if(document.getElementById('modal').classList.contains('open')) closeModal();
+  else if(document.getElementById('sheet').classList.contains('open')) closeSheet();
+  else if(document.getElementById('settings').classList.contains('open')) closeSettings();
+});
 // Chặn phóng to/thu nhỏ bằng 2 ngón tay (Safari iPad bỏ qua user-scalable=no); chạm đúp đã bị chặn bằng touch-action.
 ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), {passive: false}));
 document.addEventListener('touchmove', e => { if(e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault(); }, {passive: false});
@@ -1811,12 +1857,29 @@ function quizPrevious(){
   Q.historyIndex = Q.historyIndex === null ? Q.history.length - 1 : Q.historyIndex - 1;
   quizView();
 }
+// Chọn 3 đáp án nhiễu gần đúng: ưu tiên từ cùng bài (cùng chủ đề), cùng từ loại, độ dài gần giống; không trùng chữ/nghĩa.
+function nearWords(wd, field){
+  const lw = wd.w.toLowerCase(), pos = (wd.pos || '').toLowerCase(), len = wd[field].length;
+  const cands = (wd.m && wd.m.words || []).filter(x => x !== wd && x.w.toLowerCase() !== lw && x.vi !== wd.vi && x[field]);
+  const scored = cands.map(x => [
+    (wd.unit && x.unit === wd.unit ? 3 : 0) + (pos && (x.pos || '').toLowerCase() === pos ? 2 : 0)
+      + (Math.abs(x[field].length - len) <= 3 ? 1 : 0) + (field === 'w' && x.w[0].toLowerCase() === lw[0] ? 0.5 : 0) + Math.random() * 0.9, x]);
+  scored.sort((a, b) => b[0] - a[0]);
+  const out = [], seen = new Set([wd[field].toLowerCase()]);
+  for(const [, x] of scored){
+    const v = x[field].toLowerCase();
+    if(seen.has(v)) continue;
+    seen.add(v); out.push(x);
+    if(out.length >= 3) break;
+  }
+  return out;
+}
 function quizView(){
   if(!Q.qs.length) return finish();
   const q = currentQuizQuestion(), wd = q.wd;
   if(q.t === 'verb') return vQuizView(q);
   if(!q.opts){
-    const pool = shuffle(wd.m.words.filter(x => x.w !== wd.w && x.vi !== wd.vi)).slice(0, 3);
+    const pool = nearWords(wd, q.t === 'mean' ? 'vi' : 'w');
     if(q.t === 'mean'){ q.ans = wd.vi; q.opts = shuffle([wd.vi, ...pool.map(x => x.vi)]); }
     else { q.ans = wd.w; q.opts = shuffle([wd.w, ...pool.map(x => x.w)]); }
   }
@@ -1919,6 +1982,7 @@ function saveLearned(){
   fresh.forEach(wd => { P[wd.k] = {box:1, next: Date.now() + INTERVALS[1]}; });
   save();
   bump(Q.mode === 'glearn' ? 'glearn' : Q.mode === 'vlearn' ? 'vlearn' : 'learn', fresh.length);
+  if(Q.mode !== 'glearn') bump('lnew', fresh.length);   // nhiệm vụ "học từ mới": chỉ tính từ học xong trong bài
 }
 function finish(){
   const pct = Q.first ? Math.round(Q.ok / Q.first * 100) : 0;
@@ -1964,7 +2028,7 @@ function endSession(){
        "questions":[ { "question":"She ___ to school.", "options":["go","goes"], "answer":"goes" (hoặc chỉ số 1),
                        "explain":"Giải thích (không bắt buộc)" } ] } ] }          */
 const GKEY = 'mochi-vi-grammar';
-let GP = load(GKEY, {});   // kết quả từng bài ngữ pháp: { "<moduleId>:<unitIndex>": {best, times, last} }
+let GP = fixObj(load(GKEY, {}));   // kết quả từng bài ngữ pháp: { "<moduleId>:<unitIndex>": {best, times, last} }
 // Module ngữ pháp cơ bản gắn sẵn trong app (không xóa được): dữ liệu ở thẻ <script id="builtin-gram">.
 const BUILTIN_G = JSON.parse(document.getElementById('builtin-gram').textContent);
 BUILTIN_G.forEach(m => m.builtin = true);
@@ -2149,7 +2213,7 @@ const MILESTONES = [
   {n:30, amt:500000, icon:'🌙', vi:'1 tháng liên tiếp', en:'1-month streak'},
   {n:365, amt:2000000, icon:'👑', vi:'1 năm liên tiếp', en:'1-year streak'}
 ];
-let RW = Object.assign({days:{}, bonus:[]}, load(RKEY, {}));
+let RW = fixRW(load(RKEY, {}));
 function saveRW(){ store(RKEY, RW); }
 function money(n){ n = Math.round(Number(n) || 0); return (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('vi-VN') + 'đ'; }
 function signed(n){ return (n > 0 ? '+' : '') + money(n); }
@@ -2161,13 +2225,13 @@ function questState(){
   const anyNew = ALL.some(wd => !wd.custom && !P[wd.k]);
   const nothingDue = L.length > 0 && !L.some(wd => P[wd.k].next <= eod.getTime());
   const dueNow = L.filter(wd => P[wd.k].next <= eod.getTime()).length;
-  const nNew = (d.learn || 0) + (d.vlearn || 0), nRev = d.rvocab || 0;
+  const nNew = d.lnew || 0, nRev = d.rvocab || 0;
   const list = [
     {id:'learn', icon:'📚', tab:'new', name: bi(`Học ${NEW_GOAL} từ mới`, `Learn ${NEW_GOAL} new words`),
       cur: anyNew ? nNew : NEW_GOAL, goal:NEW_GOAL, note: !anyNew && nNew < NEW_GOAL ? bi('Đã học hết từ mới hiện có', 'No new words left') : ''},
     {id:'review', icon:'🔁', tab:'review', rv:'vocab', name: bi(`Ôn tập ít nhất ${REVIEW_GOAL} từ vựng`, `Review at least ${REVIEW_GOAL} words`),
-      cur: (nothingDue || dueNow === 0 || !reviewLeft()) ? Math.max(nRev, REVIEW_GOAL) : nRev, goal:REVIEW_GOAL,
-      note: nRev < REVIEW_GOAL && (nothingDue || dueNow === 0) ? bi('Hôm nay đã hết từ đến hạn ôn', 'No more words due today') : nRev < REVIEW_GOAL && !reviewLeft() ? bi('Đã đạt giới hạn ôn 100 từ hôm nay', 'Daily review limit reached') : ''}
+      cur: (nothingDue || (L.length > 0 && dueNow === 0) || !reviewLeft()) ? Math.max(nRev, REVIEW_GOAL) : nRev, goal:REVIEW_GOAL,
+      note: nRev < REVIEW_GOAL && L.length > 0 && (nothingDue || dueNow === 0) ? bi('Hôm nay đã hết từ đến hạn ôn', 'No more words due today') : nRev < REVIEW_GOAL && !reviewLeft() ? bi('Đã đạt giới hạn ôn 100 từ hôm nay', 'Daily review limit reached') : ''}
   ];
   list.forEach(q => q.ok = q.cur >= q.goal);
   return {list, n: list.filter(q => q.ok).length, all: list.every(q => q.ok)};
@@ -2244,6 +2308,35 @@ function rewardItems(){
   return items.sort((a, b) => a.day < b.day ? -1 : a.day > b.day ? 1 : a.type === 'day' ? -1 : 1);
 }
 function pendingRewards(){ return rewardItems().filter(x => !x.paid); }
+// Mật khẩu bố mẹ: mặc định 123456 cho tới khi bố mẹ đổi trong Cài đặt; mật khẩu mới chỉ lưu dạng băm (SET.pinH).
+function pinHash(p){
+  let h1 = 0xdeadbeef ^ 77, h2 = 0x41c6ce57 ^ 77; const s = 'englishez:' + p;
+  for(let i = 0; i < s.length; i++){ const c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+}
+function pinOk(p){ return SET.pinH ? pinHash(p) === SET.pinH : p === DAD_PIN; }
+function changePin(){
+  pinAsk(bi('Nhập mật khẩu hiện tại để đổi mật khẩu.', 'Enter the current password to change it.'), () => setTimeout(() => {
+    document.getElementById('mtext').innerHTML = `<b style="font-size:20px">🔐 ${esc(bi('Mật khẩu mới', 'New password'))}</b><br>${esc(bi('Từ 4 đến 12 chữ số.', '4 to 12 digits.'))}
+      <input id="pin1" class="pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="12" placeholder="${esc(bi('Mật khẩu mới', 'New password'))}">
+      <input id="pin2" class="pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="12" placeholder="${esc(bi('Nhập lại', 'Repeat'))}">
+      <div class="perr" id="perr" role="alert"></div>`;
+    document.getElementById('mbtns').innerHTML = `<button class="btn ghost" onclick="closeModal()">${esc(t('cancel'))}</button><button class="btn" id="mok">${esc(bi('Lưu mật khẩu', 'Save password'))}</button>`;
+    const a = document.getElementById('pin1'), b = document.getElementById('pin2'), err = document.getElementById('perr');
+    const save = () => {
+      if(!/^\d{4,12}$/.test(a.value)){ err.textContent = bi('Mật khẩu cần 4–12 chữ số.', 'Use 4–12 digits.'); a.focus(); return; }
+      if(a.value !== b.value){ err.textContent = bi('Hai lần nhập chưa khớp.', 'The two entries do not match.'); b.value = ''; b.focus(); return; }
+      SET.pinH = pinHash(a.value); saveSet(); closeModal(); renderSettings();
+      toast(bi('🔐 Đã đổi mật khẩu bố mẹ.', '🔐 Parent password changed.'));
+    };
+    document.getElementById('mok').onclick = save;
+    b.onkeydown = e => { if(e.key === 'Enter') save(); };
+    document.getElementById('modal').classList.add('open');
+    setTimeout(() => a.focus(), 60);
+  }, 0), bi('Tiếp tục', 'Continue'));
+}
 function pinAsk(msg, onOk, okLabel){
   document.getElementById('mtext').innerHTML = `<b style="font-size:20px">🔐 ${esc(bi(DAD[0].toUpperCase() + DAD.slice(1) + ' xác nhận', 'Parent confirms'))}</b><br>${esc(msg)}
     <input id="pin" class="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••••" aria-label="${esc(bi('Mật khẩu của bố', 'Dad\'s password'))}">
@@ -2251,7 +2344,7 @@ function pinAsk(msg, onOk, okLabel){
   document.getElementById('mbtns').innerHTML = `<button class="btn ghost" onclick="closeModal()">${esc(t('cancel'))}</button><button class="btn" id="mok" style="background:#ff9f0a">${esc(okLabel || bi('Duyệt thưởng', 'Approve'))}</button>`;
   const pin = document.getElementById('pin');
   const tryIt = () => {
-    if(pin.value === DAD_PIN){ closeModal(); onOk(); return; }
+    if(pinOk(pin.value)){ closeModal(); onOk(); return; }
     pin.classList.remove('bad'); void pin.offsetWidth; pin.classList.add('bad');
     document.getElementById('perr').textContent = bi('Sai mật khẩu, thử lại nhé.', 'Wrong password, try again.');
     pin.value = ''; pin.focus(); beep(false);
@@ -2572,6 +2665,9 @@ Note: Siri voices are not available to web apps.`))}</p></details>
 
       ${verbSettings()}
 
+      <div class="sect">🔐 ${esc(bi('Bố mẹ', 'Parents'))}</div>
+      <button class="card click" onclick="changePin()"><span class="ci">🔑</span><div class="ct">${esc(bi('Đổi mật khẩu bố mẹ', 'Change parent password'))}<small>${esc(SET.pinH ? bi('Dùng khi lĩnh tiền thưởng.', 'Used to cash out rewards.') : bi('Đang dùng mật khẩu mặc định 123456 – hãy đổi để bé không tự lĩnh tiền.', 'Still using the default 123456 – change it so kids cannot cash out alone.'))}</small></div></button>
+
       <div class="sect">${esc(t('s_data'))}</div>
       <button class="card click" onclick="exportProfile()"><span class="ci">📤</span><div class="ct">${esc(t('export'))}<small>${esc(t('export_desc'))}</small></div></button>
       <button class="card click" onclick="document.getElementById('importFile').click()"><span class="ci">📥</span><div class="ct">${esc(t('import'))}<small>${esc(t('import_desc'))}</small></div></button>
@@ -2640,6 +2736,14 @@ async function exportProfile(){
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   toast(t('exported'));
 }
+// Kiểm tra cấu trúc module đã lưu (trong hồ sơ .mcmc hoặc IndexedDB) trước khi dùng; module hỏng bị bỏ qua.
+const isStr = v => typeof v === 'string';
+function okUnits(m, key, item){ return isObj(m) && isStr(m.id) && isObj(m.name) && Array.isArray(m.units) && m.units.length > 0
+  && m.units.every(u => isObj(u) && Array.isArray(u[key]) && u[key].every(x => isObj(x) && item(x))); }
+function okVocab(m){ return okUnits(m, 'words', x => isStr(x.w) && x.w.trim() && isStr(x.vi)); }
+function okGram(m){ return okUnits(m, 'questions', x => isStr(x.q) && Array.isArray(x.opts) && x.opts.length >= 2 && x.opts.every(isStr) && x.opts.includes(x.ans)); }
+function okVerbs(m){ const a3 = a => Array.isArray(a) && a.length >= 3;
+  return okUnits(m, 'verbs', x => isStr(x.v1) && isStr(x.v2) && isStr(x.v3) && isStr(x.vi) && a3(x.ipa) && a3(x.ex) && a3(x.exVi)); }
 function onImport(inp){
   const f = inp.files && inp.files[0]; inp.value = '';
   if(!f) return;
@@ -2654,16 +2758,18 @@ function onImport(inp){
     }catch(e){ toast(t('bad_file')); return; }
     const n = Object.keys(d.progress || {}).length;
     ask(t('c_import', d.profile.nick || t('learner'), n), t('imp'), '', async () => {
-      PROF = Object.assign({nick:'', avatar:'', start: dayKey()}, d.profile);
-      SET = Object.assign({lang:'vi', vol:80, dark:false}, d.settings || {});
-      P = d.progress || {}; DAY = d.days || {}; CUSTOM = Array.isArray(d.custom) ? d.custom : [];
+      const keepPin = SET.pinH;
+      PROF = fixPROF(d.profile);
+      SET = fixSET(d.settings);
+      if(!SET.pinH && keepPin) SET.pinH = keepPin;   // hồ sơ cũ chưa có mật khẩu → giữ mật khẩu bố mẹ trên máy này
+      P = fixP(d.progress); DAY = fixObj(d.days); CUSTOM = fixCUSTOM(d.custom);
       store(PKEY, PROF); store(SKEY, SET); store(KEY, P); store(DKEY, DAY); store(CKEY, CUSTOM);
-      GP = d.grammarProgress && typeof d.grammarProgress === 'object' ? d.grammarProgress : {}; store(GKEY, GP);
-      if(d.rewards && typeof d.rewards === 'object'){ RW = Object.assign({days:{}, bonus:[]}, d.rewards); saveRW(); }
-      const gmods = Array.isArray(d.grammar) ? d.grammar.filter(m => m && m.id && Array.isArray(m.units)) : [];
-      const vmods = Array.isArray(d.verbs) ? d.verbs.filter(m => m && m.id && Array.isArray(m.units) && !VBUILT_IDS.has(m.id)) : [];
+      GP = fixObj(d.grammarProgress); store(GKEY, GP);
+      if(isObj(d.rewards)){ RW = fixRW(d.rewards); saveRW(); }
+      const gmods = Array.isArray(d.grammar) ? d.grammar.filter(okGram) : [];
+      const vmods = Array.isArray(d.verbs) ? d.verbs.filter(m => okVerbs(m) && !VBUILT_IDS.has(m.id)) : [];
       // Module trong hồ sơ thay toàn bộ module đã nhập trên máy này.
-      const mods = Array.isArray(d.modules) ? d.modules.filter(m => m && m.id && Array.isArray(m.units)) : [];
+      const mods = Array.isArray(d.modules) ? d.modules.filter(okVocab) : [];
       try{
         await idbDo('readwrite', st => st.clear());
         for(const m of mods.concat(gmods, vmods)) await idbDo('readwrite', st => st.put(m));
@@ -3233,12 +3339,12 @@ document.documentElement.lang = SET.lang;
   try{
     const mods = await idbDo('readonly', st => st.getAll());
     if(Array.isArray(mods) && mods.length){
-      USER_MODS = mods.filter(m => !String(m.id).startsWith('mmg:') && !String(m.id).startsWith('mmv:') && !BUILTIN_IDS.has(m.id));
-      VUSER = mods.filter(m => String(m.id).startsWith('mmv:') && !VBUILT_IDS.has(m.id));
+      USER_MODS = mods.filter(m => !String(m.id).startsWith('mmg:') && !String(m.id).startsWith('mmv:') && !BUILTIN_IDS.has(m.id) && okVocab(m));
+      VUSER = mods.filter(m => String(m.id).startsWith('mmv:') && !VBUILT_IDS.has(m.id) && okVerbs(m));
       rebuildVerbs();
       // Bản đã nhập trùng với module có sẵn → xóa khỏi bộ nhớ (tiến độ học vẫn giữ vì cùng mã module).
       for(const m of mods) if(BUILTIN_IDS.has(m.id)) try{ await idbDo('readwrite', st => st.delete(m.id)); }catch(e){}
-      GRAM_USER = mods.filter(m => String(m.id).startsWith('mmg:') && !BUILTIN_G_IDS.has(m.id));
+      GRAM_USER = mods.filter(m => String(m.id).startsWith('mmg:') && !BUILTIN_G_IDS.has(m.id) && okGram(m));
       rebuildModules();
     }
   }catch(e){}
