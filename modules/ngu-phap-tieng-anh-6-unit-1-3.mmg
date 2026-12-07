@@ -1,0 +1,2352 @@
+{
+ "format": "mmg",
+ "version": 1,
+ "id": "ngu-phap-tieng-anh-6-unit-1-3",
+ "name": {
+  "vi": "Ngữ pháp Tiếng Anh 6 (Unit 1–3)",
+  "en": "English 6 Grammar (Units 1–3)"
+ },
+ "icon": "✍️",
+ "units": [
+  {
+   "title": "Unit 1: My New School",
+   "icon": "📒",
+   "image": "data:image/jpeg;base64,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",
+   "note": "Hiện tại đơn (khẳng định):\nI/You/We/They + V nguyên mẫu\nHe/She/It + V-s/es\n• -o, -s, -ss, -sh, -ch, -x → thêm -es (goes, watches)\n• phụ âm + y → -ies (study → studies)\n• nguyên âm + y → thêm -s (play → plays)\n• have → has\n\nHiện tại đơn (phủ định):\nI/You/We/They + don't + V\nHe/She/It + doesn't + V\n(Sau don't/doesn't, động từ luôn ở dạng nguyên mẫu)\n\nHiện tại đơn (nghi vấn):\nDo + I/you/we/they + V?\nDoes + he/she/it + V?\nTrả lời ngắn: Yes, S + do/does. / No, S + don't/doesn't.\nCâu hỏi Wh-: Wh- + do/does + S + V?\n\nĐại từ phản thân:\nI → myself, you → yourself/yourselves, he → himself,\nshe → herself, it → itself, we → ourselves, they → themselves\n• Dùng khi chủ ngữ và tân ngữ là một\n• Nhấn mạnh: đặt sau chủ ngữ hoặc cuối câu\n• by + đại từ phản thân = một mình, tự làm\n\nGiao tiếp:\n• Giới thiệu: This is + tên\n• Đáp lại: Nice / Pleased / Glad to meet you\n• Rủ rê: Let's + V nguyên mẫu",
+   "questions": [
+    {
+     "question": "I ___ by bike every day.",
+     "options": [
+      "going to school",
+      "am go to school",
+      "goes to school",
+      "go to school"
+     ],
+     "answer": "go to school",
+     "explain": "đi học — I/we/you/they + V nguyên mẫu\n→ Tôi đi học bằng xe đạp mỗi ngày.",
+     "note": "Hiện tại đơn (khẳng định):\nI/You/We/They + V nguyên mẫu\nHe/She/It + V-s/es\n• -o, -s, -ss, -sh, -ch, -x → thêm -es (goes, watches)\n• phụ âm + y → -ies (study → studies)\n• nguyên âm + y → thêm -s (play → plays)\n• have → has"
+    },
+    {
+     "question": "My sister ___ cartoons after dinner.",
+     "options": [
+      "watches",
+      "watchies",
+      "watch",
+      "watchs"
+     ],
+     "answer": "watches",
+     "explain": "xem — he/she/it: tận cùng -ch thêm -es\n→ Em gái tôi xem phim hoạt hình sau bữa tối.",
+     "note": "Hiện tại đơn (khẳng định):\nI/You/We/They + V nguyên mẫu\nHe/She/It + V-s/es\n• -o, -s, -ss, -sh, -ch, -x → thêm -es (goes, watches)\n• phụ âm + y → -ies (study → studies)\n• nguyên âm + y → thêm -s (play → plays)\n• have → has"
+    },
+    {
+     "question": "Minh ___ to the library on Saturdays.",
+     "options": [
+      "goes",
+      "gos",
+      "go",
+      "goies"
+     ],
+     "answer": "goes",
+     "explain": "đi — go → goes\n→ Minh đến thư viện vào các thứ Bảy.",
+     "note": "Hiện tại đơn (khẳng định):\nI/You/We/They + V nguyên mẫu\nHe/She/It + V-s/es\n• -o, -s, -ss, -sh, -ch, -x → thêm -es (goes, watches)\n• phụ âm + y → -ies (study → studies)\n• nguyên âm + y → thêm -s (play → plays)\n• have → has"
+    },
+    {
+     "question": "Lan ___ science in the new lab.",
+     "options": [
+      "study",
+      "studyes",
+      "studies",
+      "studys"
+     ],
+     "answer": "studies",
+     "explain": "học — phụ âm + y → -ies\n→ Lan học môn khoa học ở phòng thí nghiệm mới.",
+     "note": "Hiện tại đơn (khẳng định):\nI/You/We/They + V nguyên mẫu\nHe/She/It + V-s/es\n• -o, -s, -ss, -sh, -ch, -x → thêm -es (goes, watches)\n• phụ âm + y → -ies (study → studies)\n• nguyên âm + y → thêm -s (play → plays)\n• have → has"
+    },
+    {
+     "question": "He ___ badminton with his dad.",
+     "options": [
+      "plaies",
+      "play",
+      "playes",
+      "plays"
+     ],
+     "answer": "plays",
+     "explain": "chơi — nguyên âm + y → chỉ thêm -s\n→ Cậu ấy chơi cầu lông với bố.",
+     "note": "Hiện tại đơn (khẳng định):\nI/You/We/They + V nguyên mẫu\nHe/She/It + V-s/es\n• -o, -s, -ss, -sh, -ch, -x → thêm -es (goes, watches)\n• phụ âm + y → -ies (study → studies)\n• nguyên âm + y → thêm -s (play → plays)\n• have → has"
+    },
+    {
+     "question": "Our school ___ a big garden.",
+     "options": [
+      "haves",
+      "have",
+      "has",
+      "is have"
+     ],
+     "answer": "has",
+     "explain": "có — he/she/it: have → has\n→ Trường chúng tôi có một khu vườn lớn.",
+     "note": "Hiện tại đơn (khẳng định):\nI/You/We/They + V nguyên mẫu\nHe/She/It + V-s/es\n• -o, -s, -ss, -sh, -ch, -x → thêm -es (goes, watches)\n• phụ âm + y → -ies (study → studies)\n• nguyên âm + y → thêm -s (play → plays)\n• have → has"
+    },
+    {
+     "question": "Nam ___ his face at six o'clock.",
+     "options": [
+      "washies",
+      "washs",
+      "washes",
+      "wash"
+     ],
+     "answer": "washes",
+     "explain": "rửa — tận cùng -sh thêm -es\n→ Nam rửa mặt lúc sáu giờ.",
+     "note": "Hiện tại đơn (khẳng định):\nI/You/We/They + V nguyên mẫu\nHe/She/It + V-s/es\n• -o, -s, -ss, -sh, -ch, -x → thêm -es (goes, watches)\n• phụ âm + y → -ies (study → studies)\n• nguyên âm + y → thêm -s (play → plays)\n• have → has"
+    },
+    {
+     "question": "They ___ English and maths at my school.",
+     "options": [
+      "teach",
+      "are teach",
+      "teaches",
+      "teaching"
+     ],
+     "answer": "teach",
+     "explain": "dạy — they + V nguyên mẫu\n→ Họ dạy tiếng Anh và toán ở trường tôi.",
+     "note": "Hiện tại đơn (khẳng định):\nI/You/We/They + V nguyên mẫu\nHe/She/It + V-s/es\n• -o, -s, -ss, -sh, -ch, -x → thêm -es (goes, watches)\n• phụ âm + y → -ies (study → studies)\n• nguyên âm + y → thêm -s (play → plays)\n• have → has"
+    },
+    {
+     "question": "Mr Hai ___ old bikes for the students.",
+     "options": [
+      "fixs",
+      "fixes",
+      "fix",
+      "fixies"
+     ],
+     "answer": "fixes",
+     "explain": "sửa — tận cùng -x thêm -es\n→ Thầy Hải sửa xe đạp cũ cho học sinh.",
+     "note": "Hiện tại đơn (khẳng định):\nI/You/We/They + V nguyên mẫu\nHe/She/It + V-s/es\n• -o, -s, -ss, -sh, -ch, -x → thêm -es (goes, watches)\n• phụ âm + y → -ies (study → studies)\n• nguyên âm + y → thêm -s (play → plays)\n• have → has\n\nHiện tại đơn (phủ định):\nI/You/We/They + don't + V\nHe/She/It + doesn't + V\n(Sau don't/doesn't, động từ luôn ở dạng nguyên mẫu)"
+    },
+    {
+     "question": "Mai ___ her bike to school.",
+     "options": [
+      "is ride",
+      "ride",
+      "rides",
+      "ridees"
+     ],
+     "answer": "rides",
+     "explain": "đạp (xe) — he/she/it + V-s\n→ Mai đạp xe đến trường.",
+     "note": "Hiện tại đơn (khẳng định):\nI/You/We/They + V nguyên mẫu\nHe/She/It + V-s/es\n• -o, -s, -ss, -sh, -ch, -x → thêm -es (goes, watches)\n• phụ âm + y → -ies (study → studies)\n• nguyên âm + y → thêm -s (play → plays)\n• have → has\n\nHiện tại đơn (phủ định):\nI/You/We/They + don't + V\nHe/She/It + doesn't + V\n(Sau don't/doesn't, động từ luôn ở dạng nguyên mẫu)"
+    },
+    {
+     "question": "We ___ together in the afternoon.",
+     "options": [
+      "are do homework",
+      "do homework",
+      "does homework",
+      "doing homework"
+     ],
+     "answer": "do homework",
+     "explain": "làm bài tập — we + V nguyên mẫu\n→ Chúng tôi cùng làm bài tập vào buổi chiều.",
+     "note": "Hiện tại đơn (khẳng định):\nI/You/We/They + V nguyên mẫu\nHe/She/It + V-s/es\n• -o, -s, -ss, -sh, -ch, -x → thêm -es (goes, watches)\n• phụ âm + y → -ies (study → studies)\n• nguyên âm + y → thêm -s (play → plays)\n• have → has\n\nHiện tại đơn (phủ định):\nI/You/We/They + don't + V\nHe/She/It + doesn't + V\n(Sau don't/doesn't, động từ luôn ở dạng nguyên mẫu)"
+    },
+    {
+     "question": "She ___ her old classmates.",
+     "options": [
+      "missies",
+      "miss",
+      "misses",
+      "misss"
+     ],
+     "answer": "misses",
+     "explain": "nhớ — tận cùng -ss thêm -es\n→ Cô ấy nhớ các bạn cùng lớp cũ.",
+     "note": "Hiện tại đơn (khẳng định):\nI/You/We/They + V nguyên mẫu\nHe/She/It + V-s/es\n• -o, -s, -ss, -sh, -ch, -x → thêm -es (goes, watches)\n• phụ âm + y → -ies (study → studies)\n• nguyên âm + y → thêm -s (play → plays)\n• have → has\n\nHiện tại đơn (phủ định):\nI/You/We/They + don't + V\nHe/She/It + doesn't + V\n(Sau don't/doesn't, động từ luôn ở dạng nguyên mẫu)"
+    },
+    {
+     "question": "He ___ his teeth twice a day.",
+     "options": [
+      "brushes",
+      "brushies",
+      "brushs",
+      "brush"
+     ],
+     "answer": "brushes",
+     "explain": "đánh (răng) — tận cùng -sh thêm -es\n→ Cậu ấy đánh răng hai lần một ngày.",
+     "note": "Hiện tại đơn (khẳng định):\nI/You/We/They + V nguyên mẫu\nHe/She/It + V-s/es\n• -o, -s, -ss, -sh, -ch, -x → thêm -es (goes, watches)\n• phụ âm + y → -ies (study → studies)\n• nguyên âm + y → thêm -s (play → plays)\n• have → has\n\nHiện tại đơn (phủ định):\nI/You/We/They + don't + V\nHe/She/It + doesn't + V\n(Sau don't/doesn't, động từ luôn ở dạng nguyên mẫu)"
+    },
+    {
+     "question": "My kite ___ high in the sky.",
+     "options": [
+      "fly",
+      "flyes",
+      "flys",
+      "flies"
+     ],
+     "answer": "flies",
+     "explain": "bay — phụ âm + y → -ies\n→ Con diều của tôi bay cao trên trời.",
+     "note": "Hiện tại đơn (khẳng định):\nI/You/We/They + V nguyên mẫu\nHe/She/It + V-s/es\n• -o, -s, -ss, -sh, -ch, -x → thêm -es (goes, watches)\n• phụ âm + y → -ies (study → studies)\n• nguyên âm + y → thêm -s (play → plays)\n• have → has\n\nHiện tại đơn (phủ định):\nI/You/We/They + don't + V\nHe/She/It + doesn't + V\n(Sau don't/doesn't, động từ luôn ở dạng nguyên mẫu)"
+    },
+    {
+     "question": "We ___ football on Tuesdays.",
+     "options": [
+      "not play",
+      "don't plays",
+      "doesn't play",
+      "don't play"
+     ],
+     "answer": "don't play",
+     "explain": "không chơi — I/we/you/they + don't + V\n→ Chúng tôi không đá bóng vào thứ Ba.",
+     "note": "Hiện tại đơn (khẳng định):\nI/You/We/They + V nguyên mẫu\nHe/She/It + V-s/es\n• -o, -s, -ss, -sh, -ch, -x → thêm -es (goes, watches)\n• phụ âm + y → -ies (study → studies)\n• nguyên âm + y → thêm -s (play → plays)\n• have → has\n\nHiện tại đơn (phủ định):\nI/You/We/They + don't + V\nHe/She/It + doesn't + V\n(Sau don't/doesn't, động từ luôn ở dạng nguyên mẫu)"
+    },
+    {
+     "question": "My brother ___ maths.",
+     "options": [
+      "doesn't like",
+      "don't like",
+      "doesn't likes",
+      "isn't like"
+     ],
+     "answer": "doesn't like",
+     "explain": "không thích — he/she/it + doesn't + V\n→ Anh trai tôi không thích môn toán.",
+     "note": "Hiện tại đơn (khẳng định):\nI/You/We/They + V nguyên mẫu\nHe/She/It + V-s/es\n• -o, -s, -ss, -sh, -ch, -x → thêm -es (goes, watches)\n• phụ âm + y → -ies (study → studies)\n• nguyên âm + y → thêm -s (play → plays)\n• have → has\n\nHiện tại đơn (phủ định):\nI/You/We/They + don't + V\nHe/She/It + doesn't + V\n(Sau don't/doesn't, động từ luôn ở dạng nguyên mẫu)"
+    },
+    {
+     "question": "Phong ___ near the school.",
+     "options": [
+      "doesn't live",
+      "doesn't lives",
+      "don't live",
+      "isn't live"
+     ],
+     "answer": "doesn't live",
+     "explain": "không sống — doesn't + V nguyên mẫu (không thêm -s)\n→ Phong không sống gần trường.",
+     "note": "Hiện tại đơn (phủ định):\nI/You/We/They + don't + V\nHe/She/It + doesn't + V\n(Sau don't/doesn't, động từ luôn ở dạng nguyên mẫu)"
+    },
+    {
+     "question": "They ___ uniforms on Fridays.",
+     "options": [
+      "doesn't wear",
+      "aren't wear",
+      "don't wears",
+      "don't wear"
+     ],
+     "answer": "don't wear",
+     "explain": "không mặc — they + don't + V\n→ Họ không mặc đồng phục vào thứ Sáu.",
+     "note": "Hiện tại đơn (phủ định):\nI/You/We/They + don't + V\nHe/She/It + doesn't + V\n(Sau don't/doesn't, động từ luôn ở dạng nguyên mẫu)"
+    },
+    {
+     "question": "The cat ___ vegetables.",
+     "options": [
+      "isn't eat",
+      "doesn't eats",
+      "doesn't eat",
+      "don't eat"
+     ],
+     "answer": "doesn't eat",
+     "explain": "không ăn — it + doesn't + V\n→ Con mèo không ăn rau.",
+     "note": "Hiện tại đơn (phủ định):\nI/You/We/They + don't + V\nHe/She/It + doesn't + V\n(Sau don't/doesn't, động từ luôn ở dạng nguyên mẫu)"
+    },
+    {
+     "question": "I ___ to school on Sundays.",
+     "options": [
+      "don't goes",
+      "don't go",
+      "doesn't go",
+      "am not go"
+     ],
+     "answer": "don't go",
+     "explain": "không đi — I + don't + V\n→ Tôi không đi học vào Chủ nhật.",
+     "note": "Hiện tại đơn (phủ định):\nI/You/We/They + don't + V\nHe/She/It + doesn't + V\n(Sau don't/doesn't, động từ luôn ở dạng nguyên mẫu)"
+    },
+    {
+     "question": "Dad ___ TV in the morning.",
+     "options": [
+      "doesn't watches",
+      "don't watch",
+      "doesn't watch",
+      "isn't watch"
+     ],
+     "answer": "doesn't watch",
+     "explain": "không xem — he + doesn't + V (không thêm -es)\n→ Bố không xem TV vào buổi sáng.",
+     "note": "Hiện tại đơn (phủ định):\nI/You/We/They + don't + V\nHe/She/It + doesn't + V\n(Sau don't/doesn't, động từ luôn ở dạng nguyên mẫu)"
+    },
+    {
+     "question": "You ___ a calculator for this test.",
+     "options": [
+      "don't need",
+      "doesn't need",
+      "don't needs",
+      "aren't need"
+     ],
+     "answer": "don't need",
+     "explain": "không cần — you + don't + V\n→ Bạn không cần máy tính cho bài kiểm tra này.",
+     "note": "Hiện tại đơn (phủ định):\nI/You/We/They + don't + V\nHe/She/It + doesn't + V\n(Sau don't/doesn't, động từ luôn ở dạng nguyên mẫu)"
+    },
+    {
+     "question": "Our class ___ at seven on Mondays.",
+     "options": [
+      "doesn't start",
+      "don't start",
+      "isn't start",
+      "doesn't starts"
+     ],
+     "answer": "doesn't start",
+     "explain": "không bắt đầu — doesn't + V nguyên mẫu\n→ Lớp chúng tôi không bắt đầu lúc bảy giờ vào thứ Hai.",
+     "note": "Hiện tại đơn (phủ định):\nI/You/We/They + don't + V\nHe/She/It + doesn't + V\n(Sau don't/doesn't, động từ luôn ở dạng nguyên mẫu)"
+    },
+    {
+     "question": "I ___ the new teacher's name.",
+     "options": [
+      "don't know",
+      "doesn't know",
+      "am not know",
+      "don't knows"
+     ],
+     "answer": "don't know",
+     "explain": "không biết — I + don't + V\n→ Tôi không biết tên cô giáo mới.",
+     "note": "Hiện tại đơn (phủ định):\nI/You/We/They + don't + V\nHe/She/It + doesn't + V\n(Sau don't/doesn't, động từ luôn ở dạng nguyên mẫu)"
+    },
+    {
+     "question": "___ a bike to school?",
+     "options": [
+      "Are you ride",
+      "Do you ride",
+      "Does you ride",
+      "Do you rides"
+     ],
+     "answer": "Do you ride",
+     "explain": "bạn có đạp xe...không — Do + I/you/we/they + V?\n→ Bạn có đạp xe đến trường không?",
+     "note": "Hiện tại đơn (nghi vấn):\nDo + I/you/we/they + V?\nDoes + he/she/it + V?\nTrả lời ngắn: Yes, S + do/does. / No, S + don't/doesn't.\nCâu hỏi Wh-: Wh- + do/does + S + V?"
+    },
+    {
+     "question": "___ near the park?",
+     "options": [
+      "Is she live",
+      "Does she live",
+      "Do she live",
+      "Does she lives"
+     ],
+     "answer": "Does she live",
+     "explain": "cô ấy có sống...không — Does + he/she/it + V?\n→ Cô ấy có sống gần công viên không?",
+     "note": "Hiện tại đơn (nghi vấn):\nDo + I/you/we/they + V?\nDoes + he/she/it + V?\nTrả lời ngắn: Yes, S + do/does. / No, S + don't/doesn't.\nCâu hỏi Wh-: Wh- + do/does + S + V?"
+    },
+    {
+     "question": "Do you like art? ___.",
+     "options": [
+      "Yes, I am",
+      "Yes, I does",
+      "Yes, I don't",
+      "Yes, I do"
+     ],
+     "answer": "Yes, I do",
+     "explain": "có — trả lời ngắn: Yes, S + do\n→ Bạn có thích môn mỹ thuật không? Có.",
+     "note": "Hiện tại đơn (nghi vấn):\nDo + I/you/we/they + V?\nDoes + he/she/it + V?\nTrả lời ngắn: Yes, S + do/does. / No, S + don't/doesn't.\nCâu hỏi Wh-: Wh- + do/does + S + V?"
+    },
+    {
+     "question": "Does Hoa walk to school? ___.",
+     "options": [
+      "No, she isn't",
+      "No, she doesn't",
+      "No, she don't",
+      "No, she does"
+     ],
+     "answer": "No, she doesn't",
+     "explain": "không — trả lời ngắn: No, he/she/it + doesn't\n→ Hoa có đi bộ đến trường không? Không.",
+     "note": "Hiện tại đơn (nghi vấn):\nDo + I/you/we/they + V?\nDoes + he/she/it + V?\nTrả lời ngắn: Yes, S + do/does. / No, S + don't/doesn't.\nCâu hỏi Wh-: Wh- + do/does + S + V?"
+    },
+    {
+     "question": "___ a swimming pool?",
+     "options": [
+      "Does your school have",
+      "Do your school have",
+      "Is your school have",
+      "Does your school has"
+     ],
+     "answer": "Does your school have",
+     "explain": "trường bạn có...không — Does + CN số ít + have?\n→ Trường bạn có bể bơi không?",
+     "note": "Hiện tại đơn (nghi vấn):\nDo + I/you/we/they + V?\nDoes + he/she/it + V?\nTrả lời ngắn: Yes, S + do/does. / No, S + don't/doesn't.\nCâu hỏi Wh-: Wh- + do/does + S + V?"
+    },
+    {
+     "question": "___ history on Wednesdays?",
+     "options": [
+      "Do they study",
+      "Does they study",
+      "Do they studies",
+      "Are they study"
+     ],
+     "answer": "Do they study",
+     "explain": "họ có học...không — Do + they + V?\n→ Họ có học lịch sử vào thứ Tư không?",
+     "note": "Hiện tại đơn (nghi vấn):\nDo + I/you/we/they + V?\nDoes + he/she/it + V?\nTrả lời ngắn: Yes, S + do/does. / No, S + don't/doesn't.\nCâu hỏi Wh-: Wh- + do/does + S + V?"
+    },
+    {
+     "question": "Do you play chess at break time? ___.",
+     "options": [
+      "No, we doesn't",
+      "No, we don't",
+      "No, we aren't",
+      "No, we do"
+     ],
+     "answer": "No, we don't",
+     "explain": "không — trả lời ngắn: No, we + don't\n→ Các bạn có chơi cờ vào giờ ra chơi không? Không.",
+     "note": "Hiện tại đơn (nghi vấn):\nDo + I/you/we/they + V?\nDoes + he/she/it + V?\nTrả lời ngắn: Yes, S + do/does. / No, S + don't/doesn't.\nCâu hỏi Wh-: Wh- + do/does + S + V?"
+    },
+    {
+     "question": "Does Nam help his mum? ___.",
+     "options": [
+      "Yes, he does",
+      "Yes, he doesn't",
+      "Yes, he do",
+      "Yes, he is"
+     ],
+     "answer": "Yes, he does",
+     "explain": "có — trả lời ngắn: Yes, he/she/it + does\n→ Nam có giúp mẹ không? Có.",
+     "note": "Hiện tại đơn (nghi vấn):\nDo + I/you/we/they + V?\nDoes + he/she/it + V?\nTrả lời ngắn: Yes, S + do/does. / No, S + don't/doesn't.\nCâu hỏi Wh-: Wh- + do/does + S + V?"
+    },
+    {
+     "question": "___ the first lesson start?",
+     "options": [
+      "What time are",
+      "What time is",
+      "What time do",
+      "What time does"
+     ],
+     "answer": "What time does",
+     "explain": "mấy giờ — Wh- + does + CN số ít + V?\n→ Tiết học đầu tiên bắt đầu lúc mấy giờ?",
+     "note": "Hiện tại đơn (nghi vấn):\nDo + I/you/we/they + V?\nDoes + he/she/it + V?\nTrả lời ngắn: Yes, S + do/does. / No, S + don't/doesn't.\nCâu hỏi Wh-: Wh- + do/does + S + V?\n\nĐại từ phản thân:\nI → myself, you → yourself/yourselves, he → himself,\nshe → herself, it → itself, we → ourselves, they → themselves\n• Dùng khi chủ ngữ và tân ngữ là một\n• Nhấn mạnh: đặt sau chủ ngữ hoặc cuối câu\n• by + đại từ phản thân = một mình, tự làm"
+    },
+    {
+     "question": "___ have lunch?",
+     "options": [
+      "Where are you",
+      "Where does you",
+      "Where do you",
+      "Where you do"
+     ],
+     "answer": "Where do you",
+     "explain": "ở đâu — Wh- + do + you + V?\n→ Bạn ăn trưa ở đâu?",
+     "note": "Hiện tại đơn (nghi vấn):\nDo + I/you/we/they + V?\nDoes + he/she/it + V?\nTrả lời ngắn: Yes, S + do/does. / No, S + don't/doesn't.\nCâu hỏi Wh-: Wh- + do/does + S + V?\n\nĐại từ phản thân:\nI → myself, you → yourself/yourselves, he → himself,\nshe → herself, it → itself, we → ourselves, they → themselves\n• Dùng khi chủ ngữ và tân ngữ là một\n• Nhấn mạnh: đặt sau chủ ngữ hoặc cuối câu\n• by + đại từ phản thân = một mình, tự làm"
+    },
+    {
+     "question": "___ to school?",
+     "options": [
+      "Are you walk",
+      "Does you walk",
+      "Do you walk",
+      "Do you walks"
+     ],
+     "answer": "Do you walk",
+     "explain": "bạn có đi bộ...không — Do + you + V?\n→ Bạn có đi bộ đến trường không?",
+     "note": "Hiện tại đơn (nghi vấn):\nDo + I/you/we/they + V?\nDoes + he/she/it + V?\nTrả lời ngắn: Yes, S + do/does. / No, S + don't/doesn't.\nCâu hỏi Wh-: Wh- + do/does + S + V?\n\nĐại từ phản thân:\nI → myself, you → yourself/yourselves, he → himself,\nshe → herself, it → itself, we → ourselves, they → themselves\n• Dùng khi chủ ngữ và tân ngữ là một\n• Nhấn mạnh: đặt sau chủ ngữ hoặc cuối câu\n• by + đại từ phản thân = một mình, tự làm"
+    },
+    {
+     "question": "___ the art club meet?",
+     "options": [
+      "When is",
+      "When does",
+      "When do",
+      "When are"
+     ],
+     "answer": "When does",
+     "explain": "khi nào — Wh- + does + CN số ít + V?\n→ Câu lạc bộ mỹ thuật họp khi nào?",
+     "note": "Hiện tại đơn (nghi vấn):\nDo + I/you/we/they + V?\nDoes + he/she/it + V?\nTrả lời ngắn: Yes, S + do/does. / No, S + don't/doesn't.\nCâu hỏi Wh-: Wh- + do/does + S + V?\n\nĐại từ phản thân:\nI → myself, you → yourself/yourselves, he → himself,\nshe → herself, it → itself, we → ourselves, they → themselves\n• Dùng khi chủ ngữ và tân ngữ là một\n• Nhấn mạnh: đặt sau chủ ngữ hoặc cuối câu\n• by + đại từ phản thân = một mình, tự làm"
+    },
+    {
+     "question": "Ouch! I cut ___ with the scissors.",
+     "options": [
+      "myself",
+      "myselves",
+      "himself",
+      "me"
+     ],
+     "answer": "myself",
+     "explain": "chính tôi — I → myself\n→ Ái! Tôi bị kéo cắt vào tay.",
+     "note": "Hiện tại đơn (nghi vấn):\nDo + I/you/we/they + V?\nDoes + he/she/it + V?\nTrả lời ngắn: Yes, S + do/does. / No, S + don't/doesn't.\nCâu hỏi Wh-: Wh- + do/does + S + V?\n\nĐại từ phản thân:\nI → myself, you → yourself/yourselves, he → himself,\nshe → herself, it → itself, we → ourselves, they → themselves\n• Dùng khi chủ ngữ và tân ngữ là một\n• Nhấn mạnh: đặt sau chủ ngữ hoặc cuối câu\n• by + đại từ phản thân = một mình, tự làm"
+    },
+    {
+     "question": "She looks at ___ in the mirror.",
+     "options": [
+      "hers",
+      "herself",
+      "himself",
+      "her"
+     ],
+     "answer": "herself",
+     "explain": "chính cô ấy — she → herself\n→ Cô ấy ngắm mình trong gương.",
+     "note": "Hiện tại đơn (nghi vấn):\nDo + I/you/we/they + V?\nDoes + he/she/it + V?\nTrả lời ngắn: Yes, S + do/does. / No, S + don't/doesn't.\nCâu hỏi Wh-: Wh- + do/does + S + V?\n\nĐại từ phản thân:\nI → myself, you → yourself/yourselves, he → himself,\nshe → herself, it → itself, we → ourselves, they → themselves\n• Dùng khi chủ ngữ và tân ngữ là một\n• Nhấn mạnh: đặt sau chủ ngữ hoặc cuối câu\n• by + đại từ phản thân = một mình, tự làm"
+    },
+    {
+     "question": "Tom hurts ___ in the P.E. lesson.",
+     "options": [
+      "his",
+      "him",
+      "hisself",
+      "himself"
+     ],
+     "answer": "himself",
+     "explain": "chính anh ấy — he → himself\n→ Tom bị đau trong giờ thể dục.",
+     "note": "Hiện tại đơn (nghi vấn):\nDo + I/you/we/they + V?\nDoes + he/she/it + V?\nTrả lời ngắn: Yes, S + do/does. / No, S + don't/doesn't.\nCâu hỏi Wh-: Wh- + do/does + S + V?\n\nĐại từ phản thân:\nI → myself, you → yourself/yourselves, he → himself,\nshe → herself, it → itself, we → ourselves, they → themselves\n• Dùng khi chủ ngữ và tân ngữ là một\n• Nhấn mạnh: đặt sau chủ ngữ hoặc cuối câu\n• by + đại từ phản thân = một mình, tự làm"
+    },
+    {
+     "question": "The children enjoy ___ at the school festival.",
+     "options": [
+      "them",
+      "theirselves",
+      "themself",
+      "themselves"
+     ],
+     "answer": "themselves",
+     "explain": "chính họ — they → themselves\n→ Bọn trẻ vui chơi thỏa thích ở lễ hội trường.",
+     "note": "Hiện tại đơn (nghi vấn):\nDo + I/you/we/they + V?\nDoes + he/she/it + V?\nTrả lời ngắn: Yes, S + do/does. / No, S + don't/doesn't.\nCâu hỏi Wh-: Wh- + do/does + S + V?\n\nĐại từ phản thân:\nI → myself, you → yourself/yourselves, he → himself,\nshe → herself, it → itself, we → ourselves, they → themselves\n• Dùng khi chủ ngữ và tân ngữ là một\n• Nhấn mạnh: đặt sau chủ ngữ hoặc cuối câu\n• by + đại từ phản thân = một mình, tự làm"
+    },
+    {
+     "question": "Be careful! Don't burn ___.",
+     "options": [
+      "yours",
+      "your",
+      "yourself",
+      "you"
+     ],
+     "answer": "yourself",
+     "explain": "chính bạn — you (1 người) → yourself\n→ Cẩn thận! Đừng để bị bỏng.",
+     "note": "Đại từ phản thân:\nI → myself, you → yourself/yourselves, he → himself,\nshe → herself, it → itself, we → ourselves, they → themselves\n• Dùng khi chủ ngữ và tân ngữ là một\n• Nhấn mạnh: đặt sau chủ ngữ hoặc cuối câu\n• by + đại từ phản thân = một mình, tự làm"
+    },
+    {
+     "question": "We introduce ___ to the new teacher.",
+     "options": [
+      "ourselves",
+      "us",
+      "ours",
+      "ourself"
+     ],
+     "answer": "ourselves",
+     "explain": "chính chúng tôi — we → ourselves\n→ Chúng tôi tự giới thiệu với thầy giáo mới.",
+     "note": "Đại từ phản thân:\nI → myself, you → yourself/yourselves, he → himself,\nshe → herself, it → itself, we → ourselves, they → themselves\n• Dùng khi chủ ngữ và tân ngữ là một\n• Nhấn mạnh: đặt sau chủ ngữ hoặc cuối câu\n• by + đại từ phản thân = một mình, tự làm"
+    },
+    {
+     "question": "The cat washes ___ every morning.",
+     "options": [
+      "its",
+      "itsself",
+      "itself",
+      "it"
+     ],
+     "answer": "itself",
+     "explain": "chính nó — it → itself\n→ Con mèo tự liếm sạch mình mỗi sáng.",
+     "note": "Đại từ phản thân:\nI → myself, you → yourself/yourselves, he → himself,\nshe → herself, it → itself, we → ourselves, they → themselves\n• Dùng khi chủ ngữ và tân ngữ là một\n• Nhấn mạnh: đặt sau chủ ngữ hoặc cuối câu\n• by + đại từ phản thân = một mình, tự làm"
+    },
+    {
+     "question": "Children, please help ___ to the cake.",
+     "options": [
+      "yourself",
+      "yourselves",
+      "you",
+      "yours"
+     ],
+     "answer": "yourselves",
+     "explain": "chính các bạn — you (nhiều người) → yourselves\n→ Các con cứ tự nhiên lấy bánh nhé.",
+     "note": "Đại từ phản thân:\nI → myself, you → yourself/yourselves, he → himself,\nshe → herself, it → itself, we → ourselves, they → themselves\n• Dùng khi chủ ngữ và tân ngữ là một\n• Nhấn mạnh: đặt sau chủ ngữ hoặc cuối câu\n• by + đại từ phản thân = một mình, tự làm"
+    },
+    {
+     "question": "Look at this picture. I ___.",
+     "options": [
+      "painted it mine",
+      "painted it myself",
+      "painted it by me",
+      "painted it me"
+     ],
+     "answer": "painted it myself",
+     "explain": "tự tôi vẽ — nhấn mạnh, đặt cuối câu\n→ Nhìn bức tranh này đi. Tự tôi vẽ đấy.",
+     "note": "Đại từ phản thân:\nI → myself, you → yourself/yourselves, he → himself,\nshe → herself, it → itself, we → ourselves, they → themselves\n• Dùng khi chủ ngữ và tân ngữ là một\n• Nhấn mạnh: đặt sau chủ ngữ hoặc cuối câu\n• by + đại từ phản thân = một mình, tự làm"
+    },
+    {
+     "question": "___ opens the new library today.",
+     "options": [
+      "The headteacher itself",
+      "The headteacher hisself",
+      "The headteacher himself",
+      "The headteacher him"
+     ],
+     "answer": "The headteacher himself",
+     "explain": "chính thầy hiệu trưởng — nhấn mạnh, đặt ngay sau chủ ngữ\n→ Hôm nay chính thầy hiệu trưởng khai trương thư viện mới.",
+     "note": "Đại từ phản thân:\nI → myself, you → yourself/yourselves, he → himself,\nshe → herself, it → itself, we → ourselves, they → themselves\n• Dùng khi chủ ngữ và tân ngữ là một\n• Nhấn mạnh: đặt sau chủ ngữ hoặc cuối câu\n• by + đại từ phản thân = một mình, tự làm"
+    },
+    {
+     "question": "Mum always ___.",
+     "options": [
+      "makes the cake her",
+      "makes the cake hers",
+      "makes the cake herself",
+      "make the cake herself"
+     ],
+     "answer": "makes the cake herself",
+     "explain": "tự tay làm bánh — nhấn mạnh người làm\n→ Mẹ luôn tự tay làm bánh.",
+     "note": "Đại từ phản thân:\nI → myself, you → yourself/yourselves, he → himself,\nshe → herself, it → itself, we → ourselves, they → themselves\n• Dùng khi chủ ngữ và tân ngữ là một\n• Nhấn mạnh: đặt sau chủ ngữ hoặc cuối câu\n• by + đại từ phản thân = một mình, tự làm"
+    },
+    {
+     "question": "___ clean the classroom.",
+     "options": [
+      "The students theirselves",
+      "The students themselves",
+      "The students themself",
+      "The students them"
+     ],
+     "answer": "The students themselves",
+     "explain": "chính các học sinh — nhấn mạnh, sau chủ ngữ\n→ Chính các học sinh tự dọn lớp học.",
+     "note": "Đại từ phản thân:\nI → myself, you → yourself/yourselves, he → himself,\nshe → herself, it → itself, we → ourselves, they → themselves\n• Dùng khi chủ ngữ và tân ngữ là một\n• Nhấn mạnh: đặt sau chủ ngữ hoặc cuối câu\n• by + đại từ phản thân = một mình, tự làm\n\nGiao tiếp:\n• Giới thiệu: This is + tên\n• Đáp lại: Nice / Pleased / Glad to meet you\n• Rủ rê: Let's + V nguyên mẫu"
+    },
+    {
+     "question": "Grandpa often sits ___ in the garden.",
+     "options": [
+      "by his",
+      "by himself",
+      "by hisself",
+      "by him"
+     ],
+     "answer": "by himself",
+     "explain": "một mình (anh ấy) — by + đại từ phản thân\n→ Ông thường ngồi một mình trong vườn.",
+     "note": "Đại từ phản thân:\nI → myself, you → yourself/yourselves, he → himself,\nshe → herself, it → itself, we → ourselves, they → themselves\n• Dùng khi chủ ngữ và tân ngữ là một\n• Nhấn mạnh: đặt sau chủ ngữ hoặc cuối câu\n• by + đại từ phản thân = một mình, tự làm\n\nGiao tiếp:\n• Giới thiệu: This is + tên\n• Đáp lại: Nice / Pleased / Glad to meet you\n• Rủ rê: Let's + V nguyên mẫu"
+    },
+    {
+     "question": "Linh walks to school ___.",
+     "options": [
+      "by hers",
+      "by she",
+      "by her",
+      "by herself"
+     ],
+     "answer": "by herself",
+     "explain": "một mình (cô ấy), không ai giúp\n→ Linh tự đi bộ đến trường một mình.",
+     "note": "Đại từ phản thân:\nI → myself, you → yourself/yourselves, he → himself,\nshe → herself, it → itself, we → ourselves, they → themselves\n• Dùng khi chủ ngữ và tân ngữ là một\n• Nhấn mạnh: đặt sau chủ ngữ hoặc cuối câu\n• by + đại từ phản thân = một mình, tự làm\n\nGiao tiếp:\n• Giới thiệu: This is + tên\n• Đáp lại: Nice / Pleased / Glad to meet you\n• Rủ rê: Let's + V nguyên mẫu"
+    },
+    {
+     "question": "I can do this exercise ___.",
+     "options": [
+      "by my",
+      "by mine",
+      "by me",
+      "by myself"
+     ],
+     "answer": "by myself",
+     "explain": "một mình tôi, tự làm\n→ Tôi có thể tự làm bài tập này.",
+     "note": "Đại từ phản thân:\nI → myself, you → yourself/yourselves, he → himself,\nshe → herself, it → itself, we → ourselves, they → themselves\n• Dùng khi chủ ngữ và tân ngữ là một\n• Nhấn mạnh: đặt sau chủ ngữ hoặc cuối câu\n• by + đại từ phản thân = một mình, tự làm\n\nGiao tiếp:\n• Giới thiệu: This is + tên\n• Đáp lại: Nice / Pleased / Glad to meet you\n• Rủ rê: Let's + V nguyên mẫu"
+    },
+    {
+     "question": "The twins cook dinner ___.",
+     "options": [
+      "by themself",
+      "by them",
+      "by theirs",
+      "by themselves"
+     ],
+     "answer": "by themselves",
+     "explain": "tự họ, không ai giúp\n→ Hai anh em sinh đôi tự nấu bữa tối.",
+     "note": "Đại từ phản thân:\nI → myself, you → yourself/yourselves, he → himself,\nshe → herself, it → itself, we → ourselves, they → themselves\n• Dùng khi chủ ngữ và tân ngữ là một\n• Nhấn mạnh: đặt sau chủ ngữ hoặc cuối câu\n• by + đại từ phản thân = một mình, tự làm\n\nGiao tiếp:\n• Giới thiệu: This is + tên\n• Đáp lại: Nice / Pleased / Glad to meet you\n• Rủ rê: Let's + V nguyên mẫu"
+    },
+    {
+     "question": "Mum, ___ Hoa, my new classmate.",
+     "options": [
+      "this is",
+      "These are",
+      "That are",
+      "This are"
+     ],
+     "answer": "this is",
+     "explain": "đây là — giới thiệu người khác\n→ Mẹ ơi, đây là Hoa, bạn cùng lớp mới của con.",
+     "note": "Đại từ phản thân:\nI → myself, you → yourself/yourselves, he → himself,\nshe → herself, it → itself, we → ourselves, they → themselves\n• Dùng khi chủ ngữ và tân ngữ là một\n• Nhấn mạnh: đặt sau chủ ngữ hoặc cuối câu\n• by + đại từ phản thân = một mình, tự làm\n\nGiao tiếp:\n• Giới thiệu: This is + tên\n• Đáp lại: Nice / Pleased / Glad to meet you\n• Rủ rê: Let's + V nguyên mẫu"
+    },
+    {
+     "question": "Hi, Hoa. ___!",
+     "options": [
+      "Nice meet you",
+      "Nice to meet you",
+      "Nice to meeting you",
+      "Nice to meets you"
+     ],
+     "answer": "Nice to meet you",
+     "explain": "rất vui được gặp bạn\n→ Chào Hoa. Rất vui được gặp cháu!",
+     "note": "Đại từ phản thân:\nI → myself, you → yourself/yourselves, he → himself,\nshe → herself, it → itself, we → ourselves, they → themselves\n• Dùng khi chủ ngữ và tân ngữ là một\n• Nhấn mạnh: đặt sau chủ ngữ hoặc cuối câu\n• by + đại từ phản thân = một mình, tự làm\n\nGiao tiếp:\n• Giới thiệu: This is + tên\n• Đáp lại: Nice / Pleased / Glad to meet you\n• Rủ rê: Let's + V nguyên mẫu"
+    },
+    {
+     "question": "___, Mr Long.",
+     "options": [
+      "Pleased to meeting you",
+      "Pleased to meet you",
+      "Please to meet you",
+      "Pleased meet you"
+     ],
+     "answer": "Pleased to meet you",
+     "explain": "rất hân hạnh được gặp\n→ Rất hân hạnh được gặp thầy Long.",
+     "note": "Giao tiếp:\n• Giới thiệu: This is + tên\n• Đáp lại: Nice / Pleased / Glad to meet you\n• Rủ rê: Let's + V nguyên mẫu"
+    },
+    {
+     "question": "___, Lan.",
+     "options": [
+      "Its lovely to meet you",
+      "It's lovely to meet you",
+      "It's lovely to meeting you",
+      "It's lovely meet you"
+     ],
+     "answer": "It's lovely to meet you",
+     "explain": "thật vui được gặp bạn\n→ Thật vui được gặp bạn, Lan.",
+     "note": "Giao tiếp:\n• Giới thiệu: This is + tên\n• Đáp lại: Nice / Pleased / Glad to meet you\n• Rủ rê: Let's + V nguyên mẫu"
+    },
+    {
+     "question": "___, too.",
+     "options": [
+      "Glad to meet you",
+      "Glad meet you",
+      "Glad to meeting you",
+      "Glad to met you"
+     ],
+     "answer": "Glad to meet you",
+     "explain": "rất vui được gặp\n→ Mình cũng rất vui được gặp bạn.",
+     "note": "Giao tiếp:\n• Giới thiệu: This is + tên\n• Đáp lại: Nice / Pleased / Glad to meet you\n• Rủ rê: Let's + V nguyên mẫu"
+    },
+    {
+     "question": "___, Mrs Thu.",
+     "options": [
+      "It's pleasure to meet you",
+      "It's a pleasure to meet you",
+      "It's a pleasure meet you",
+      "It's a pleasure to meeting you"
+     ],
+     "answer": "It's a pleasure to meet you",
+     "explain": "rất hân hạnh được gặp\n→ Rất hân hạnh được gặp cô Thu.",
+     "note": "Giao tiếp:\n• Giới thiệu: This is + tên\n• Đáp lại: Nice / Pleased / Glad to meet you\n• Rủ rê: Let's + V nguyên mẫu"
+    },
+    {
+     "question": "___ books in the library.",
+     "options": [
+      "Let's to read",
+      "Let's reads",
+      "Let's reading",
+      "Let's read"
+     ],
+     "answer": "Let's read",
+     "explain": "chúng ta hãy đọc — Let's + V nguyên mẫu\n→ Chúng ta đọc sách ở thư viện nhé.",
+     "note": "Giao tiếp:\n• Giới thiệu: This is + tên\n• Đáp lại: Nice / Pleased / Glad to meet you\n• Rủ rê: Let's + V nguyên mẫu"
+    },
+    {
+     "question": "___ hide and seek at break time.",
+     "options": [
+      "Let's plays",
+      "Let's playing",
+      "Let's to play",
+      "Let's play"
+     ],
+     "answer": "Let's play",
+     "explain": "chúng ta hãy chơi — Let's + V nguyên mẫu\n→ Giờ ra chơi mình chơi trốn tìm nhé.",
+     "note": "Giao tiếp:\n• Giới thiệu: This is + tên\n• Đáp lại: Nice / Pleased / Glad to meet you\n• Rủ rê: Let's + V nguyên mẫu"
+    },
+    {
+     "question": "___ the English club.",
+     "options": [
+      "Let's joins",
+      "Let's to join",
+      "Let's joining",
+      "Let's join"
+     ],
+     "answer": "Let's join",
+     "explain": "chúng ta hãy tham gia — Let's + V nguyên mẫu\n→ Mình tham gia câu lạc bộ tiếng Anh nhé.",
+     "note": "Giao tiếp:\n• Giới thiệu: This is + tên\n• Đáp lại: Nice / Pleased / Glad to meet you\n• Rủ rê: Let's + V nguyên mẫu"
+    }
+   ]
+  },
+  {
+   "title": "Unit 2: My House",
+   "icon": "🏠",
+   "image": "data:image/jpeg;base64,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",
+   "note": "Mạo từ a / an (dùng với danh từ đếm được số ít):\n• a + âm phụ âm (a lamp, a uniform /ju/)\n• an + âm nguyên âm (an eraser, an hour – h câm)\nXét theo ÂM đọc, không theo chữ cái.\n\nSome / Any:\n• some: câu khẳng định\n• any: câu phủ định và câu hỏi\nĐi với danh từ số nhiều hoặc danh từ không đếm được.\n\nThere is / There are:\n• There is + danh từ số ít / không đếm được\n• There are + danh từ số nhiều\nPhủ định: There isn't / There aren't\nCâu hỏi: Is there...? / Are there...?\n\nHow many / How much:\n• How many + danh từ số nhiều + are there?\n• How much + danh từ không đếm được + is there?\n\nGiới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)\n\nSở hữu cách:\n• Danh từ số ít + 's (Nam's bike)\n• Số nhiều tận cùng -s → chỉ thêm ' (parents' room)\n• Số nhiều bất quy tắc + 's (children's room)\n• Đồ vật: N + of + N (the legs of the table)\n\nLời gợi ý:\n• Let's + V\n• Shall we + V?\n• Why don't we/you + V?\n• How about / What about + V-ing?\n• I suggest + V-ing / I suggest (that) S + should + V",
+   "questions": [
+    {
+     "question": "There is ___ in my pencil case.",
+     "options": [
+      "a eraser",
+      "an eraser",
+      "an erasers",
+      "a erasers"
+     ],
+     "answer": "an eraser",
+     "explain": "một cục tẩy — an + nguyên âm\n→ Có một cục tẩy trong hộp bút của tôi.",
+     "note": "Mạo từ a / an (dùng với danh từ đếm được số ít):\n• a + âm phụ âm (a lamp, a uniform /ju/)\n• an + âm nguyên âm (an eraser, an hour – h câm)\nXét theo ÂM đọc, không theo chữ cái."
+    },
+    {
+     "question": "Is there ___ on your desk?",
+     "options": [
+      "an lamp",
+      "a lamp",
+      "a lamps",
+      "an lamps"
+     ],
+     "answer": "a lamp",
+     "explain": "một cái đèn — a + phụ âm\n→ Trên bàn học của bạn có đèn không?",
+     "note": "Mạo từ a / an (dùng với danh từ đếm được số ít):\n• a + âm phụ âm (a lamp, a uniform /ju/)\n• an + âm nguyên âm (an eraser, an hour – h câm)\nXét theo ÂM đọc, không theo chữ cái."
+    },
+    {
+     "question": "There is ___ behind the door.",
+     "options": [
+      "a umbrellas",
+      "an umbrella",
+      "an umbrellas",
+      "a umbrella"
+     ],
+     "answer": "an umbrella",
+     "explain": "một cái ô — an + nguyên âm u\n→ Có một cái ô sau cánh cửa.",
+     "note": "Mạo từ a / an (dùng với danh từ đếm được số ít):\n• a + âm phụ âm (a lamp, a uniform /ju/)\n• an + âm nguyên âm (an eraser, an hour – h câm)\nXét theo ÂM đọc, không theo chữ cái."
+    },
+    {
+     "question": "I do my homework for ___.",
+     "options": [
+      "a hours",
+      "an hours",
+      "an hour",
+      "a hour"
+     ],
+     "answer": "an hour",
+     "explain": "một giờ — an + h câm\n→ Tôi làm bài tập trong một giờ.",
+     "note": "Mạo từ a / an (dùng với danh từ đếm được số ít):\n• a + âm phụ âm (a lamp, a uniform /ju/)\n• an + âm nguyên âm (an eraser, an hour – h câm)\nXét theo ÂM đọc, không theo chữ cái."
+    },
+    {
+     "question": "Every student wears ___.",
+     "options": [
+      "a uniform",
+      "a uniforms",
+      "an uniform",
+      "an uniforms"
+     ],
+     "answer": "a uniform",
+     "explain": "một bộ đồng phục — u đọc /ju/ nên dùng a\n→ Mỗi học sinh đều mặc đồng phục.",
+     "note": "Mạo từ a / an (dùng với danh từ đếm được số ít):\n• a + âm phụ âm (a lamp, a uniform /ju/)\n• an + âm nguyên âm (an eraser, an hour – h câm)\nXét theo ÂM đọc, không theo chữ cái."
+    },
+    {
+     "question": "There is ___ in the living room.",
+     "options": [
+      "an armchairs",
+      "a armchair",
+      "an armchair",
+      "a armchairs"
+     ],
+     "answer": "an armchair",
+     "explain": "một cái ghế bành — an + nguyên âm a\n→ Có một chiếc ghế bành trong phòng khách.",
+     "note": "Mạo từ a / an (dùng với danh từ đếm được số ít):\n• a + âm phụ âm (a lamp, a uniform /ju/)\n• an + âm nguyên âm (an eraser, an hour – h câm)\nXét theo ÂM đọc, không theo chữ cái."
+    },
+    {
+     "question": "Is there ___ in the kitchen?",
+     "options": [
+      "an fridges",
+      "an fridge",
+      "a fridge",
+      "a fridges"
+     ],
+     "answer": "a fridge",
+     "explain": "một cái tủ lạnh — a + phụ âm\n→ Trong bếp có tủ lạnh không?",
+     "note": "Mạo từ a / an (dùng với danh từ đếm được số ít):\n• a + âm phụ âm (a lamp, a uniform /ju/)\n• an + âm nguyên âm (an eraser, an hour – h câm)\nXét theo ÂM đọc, không theo chữ cái."
+    },
+    {
+     "question": "My aunt has ___ in her kitchen.",
+     "options": [
+      "an oven",
+      "an ovens",
+      "a ovens",
+      "a oven"
+     ],
+     "answer": "an oven",
+     "explain": "một cái lò nướng — an + nguyên âm o\n→ Cô tôi có một chiếc lò nướng trong bếp.",
+     "note": "Mạo từ a / an (dùng với danh từ đếm được số ít):\n• a + âm phụ âm (a lamp, a uniform /ju/)\n• an + âm nguyên âm (an eraser, an hour – h câm)\nXét theo ÂM đọc, không theo chữ cái."
+    },
+    {
+     "question": "There are ___ on the shelf.",
+     "options": [
+      "some notebooks",
+      "some notebook",
+      "any notebooks",
+      "a notebooks"
+     ],
+     "answer": "some notebooks",
+     "explain": "vài quyển vở — some + DT số nhiều, câu (+)\n→ Có vài quyển vở trên giá.",
+     "note": "Some / Any:\n• some: câu khẳng định\n• any: câu phủ định và câu hỏi\nĐi với danh từ số nhiều hoặc danh từ không đếm được."
+    },
+    {
+     "question": "There is ___ in the fridge.",
+     "options": [
+      "some milks",
+      "any milk",
+      "some milk",
+      "a milk"
+     ],
+     "answer": "some milk",
+     "explain": "một ít sữa — some + DT không đếm được, câu (+)\n→ Có một ít sữa trong tủ lạnh.",
+     "note": "Some / Any:\n• some: câu khẳng định\n• any: câu phủ định và câu hỏi\nĐi với danh từ số nhiều hoặc danh từ không đếm được."
+    },
+    {
+     "question": "There aren't ___ in the yard.",
+     "options": [
+      "any chair",
+      "any chairs",
+      "some chairs",
+      "a chairs"
+     ],
+     "answer": "any chairs",
+     "explain": "cái ghế nào — any trong câu (−)\n→ Ngoài sân không có cái ghế nào.",
+     "note": "Some / Any:\n• some: câu khẳng định\n• any: câu phủ định và câu hỏi\nĐi với danh từ số nhiều hoặc danh từ không đếm được."
+    },
+    {
+     "question": "Is there ___ in the bottle?",
+     "options": [
+      "any waters",
+      "many water",
+      "any water",
+      "a water"
+     ],
+     "answer": "any water",
+     "explain": "chút nước nào — any trong câu (?)\n→ Trong chai còn nước không?",
+     "note": "Some / Any:\n• some: câu khẳng định\n• any: câu phủ định và câu hỏi\nĐi với danh từ số nhiều hoặc danh từ không đếm được."
+    },
+    {
+     "question": "Are there ___ in your bedroom?",
+     "options": [
+      "much posters",
+      "a posters",
+      "any posters",
+      "any poster"
+     ],
+     "answer": "any posters",
+     "explain": "tấm áp phích nào — any trong câu (?)\n→ Phòng ngủ của bạn có áp phích nào không?",
+     "note": "Some / Any:\n• some: câu khẳng định\n• any: câu phủ định và câu hỏi\nĐi với danh từ số nhiều hoặc danh từ không đếm được."
+    },
+    {
+     "question": "There is ___ in the pot.",
+     "options": [
+      "some rice",
+      "any rice",
+      "some rices",
+      "a rice"
+     ],
+     "answer": "some rice",
+     "explain": "một ít cơm — some + DT không đếm được\n→ Có một ít cơm trong nồi.",
+     "note": "Some / Any:\n• some: câu khẳng định\n• any: câu phủ định và câu hỏi\nĐi với danh từ số nhiều hoặc danh từ không đếm được."
+    },
+    {
+     "question": "There isn't ___ in the kitchen.",
+     "options": [
+      "some bread",
+      "any bread",
+      "any breads",
+      "a bread"
+     ],
+     "answer": "any bread",
+     "explain": "chút bánh mì nào — any trong câu (−)\n→ Trong bếp không có chút bánh mì nào.",
+     "note": "Some / Any:\n• some: câu khẳng định\n• any: câu phủ định và câu hỏi\nĐi với danh từ số nhiều hoặc danh từ không đếm được."
+    },
+    {
+     "question": "There are ___ in the vase.",
+     "options": [
+      "some flower",
+      "a flowers",
+      "any flowers",
+      "some flowers"
+     ],
+     "answer": "some flowers",
+     "explain": "vài bông hoa — some trong câu (+)\n→ Có vài bông hoa trong bình.",
+     "note": "Some / Any:\n• some: câu khẳng định\n• any: câu phủ định và câu hỏi\nĐi với danh từ số nhiều hoặc danh từ không đếm được."
+    },
+    {
+     "question": "We don't have ___.",
+     "options": [
+      "some juice",
+      "any juice",
+      "a juice",
+      "any juices"
+     ],
+     "answer": "any juice",
+     "explain": "chút nước ép nào — any trong câu (−)\n→ Chúng tôi không có chút nước ép nào.",
+     "note": "Some / Any:\n• some: câu khẳng định\n• any: câu phủ định và câu hỏi\nĐi với danh từ số nhiều hoặc danh từ không đếm được.\n\nThere is / There are:\n• There is + danh từ số ít / không đếm được\n• There are + danh từ số nhiều\nPhủ định: There isn't / There aren't\nCâu hỏi: Is there...? / Are there...?"
+    },
+    {
+     "question": "There are ___ on the sofa.",
+     "options": [
+      "a cushions",
+      "any cushions",
+      "some cushion",
+      "some cushions"
+     ],
+     "answer": "some cushions",
+     "explain": "vài cái gối tựa — some trong câu (+)\n→ Có vài cái gối tựa trên ghế sofa.",
+     "note": "Some / Any:\n• some: câu khẳng định\n• any: câu phủ định và câu hỏi\nĐi với danh từ số nhiều hoặc danh từ không đếm được.\n\nThere is / There are:\n• There is + danh từ số ít / không đếm được\n• There are + danh từ số nhiều\nPhủ định: There isn't / There aren't\nCâu hỏi: Is there...? / Are there...?"
+    },
+    {
+     "question": "There is ___ on the plate.",
+     "options": [
+      "some cheese",
+      "a cheese",
+      "some cheeses",
+      "any cheese"
+     ],
+     "answer": "some cheese",
+     "explain": "một ít phô mai — some + DT không đếm được\n→ Có một ít phô mai trên đĩa.",
+     "note": "Some / Any:\n• some: câu khẳng định\n• any: câu phủ định và câu hỏi\nĐi với danh từ số nhiều hoặc danh từ không đếm được.\n\nThere is / There are:\n• There is + danh từ số ít / không đếm được\n• There are + danh từ số nhiều\nPhủ định: There isn't / There aren't\nCâu hỏi: Is there...? / Are there...?"
+    },
+    {
+     "question": "Are there ___ in the fridge?",
+     "options": [
+      "any egg",
+      "any eggs",
+      "much eggs",
+      "a eggs"
+     ],
+     "answer": "any eggs",
+     "explain": "quả trứng nào — any trong câu (?)\n→ Trong tủ lạnh có quả trứng nào không?",
+     "note": "Some / Any:\n• some: câu khẳng định\n• any: câu phủ định và câu hỏi\nĐi với danh từ số nhiều hoặc danh từ không đếm được.\n\nThere is / There are:\n• There is + danh từ số ít / không đếm được\n• There are + danh từ số nhiều\nPhủ định: There isn't / There aren't\nCâu hỏi: Is there...? / Are there...?"
+    },
+    {
+     "question": "___ a clock on the wall.",
+     "options": [
+      "There be",
+      "Their is",
+      "There are",
+      "There is"
+     ],
+     "answer": "There is",
+     "explain": "có — There is + DT số ít / không đếm được\n→ Có một cái đồng hồ trên tường.",
+     "note": "Some / Any:\n• some: câu khẳng định\n• any: câu phủ định và câu hỏi\nĐi với danh từ số nhiều hoặc danh từ không đếm được.\n\nThere is / There are:\n• There is + danh từ số ít / không đếm được\n• There are + danh từ số nhiều\nPhủ định: There isn't / There aren't\nCâu hỏi: Is there...? / Are there...?"
+    },
+    {
+     "question": "___ three bedrooms in my house.",
+     "options": [
+      "There is",
+      "There be",
+      "There are",
+      "There have"
+     ],
+     "answer": "There are",
+     "explain": "có — There are + DT số nhiều\n→ Nhà tôi có ba phòng ngủ.",
+     "note": "Some / Any:\n• some: câu khẳng định\n• any: câu phủ định và câu hỏi\nĐi với danh từ số nhiều hoặc danh từ không đếm được.\n\nThere is / There are:\n• There is + danh từ số ít / không đếm được\n• There are + danh từ số nhiều\nPhủ định: There isn't / There aren't\nCâu hỏi: Is there...? / Are there...?"
+    },
+    {
+     "question": "___ a garage in our house.",
+     "options": [
+      "There not",
+      "There don't",
+      "There aren't",
+      "There isn't"
+     ],
+     "answer": "There isn't",
+     "explain": "không có — There isn't + a/an/any\n→ Nhà chúng tôi không có nhà để xe.",
+     "note": "Some / Any:\n• some: câu khẳng định\n• any: câu phủ định và câu hỏi\nĐi với danh từ số nhiều hoặc danh từ không đếm được.\n\nThere is / There are:\n• There is + danh từ số ít / không đếm được\n• There are + danh từ số nhiều\nPhủ định: There isn't / There aren't\nCâu hỏi: Is there...? / Are there...?"
+    },
+    {
+     "question": "___ any pictures in the hall.",
+     "options": [
+      "There don't",
+      "There isn't",
+      "There not are",
+      "There aren't"
+     ],
+     "answer": "There aren't",
+     "explain": "không có — There aren't + any + DT số nhiều\n→ Hành lang không có bức tranh nào.",
+     "note": "Some / Any:\n• some: câu khẳng định\n• any: câu phủ định và câu hỏi\nĐi với danh từ số nhiều hoặc danh từ không đếm được.\n\nThere is / There are:\n• There is + danh từ số ít / không đếm được\n• There are + danh từ số nhiều\nPhủ định: There isn't / There aren't\nCâu hỏi: Is there...? / Are there...?"
+    },
+    {
+     "question": "___ a bathroom upstairs?",
+     "options": [
+      "Are there",
+      "Is there",
+      "Does there",
+      "Is it"
+     ],
+     "answer": "Is there",
+     "explain": "có...không — Is there + a/an/any?\n→ Trên tầng có phòng tắm không?",
+     "note": "There is / There are:\n• There is + danh từ số ít / không đếm được\n• There are + danh từ số nhiều\nPhủ định: There isn't / There aren't\nCâu hỏi: Is there...? / Are there...?\n\nHow many / How much:\n• How many + danh từ số nhiều + are there?\n• How much + danh từ không đếm được + is there?"
+    },
+    {
+     "question": "___ any trees in the garden?",
+     "options": [
+      "Are it",
+      "Are there",
+      "Is there",
+      "Do there"
+     ],
+     "answer": "Are there",
+     "explain": "có...không — Are there + any + DT số nhiều?\n→ Trong vườn có cây nào không?",
+     "note": "There is / There are:\n• There is + danh từ số ít / không đếm được\n• There are + danh từ số nhiều\nPhủ định: There isn't / There aren't\nCâu hỏi: Is there...? / Are there...?\n\nHow many / How much:\n• How many + danh từ số nhiều + are there?\n• How much + danh từ không đếm được + is there?"
+    },
+    {
+     "question": "Is there a TV in the kitchen? ___.",
+     "options": [
+      "Yes, there isn't",
+      "Yes, there is",
+      "Yes, there are",
+      "Yes, it is"
+     ],
+     "answer": "Yes, there is",
+     "explain": "có — trả lời Is there...?\n→ Trong bếp có TV không? Có.",
+     "note": "There is / There are:\n• There is + danh từ số ít / không đếm được\n• There are + danh từ số nhiều\nPhủ định: There isn't / There aren't\nCâu hỏi: Is there...? / Are there...?\n\nHow many / How much:\n• How many + danh từ số nhiều + are there?\n• How much + danh từ không đếm được + is there?"
+    },
+    {
+     "question": "Are there any cats in your house? ___.",
+     "options": [
+      "No, there don't",
+      "No, they aren't",
+      "No, there isn't",
+      "No, there aren't"
+     ],
+     "answer": "No, there aren't",
+     "explain": "không — trả lời Are there...?\n→ Nhà bạn có con mèo nào không? Không.",
+     "note": "There is / There are:\n• There is + danh từ số ít / không đếm được\n• There are + danh từ số nhiều\nPhủ định: There isn't / There aren't\nCâu hỏi: Is there...? / Are there...?\n\nHow many / How much:\n• How many + danh từ số nhiều + are there?\n• How much + danh từ không đếm được + is there?"
+    },
+    {
+     "question": "Is there a dishwasher? ___.",
+     "options": [
+      "No, there aren't",
+      "No, it isn't",
+      "No, there isn't",
+      "No, there not"
+     ],
+     "answer": "No, there isn't",
+     "explain": "không — trả lời Is there...?\n→ Có máy rửa bát không? Không.",
+     "note": "There is / There are:\n• There is + danh từ số ít / không đếm được\n• There are + danh từ số nhiều\nPhủ định: There isn't / There aren't\nCâu hỏi: Is there...? / Are there...?\n\nHow many / How much:\n• How many + danh từ số nhiều + are there?\n• How much + danh từ không đếm được + is there?"
+    },
+    {
+     "question": "Are there any books on the desk? ___.",
+     "options": [
+      "Yes, there is",
+      "Yes, they are",
+      "Yes, there aren't",
+      "Yes, there are"
+     ],
+     "answer": "Yes, there are",
+     "explain": "có — trả lời Are there...?\n→ Trên bàn có quyển sách nào không? Có.",
+     "note": "There is / There are:\n• There is + danh từ số ít / không đếm được\n• There are + danh từ số nhiều\nPhủ định: There isn't / There aren't\nCâu hỏi: Is there...? / Are there...?\n\nHow many / How much:\n• How many + danh từ số nhiều + are there?\n• How much + danh từ không đếm được + is there?"
+    },
+    {
+     "question": "___ are there in your house?",
+     "options": [
+      "How much rooms",
+      "How much room",
+      "How many rooms",
+      "How many room"
+     ],
+     "answer": "How many rooms",
+     "explain": "bao nhiêu phòng — How many + DT số nhiều + are there\n→ Nhà bạn có bao nhiêu phòng?",
+     "note": "There is / There are:\n• There is + danh từ số ít / không đếm được\n• There are + danh từ số nhiều\nPhủ định: There isn't / There aren't\nCâu hỏi: Is there...? / Are there...?\n\nHow many / How much:\n• How many + danh từ số nhiều + are there?\n• How much + danh từ không đếm được + is there?"
+    },
+    {
+     "question": "___ is there in the jug?",
+     "options": [
+      "How much water",
+      "How much waters",
+      "How many water",
+      "How many waters"
+     ],
+     "answer": "How much water",
+     "explain": "bao nhiêu nước — How much + DT không đếm được + is there\n→ Trong bình có bao nhiêu nước?",
+     "note": "There is / There are:\n• There is + danh từ số ít / không đếm được\n• There are + danh từ số nhiều\nPhủ định: There isn't / There aren't\nCâu hỏi: Is there...? / Are there...?\n\nHow many / How much:\n• How many + danh từ số nhiều + are there?\n• How much + danh từ không đếm được + is there?"
+    },
+    {
+     "question": "___ are there in the kitchen?",
+     "options": [
+      "How much chair",
+      "How many chair",
+      "How much chairs",
+      "How many chairs"
+     ],
+     "answer": "How many chairs",
+     "explain": "bao nhiêu cái ghế — How many + DT số nhiều\n→ Trong bếp có bao nhiêu cái ghế?",
+     "note": "How many / How much:\n• How many + danh từ số nhiều + are there?\n• How much + danh từ không đếm được + is there?\n\nGiới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)"
+    },
+    {
+     "question": "___ is there in the jar?",
+     "options": [
+      "How much sugar",
+      "How many sugars",
+      "How much sugars",
+      "How many sugar"
+     ],
+     "answer": "How much sugar",
+     "explain": "bao nhiêu đường — How much + DT không đếm được\n→ Trong lọ có bao nhiêu đường?",
+     "note": "How many / How much:\n• How many + danh từ số nhiều + are there?\n• How much + danh từ không đếm được + is there?\n\nGiới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)"
+    },
+    {
+     "question": "___ are there in your family?",
+     "options": [
+      "How much people",
+      "How many people",
+      "How many peoples",
+      "How much peoples"
+     ],
+     "answer": "How many people",
+     "explain": "bao nhiêu người — How many + DT số nhiều\n→ Gia đình bạn có bao nhiêu người?",
+     "note": "How many / How much:\n• How many + danh từ số nhiều + are there?\n• How much + danh từ không đếm được + is there?\n\nGiới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)"
+    },
+    {
+     "question": "___ is there in your piggy bank?",
+     "options": [
+      "How much money",
+      "How many money",
+      "How much moneys",
+      "How many moneys"
+     ],
+     "answer": "How much money",
+     "explain": "bao nhiêu tiền — money không đếm được\n→ Trong heo đất của bạn có bao nhiêu tiền?",
+     "note": "How many / How much:\n• How many + danh từ số nhiều + are there?\n• How much + danh từ không đếm được + is there?\n\nGiới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)"
+    },
+    {
+     "question": "___ is there in the carton?",
+     "options": [
+      "How much juice",
+      "How many juices",
+      "How many juice",
+      "How much juices"
+     ],
+     "answer": "How much juice",
+     "explain": "bao nhiêu nước ép — How much + DT không đếm được\n→ Trong hộp có bao nhiêu nước ép?",
+     "note": "How many / How much:\n• How many + danh từ số nhiều + are there?\n• How much + danh từ không đếm được + is there?\n\nGiới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)"
+    },
+    {
+     "question": "How many windows are there? ___.",
+     "options": [
+      "It are four",
+      "There is four",
+      "There are fours",
+      "There are four"
+     ],
+     "answer": "There are four",
+     "explain": "có bốn — trả lời How many (số nhiều)\n→ Có bao nhiêu cửa sổ? Có bốn cái.",
+     "note": "How many / How much:\n• How many + danh từ số nhiều + are there?\n• How much + danh từ không đếm được + is there?\n\nGiới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)"
+    },
+    {
+     "question": "How many TVs are there? ___.",
+     "options": [
+      "There are ones",
+      "There is ones",
+      "There are one",
+      "There is one"
+     ],
+     "answer": "There is one",
+     "explain": "có một — trả lời How many (số ít)\n→ Có bao nhiêu cái TV? Có một cái.",
+     "note": "How many / How much:\n• How many + danh từ số nhiều + are there?\n• How much + danh từ không đếm được + is there?\n\nGiới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)"
+    },
+    {
+     "question": "My clothes are ___.",
+     "options": [
+      "at the wardrobe",
+      "in the wardrobe",
+      "into the wardrobe",
+      "in wardrobe"
+     ],
+     "answer": "in the wardrobe",
+     "explain": "trong tủ quần áo — in: ở bên trong\n→ Quần áo của tôi ở trong tủ.",
+     "note": "How many / How much:\n• How many + danh từ số nhiều + are there?\n• How much + danh từ không đếm được + is there?\n\nGiới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)"
+    },
+    {
+     "question": "The vase is ___.",
+     "options": [
+      "on the shelf",
+      "on shelf",
+      "in the shelf",
+      "at the shelf"
+     ],
+     "answer": "on the shelf",
+     "explain": "trên giá — on: ở trên, có tiếp xúc\n→ Cái bình ở trên giá.",
+     "note": "Giới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)"
+    },
+    {
+     "question": "The bathroom is ___ my bedroom.",
+     "options": [
+      "nearby to",
+      "next",
+      "next of",
+      "next to"
+     ],
+     "answer": "next to",
+     "explain": "bên cạnh, kế bên\n→ Phòng tắm ở cạnh phòng ngủ của tôi.",
+     "note": "Giới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)"
+    },
+    {
+     "question": "My house is ___ the market.",
+     "options": [
+      "nears",
+      "near",
+      "near of",
+      "nearly"
+     ],
+     "answer": "near",
+     "explain": "ở gần\n→ Nhà tôi ở gần chợ.",
+     "note": "Giới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)"
+    },
+    {
+     "question": "The bike is ___ the house.",
+     "options": [
+      "behind of",
+      "in behind",
+      "behinds",
+      "behind"
+     ],
+     "answer": "behind",
+     "explain": "ở đằng sau\n→ Chiếc xe đạp ở sau nhà.",
+     "note": "Giới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)"
+    },
+    {
+     "question": "There is a tree ___ my house.",
+     "options": [
+      "in front",
+      "in the front of",
+      "front of",
+      "in front of"
+     ],
+     "answer": "in front of",
+     "explain": "ở đằng trước\n→ Có một cái cây trước nhà tôi.",
+     "note": "Giới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)"
+    },
+    {
+     "question": "The bakery is ___ our school.",
+     "options": [
+      "opposite",
+      "opposite of",
+      "in opposite",
+      "opposited"
+     ],
+     "answer": "opposite",
+     "explain": "đối diện\n→ Tiệm bánh ở đối diện trường chúng tôi.",
+     "note": "Giới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)"
+    },
+    {
+     "question": "The sofa is ___ the lamp and the bookshelf.",
+     "options": [
+      "between of",
+      "in between of",
+      "among",
+      "between"
+     ],
+     "answer": "between",
+     "explain": "ở giữa — between A and B\n→ Ghế sofa ở giữa cây đèn và giá sách.",
+     "note": "Giới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)"
+    },
+    {
+     "question": "The ball is ___ the bed.",
+     "options": [
+      "under",
+      "unders",
+      "under of",
+      "below of"
+     ],
+     "answer": "under",
+     "explain": "ở bên dưới\n→ Quả bóng ở dưới gầm giường.",
+     "note": "Giới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)"
+    },
+    {
+     "question": "There is a picture ___ the sofa.",
+     "options": [
+      "on above",
+      "above of",
+      "above",
+      "aboves"
+     ],
+     "answer": "above",
+     "explain": "ở phía trên (không tiếp xúc)\n→ Có một bức tranh phía trên ghế sofa.",
+     "note": "Giới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)\n\nSở hữu cách:\n• Danh từ số ít + 's (Nam's bike)\n• Số nhiều tận cùng -s → chỉ thêm ' (parents' room)\n• Số nhiều bất quy tắc + 's (children's room)\n• Đồ vật: N + of + N (the legs of the table)"
+    },
+    {
+     "question": "My mum is ___.",
+     "options": [
+      "in kitchen",
+      "at kitchen",
+      "in the kitchen",
+      "on the kitchen"
+     ],
+     "answer": "in the kitchen",
+     "explain": "trong bếp — in + căn phòng\n→ Mẹ tôi đang ở trong bếp.",
+     "note": "Giới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)\n\nSở hữu cách:\n• Danh từ số ít + 's (Nam's bike)\n• Số nhiều tận cùng -s → chỉ thêm ' (parents' room)\n• Số nhiều bất quy tắc + 's (children's room)\n• Đồ vật: N + of + N (the legs of the table)"
+    },
+    {
+     "question": "___ is blue.",
+     "options": [
+      "Nams' bike",
+      "Nams bike",
+      "Nam bike",
+      "Nam's bike"
+     ],
+     "answer": "Nam's bike",
+     "explain": "xe đạp của Nam — DT số ít + 's\n→ Xe đạp của Nam màu xanh.",
+     "note": "Giới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)\n\nSở hữu cách:\n• Danh từ số ít + 's (Nam's bike)\n• Số nhiều tận cùng -s → chỉ thêm ' (parents' room)\n• Số nhiều bất quy tắc + 's (children's room)\n• Đồ vật: N + of + N (the legs of the table)"
+    },
+    {
+     "question": "___ is upstairs.",
+     "options": [
+      "The childrens' room",
+      "The childrens room",
+      "The children's room",
+      "The children room"
+     ],
+     "answer": "The children's room",
+     "explain": "phòng của bọn trẻ — số nhiều không tận cùng s + 's\n→ Phòng của bọn trẻ ở trên tầng.",
+     "note": "Giới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)\n\nSở hữu cách:\n• Danh từ số ít + 's (Nam's bike)\n• Số nhiều tận cùng -s → chỉ thêm ' (parents' room)\n• Số nhiều bất quy tắc + 's (children's room)\n• Đồ vật: N + of + N (the legs of the table)"
+    },
+    {
+     "question": "My ___ is next to the kitchen.",
+     "options": [
+      "parents room",
+      "parents's room",
+      "parent' room",
+      "parents' room"
+     ],
+     "answer": "parents' room",
+     "explain": "phòng của bố mẹ — số nhiều tận cùng s chỉ thêm '\n→ Phòng của bố mẹ tôi ở cạnh bếp.",
+     "note": "Giới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)\n\nSở hữu cách:\n• Danh từ số ít + 's (Nam's bike)\n• Số nhiều tận cùng -s → chỉ thêm ' (parents' room)\n• Số nhiều bất quy tắc + 's (children's room)\n• Đồ vật: N + of + N (the legs of the table)"
+    },
+    {
+     "question": "___ are under the bed.",
+     "options": [
+      "Mai's shoes",
+      "Mai shoes",
+      "Mais shoes",
+      "Mais' shoes"
+     ],
+     "answer": "Mai's shoes",
+     "explain": "giày của Mai — DT số ít + 's\n→ Giày của Mai ở dưới gầm giường.",
+     "note": "Giới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)\n\nSở hữu cách:\n• Danh từ số ít + 's (Nam's bike)\n• Số nhiều tận cùng -s → chỉ thêm ' (parents' room)\n• Số nhiều bất quy tắc + 's (children's room)\n• Đồ vật: N + of + N (the legs of the table)"
+    },
+    {
+     "question": "Close ___, please.",
+     "options": [
+      "the fridge's of door",
+      "the door of fridge's",
+      "the door of the fridge",
+      "the door the fridge"
+     ],
+     "answer": "the door of the fridge",
+     "explain": "cửa tủ lạnh — đồ vật dùng of, không dùng 's\n→ Làm ơn đóng cửa tủ lạnh lại.",
+     "note": "Giới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)\n\nSở hữu cách:\n• Danh từ số ít + 's (Nam's bike)\n• Số nhiều tận cùng -s → chỉ thêm ' (parents' room)\n• Số nhiều bất quy tắc + 's (children's room)\n• Đồ vật: N + of + N (the legs of the table)"
+    },
+    {
+     "question": "___ are short.",
+     "options": [
+      "The legs of table's",
+      "The legs of the table",
+      "The legs the table",
+      "The table's of legs"
+     ],
+     "answer": "The legs of the table",
+     "explain": "chân bàn — đồ vật dùng N + of + N\n→ Chân bàn ngắn.",
+     "note": "Giới từ chỉ vị trí:\nin (trong), on (trên, có tiếp xúc), above (phía trên, không tiếp xúc),\nunder (dưới), next to (cạnh), near (gần), behind (sau),\nin front of (trước), opposite (đối diện), between A and B (giữa)\n\nSở hữu cách:\n• Danh từ số ít + 's (Nam's bike)\n• Số nhiều tận cùng -s → chỉ thêm ' (parents' room)\n• Số nhiều bất quy tắc + 's (children's room)\n• Đồ vật: N + of + N (the legs of the table)"
+    },
+    {
+     "question": "The ___ are on the floor.",
+     "options": [
+      "students' bags",
+      "student' bags",
+      "students's bags",
+      "students bags"
+     ],
+     "answer": "students' bags",
+     "explain": "cặp của các học sinh — students tận cùng s chỉ thêm '\n→ Cặp của các học sinh ở trên sàn.",
+     "note": "Sở hữu cách:\n• Danh từ số ít + 's (Nam's bike)\n• Số nhiều tận cùng -s → chỉ thêm ' (parents' room)\n• Số nhiều bất quy tắc + 's (children's room)\n• Đồ vật: N + of + N (the legs of the table)\n\nLời gợi ý:\n• Let's + V\n• Shall we + V?\n• Why don't we/you + V?\n• How about / What about + V-ing?\n• I suggest + V-ing / I suggest (that) S + should + V"
+    },
+    {
+     "question": "My ___ is near the window.",
+     "options": [
+      "brothers desk",
+      "brother's desks",
+      "brother desk",
+      "brother's desk"
+     ],
+     "answer": "brother's desk",
+     "explain": "bàn học của anh trai — DT số ít + 's\n→ Bàn học của anh tôi ở gần cửa sổ.",
+     "note": "Sở hữu cách:\n• Danh từ số ít + 's (Nam's bike)\n• Số nhiều tận cùng -s → chỉ thêm ' (parents' room)\n• Số nhiều bất quy tắc + 's (children's room)\n• Đồ vật: N + of + N (the legs of the table)\n\nLời gợi ý:\n• Let's + V\n• Shall we + V?\n• Why don't we/you + V?\n• How about / What about + V-ing?\n• I suggest + V-ing / I suggest (that) S + should + V"
+    },
+    {
+     "question": "My ___ is on her bed.",
+     "options": [
+      "sister teddy bear",
+      "sister's teddy bear",
+      "sister's teddy bears",
+      "sisters teddy bear"
+     ],
+     "answer": "sister's teddy bear",
+     "explain": "gấu bông của em gái — DT số ít + 's\n→ Gấu bông của em gái tôi ở trên giường.",
+     "note": "Sở hữu cách:\n• Danh từ số ít + 's (Nam's bike)\n• Số nhiều tận cùng -s → chỉ thêm ' (parents' room)\n• Số nhiều bất quy tắc + 's (children's room)\n• Đồ vật: N + of + N (the legs of the table)\n\nLời gợi ý:\n• Let's + V\n• Shall we + V?\n• Why don't we/you + V?\n• How about / What about + V-ing?\n• I suggest + V-ing / I suggest (that) S + should + V"
+    },
+    {
+     "question": "___ to the cinema tonight?",
+     "options": [
+      "How about goes",
+      "How about going",
+      "How about to go",
+      "How about go"
+     ],
+     "answer": "How about going",
+     "explain": "...đi thì sao — How about + V-ing\n→ Tối nay đi xem phim thì sao?",
+     "note": "Sở hữu cách:\n• Danh từ số ít + 's (Nam's bike)\n• Số nhiều tận cùng -s → chỉ thêm ' (parents' room)\n• Số nhiều bất quy tắc + 's (children's room)\n• Đồ vật: N + of + N (the legs of the table)\n\nLời gợi ý:\n• Let's + V\n• Shall we + V?\n• Why don't we/you + V?\n• How about / What about + V-ing?\n• I suggest + V-ing / I suggest (that) S + should + V"
+    },
+    {
+     "question": "___ pizza for lunch?",
+     "options": [
+      "What about having",
+      "What about have",
+      "What about to have",
+      "What about has"
+     ],
+     "answer": "What about having",
+     "explain": "...ăn thì sao — What about + V-ing\n→ Trưa nay ăn pizza thì sao?",
+     "note": "Sở hữu cách:\n• Danh từ số ít + 's (Nam's bike)\n• Số nhiều tận cùng -s → chỉ thêm ' (parents' room)\n• Số nhiều bất quy tắc + 's (children's room)\n• Đồ vật: N + of + N (the legs of the table)\n\nLời gợi ý:\n• Let's + V\n• Shall we + V?\n• Why don't we/you + V?\n• How about / What about + V-ing?\n• I suggest + V-ing / I suggest (that) S + should + V"
+    },
+    {
+     "question": "___ this afternoon.",
+     "options": [
+      "Let's go swimming",
+      "Let's to go swimming",
+      "Let's goes swimming",
+      "Let's going swimming"
+     ],
+     "answer": "Let's go swimming",
+     "explain": "mình đi bơi đi — Let's + V nguyên mẫu\n→ Chiều nay mình đi bơi đi.",
+     "note": "Sở hữu cách:\n• Danh từ số ít + 's (Nam's bike)\n• Số nhiều tận cùng -s → chỉ thêm ' (parents' room)\n• Số nhiều bất quy tắc + 's (children's room)\n• Đồ vật: N + of + N (the legs of the table)\n\nLời gợi ý:\n• Let's + V\n• Shall we + V?\n• Why don't we/you + V?\n• How about / What about + V-ing?\n• I suggest + V-ing / I suggest (that) S + should + V"
+    },
+    {
+     "question": "___ the kitchen together.",
+     "options": [
+      "I suggest cleans",
+      "I suggest clean",
+      "I suggest cleaning",
+      "I suggest to clean"
+     ],
+     "answer": "I suggest cleaning",
+     "explain": "tôi đề nghị dọn — I suggest + V-ing\n→ Tôi đề nghị cùng nhau dọn bếp.",
+     "note": "Sở hữu cách:\n• Danh từ số ít + 's (Nam's bike)\n• Số nhiều tận cùng -s → chỉ thêm ' (parents' room)\n• Số nhiều bất quy tắc + 's (children's room)\n• Đồ vật: N + of + N (the legs of the table)\n\nLời gợi ý:\n• Let's + V\n• Shall we + V?\n• Why don't we/you + V?\n• How about / What about + V-ing?\n• I suggest + V-ing / I suggest (that) S + should + V"
+    },
+    {
+     "question": "I suggest ___ the room blue.",
+     "options": [
+      "we should paint",
+      "we should paints",
+      "we should painting",
+      "we should to paint"
+     ],
+     "answer": "we should paint",
+     "explain": "chúng ta nên sơn — I suggest (that) S + should + V\n→ Tôi đề nghị chúng ta nên sơn phòng màu xanh.",
+     "note": "Lời gợi ý:\n• Let's + V\n• Shall we + V?\n• Why don't we/you + V?\n• How about / What about + V-ing?\n• I suggest + V-ing / I suggest (that) S + should + V"
+    },
+    {
+     "question": "___ some tea?",
+     "options": [
+      "Shall we have",
+      "Shall we having",
+      "Shall we to have",
+      "Shall we has"
+     ],
+     "answer": "Shall we have",
+     "explain": "chúng ta...nhé — Shall we + V nguyên mẫu?\n→ Chúng ta uống chút trà nhé?",
+     "note": "Lời gợi ý:\n• Let's + V\n• Shall we + V?\n• Why don't we/you + V?\n• How about / What about + V-ing?\n• I suggest + V-ing / I suggest (that) S + should + V"
+    },
+    {
+     "question": "___ go shopping now?",
+     "options": [
+      "Why don't we to",
+      "Why we don't",
+      "Why don't we",
+      "Why doesn't we"
+     ],
+     "answer": "Why don't we",
+     "explain": "sao chúng ta không — Why don't we + V?\n→ Sao chúng ta không đi mua sắm bây giờ?",
+     "note": "Lời gợi ý:\n• Let's + V\n• Shall we + V?\n• Why don't we/you + V?\n• How about / What about + V-ing?\n• I suggest + V-ing / I suggest (that) S + should + V"
+    },
+    {
+     "question": "___ put the lamp on the desk?",
+     "options": [
+      "Why you don't",
+      "Why don't you",
+      "Why don't you to",
+      "Why doesn't you"
+     ],
+     "answer": "Why don't you",
+     "explain": "sao bạn không — Why don't you + V?\n→ Sao bạn không đặt cái đèn lên bàn?",
+     "note": "Lời gợi ý:\n• Let's + V\n• Shall we + V?\n• Why don't we/you + V?\n• How about / What about + V-ing?\n• I suggest + V-ing / I suggest (that) S + should + V"
+    },
+    {
+     "question": "___ a film at home?",
+     "options": [
+      "How about watching",
+      "How about watch",
+      "How about watches",
+      "How about to watch"
+     ],
+     "answer": "How about watching",
+     "explain": "...xem thì sao — How about + V-ing\n→ Xem phim ở nhà thì sao?",
+     "note": "Lời gợi ý:\n• Let's + V\n• Shall we + V?\n• Why don't we/you + V?\n• How about / What about + V-ing?\n• I suggest + V-ing / I suggest (that) S + should + V"
+    },
+    {
+     "question": "___ our bedroom now?",
+     "options": [
+      "Shall we tidying",
+      "Shall we tidies",
+      "Shall we to tidy",
+      "Shall we tidy"
+     ],
+     "answer": "Shall we tidy",
+     "explain": "chúng ta dọn...nhé — Shall we + V?\n→ Chúng ta dọn phòng ngủ bây giờ nhé?",
+     "note": "Lời gợi ý:\n• Let's + V\n• Shall we + V?\n• Why don't we/you + V?\n• How about / What about + V-ing?\n• I suggest + V-ing / I suggest (that) S + should + V"
+    },
+    {
+     "question": "___ to the park.",
+     "options": [
+      "I suggest goes",
+      "I suggest to go",
+      "I suggest go",
+      "I suggest going"
+     ],
+     "answer": "I suggest going",
+     "explain": "tôi đề nghị đi — I suggest + V-ing\n→ Tôi đề nghị đi công viên.",
+     "note": "Lời gợi ý:\n• Let's + V\n• Shall we + V?\n• Why don't we/you + V?\n• How about / What about + V-ing?\n• I suggest + V-ing / I suggest (that) S + should + V"
+    }
+   ]
+  },
+  {
+   "title": "Unit 3: My Friends",
+   "icon": "🧑‍🤝‍🧑",
+   "image": "data:image/jpeg;base64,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",
+   "note": "Động từ to be:\nI am / He, She, It is / We, You, They are\nPhủ định: am not, isn't, aren't\nCâu hỏi: Am/Is/Are + S...?\nTrả lời ngắn: Yes, S + be. / No, S + be + not.\n\nHave / Has (miêu tả ngoại hình):\n• I/You/We/They + have\n• He/She/It + has\nPhủ định: don't have / doesn't have\nCâu hỏi: Do/Does + S + have...?\n\nHiện tại tiếp diễn diễn tả kế hoạch tương lai:\nS + am/is/are + V-ing + thời gian tương lai\n(tonight, tomorrow, this Sunday, next week...)\nPhủ định: am not / isn't / aren't + V-ing\nCâu hỏi: Am/Is/Are + S + V-ing?\n\nQuy tắc thêm -ing:\n• Thông thường: thêm -ing (read → reading)\n• Tận cùng -e: bỏ e (make → making)\n• Tận cùng -ie: đổi thành y (lie → lying)\n• 1 nguyên âm + 1 phụ âm: gấp đôi phụ âm (swim → swimming)\n• Tận cùng -c: thêm k (picnic → picnicking)\n\nĐề nghị, xin phép, lời mời, giỏi/kém:\n• Can/Could you + V? (nhờ vả) – May/Can I + V? (xin phép)\n• Would you like to + V? → I'd love to. / Sorry, I can't.\n• be good at / bad at + N/V-ing\n• ask sb to + V",
+   "questions": [
+    {
+     "question": "I ___ friendly and kind.",
+     "options": [
+      "is",
+      "be",
+      "am",
+      "are"
+     ],
+     "answer": "am",
+     "explain": "là — I + am\n→ Tôi thân thiện và tốt bụng.",
+     "note": "Động từ to be:\nI am / He, She, It is / We, You, They are\nPhủ định: am not, isn't, aren't\nCâu hỏi: Am/Is/Are + S...?\nTrả lời ngắn: Yes, S + be. / No, S + be + not."
+    },
+    {
+     "question": "My best friend ___ clever.",
+     "options": [
+      "are",
+      "be",
+      "am",
+      "is"
+     ],
+     "answer": "is",
+     "explain": "là — he/she/it, CN số ít + is\n→ Bạn thân của tôi thông minh.",
+     "note": "Động từ to be:\nI am / He, She, It is / We, You, They are\nPhủ định: am not, isn't, aren't\nCâu hỏi: Am/Is/Are + S...?\nTrả lời ngắn: Yes, S + be. / No, S + be + not."
+    },
+    {
+     "question": "They ___ very funny.",
+     "options": [
+      "is",
+      "are",
+      "be",
+      "am"
+     ],
+     "answer": "are",
+     "explain": "là — we/you/they, CN số nhiều + are\n→ Họ rất hài hước.",
+     "note": "Động từ to be:\nI am / He, She, It is / We, You, They are\nPhủ định: am not, isn't, aren't\nCâu hỏi: Am/Is/Are + S...?\nTrả lời ngắn: Yes, S + be. / No, S + be + not."
+    },
+    {
+     "question": "I ___ shy.",
+     "options": [
+      "are not",
+      "am not",
+      "is not",
+      "not am"
+     ],
+     "answer": "am not",
+     "explain": "không — I + am not\n→ Tôi không nhút nhát.",
+     "note": "Động từ to be:\nI am / He, She, It is / We, You, They are\nPhủ định: am not, isn't, aren't\nCâu hỏi: Am/Is/Are + S...?\nTrả lời ngắn: Yes, S + be. / No, S + be + not."
+    },
+    {
+     "question": "Lan ___ talkative.",
+     "options": [
+      "aren't",
+      "don't",
+      "doesn't",
+      "isn't"
+     ],
+     "answer": "isn't",
+     "explain": "không — he/she/it + isn't\n→ Lan không nói nhiều.",
+     "note": "Động từ to be:\nI am / He, She, It is / We, You, They are\nPhủ định: am not, isn't, aren't\nCâu hỏi: Am/Is/Are + S...?\nTrả lời ngắn: Yes, S + be. / No, S + be + not."
+    },
+    {
+     "question": "We ___ lazy.",
+     "options": [
+      "aren't",
+      "don't",
+      "isn't",
+      "am not"
+     ],
+     "answer": "aren't",
+     "explain": "không — we/you/they + aren't\n→ Chúng tôi không lười.",
+     "note": "Động từ to be:\nI am / He, She, It is / We, You, They are\nPhủ định: am not, isn't, aren't\nCâu hỏi: Am/Is/Are + S...?\nTrả lời ngắn: Yes, S + be. / No, S + be + not."
+    },
+    {
+     "question": "___ creative?",
+     "options": [
+      "Is you",
+      "Am you",
+      "Are you",
+      "Do you"
+     ],
+     "answer": "Are you",
+     "explain": "bạn có...không — Are + you?\n→ Bạn có sáng tạo không?",
+     "note": "Động từ to be:\nI am / He, She, It is / We, You, They are\nPhủ định: am not, isn't, aren't\nCâu hỏi: Am/Is/Are + S...?\nTrả lời ngắn: Yes, S + be. / No, S + be + not."
+    },
+    {
+     "question": "___ confident?",
+     "options": [
+      "Is he",
+      "Does he",
+      "Am he",
+      "Are he"
+     ],
+     "answer": "Is he",
+     "explain": "cậu ấy có...không — Is + he?\n→ Cậu ấy có tự tin không?",
+     "note": "Động từ to be:\nI am / He, She, It is / We, You, They are\nPhủ định: am not, isn't, aren't\nCâu hỏi: Am/Is/Are + S...?\nTrả lời ngắn: Yes, S + be. / No, S + be + not."
+    },
+    {
+     "question": "Are you sporty? ___.",
+     "options": [
+      "Yes, I are",
+      "Yes, I am",
+      "Yes, I do",
+      "Yes, I is"
+     ],
+     "answer": "Yes, I am",
+     "explain": "có — trả lời Are you...?\n→ Bạn có thích thể thao không? Có.",
+     "note": "Động từ to be:\nI am / He, She, It is / We, You, They are\nPhủ định: am not, isn't, aren't\nCâu hỏi: Am/Is/Are + S...?\nTrả lời ngắn: Yes, S + be. / No, S + be + not.\n\nHave / Has (miêu tả ngoại hình):\n• I/You/We/They + have\n• He/She/It + has\nPhủ định: don't have / doesn't have\nCâu hỏi: Do/Does + S + have...?"
+    },
+    {
+     "question": "Is Mai shy? ___.",
+     "options": [
+      "No, she doesn't",
+      "No, she aren't",
+      "No, she isn't",
+      "No, she not"
+     ],
+     "answer": "No, she isn't",
+     "explain": "không — trả lời Is she...?\n→ Mai có nhút nhát không? Không.",
+     "note": "Động từ to be:\nI am / He, She, It is / We, You, They are\nPhủ định: am not, isn't, aren't\nCâu hỏi: Am/Is/Are + S...?\nTrả lời ngắn: Yes, S + be. / No, S + be + not.\n\nHave / Has (miêu tả ngoại hình):\n• I/You/We/They + have\n• He/She/It + has\nPhủ định: don't have / doesn't have\nCâu hỏi: Do/Does + S + have...?"
+    },
+    {
+     "question": "Are your friends kind? ___.",
+     "options": [
+      "Yes, they are",
+      "Yes, they do",
+      "Yes, they is",
+      "Yes, them are"
+     ],
+     "answer": "Yes, they are",
+     "explain": "có — trả lời Are they...?\n→ Các bạn của bạn có tốt bụng không? Có.",
+     "note": "Động từ to be:\nI am / He, She, It is / We, You, They are\nPhủ định: am not, isn't, aren't\nCâu hỏi: Am/Is/Are + S...?\nTrả lời ngắn: Yes, S + be. / No, S + be + not.\n\nHave / Has (miêu tả ngoại hình):\n• I/You/We/They + have\n• He/She/It + has\nPhủ định: don't have / doesn't have\nCâu hỏi: Do/Does + S + have...?"
+    },
+    {
+     "question": "Is Tuan lazy? ___.",
+     "options": [
+      "No, him isn't",
+      "No, he isn't",
+      "No, he doesn't",
+      "No, he aren't"
+     ],
+     "answer": "No, he isn't",
+     "explain": "không — trả lời Is he...?\n→ Tuấn có lười không? Không.",
+     "note": "Động từ to be:\nI am / He, She, It is / We, You, They are\nPhủ định: am not, isn't, aren't\nCâu hỏi: Am/Is/Are + S...?\nTrả lời ngắn: Yes, S + be. / No, S + be + not.\n\nHave / Has (miêu tả ngoại hình):\n• I/You/We/They + have\n• He/She/It + has\nPhủ định: don't have / doesn't have\nCâu hỏi: Do/Does + S + have...?"
+    },
+    {
+     "question": "___ patient?",
+     "options": [
+      "Does your teacher",
+      "Is your teacher",
+      "Am your teacher",
+      "Are your teacher"
+     ],
+     "answer": "Is your teacher",
+     "explain": "cô giáo bạn có...không — Is + CN số ít?\n→ Cô giáo bạn có kiên nhẫn không?",
+     "note": "Động từ to be:\nI am / He, She, It is / We, You, They are\nPhủ định: am not, isn't, aren't\nCâu hỏi: Am/Is/Are + S...?\nTrả lời ngắn: Yes, S + be. / No, S + be + not.\n\nHave / Has (miêu tả ngoại hình):\n• I/You/We/They + have\n• He/She/It + has\nPhủ định: don't have / doesn't have\nCâu hỏi: Do/Does + S + have...?"
+    },
+    {
+     "question": "I ___.",
+     "options": [
+      "am round eyes",
+      "have round eye",
+      "have round eyes",
+      "has round eyes"
+     ],
+     "answer": "have round eyes",
+     "explain": "có mắt tròn — I/we/you/they + have\n→ Tôi có đôi mắt tròn.",
+     "note": "Động từ to be:\nI am / He, She, It is / We, You, They are\nPhủ định: am not, isn't, aren't\nCâu hỏi: Am/Is/Are + S...?\nTrả lời ngắn: Yes, S + be. / No, S + be + not.\n\nHave / Has (miêu tả ngoại hình):\n• I/You/We/They + have\n• He/She/It + has\nPhủ định: don't have / doesn't have\nCâu hỏi: Do/Does + S + have...?"
+    },
+    {
+     "question": "My friend Hung ___.",
+     "options": [
+      "has short black hairs",
+      "has black short hair",
+      "have short black hair",
+      "has short black hair"
+     ],
+     "answer": "has short black hair",
+     "explain": "có tóc đen ngắn — he/she/it + has\n→ Bạn tôi, Hùng, có mái tóc đen ngắn.",
+     "note": "Động từ to be:\nI am / He, She, It is / We, You, They are\nPhủ định: am not, isn't, aren't\nCâu hỏi: Am/Is/Are + S...?\nTrả lời ngắn: Yes, S + be. / No, S + be + not.\n\nHave / Has (miêu tả ngoại hình):\n• I/You/We/They + have\n• He/She/It + has\nPhủ định: don't have / doesn't have\nCâu hỏi: Do/Does + S + have...?"
+    },
+    {
+     "question": "Giraffes ___.",
+     "options": [
+      "have legs long",
+      "have long legs",
+      "has long legs",
+      "have long leg"
+     ],
+     "answer": "have long legs",
+     "explain": "có chân dài — CN số nhiều + have\n→ Hươu cao cổ có đôi chân dài.",
+     "note": "Động từ to be:\nI am / He, She, It is / We, You, They are\nPhủ định: am not, isn't, aren't\nCâu hỏi: Am/Is/Are + S...?\nTrả lời ngắn: Yes, S + be. / No, S + be + not.\n\nHave / Has (miêu tả ngoại hình):\n• I/You/We/They + have\n• He/She/It + has\nPhủ định: don't have / doesn't have\nCâu hỏi: Do/Does + S + have...?"
+    },
+    {
+     "question": "Lan ___.",
+     "options": [
+      "has round a face",
+      "has a round face",
+      "has an round face",
+      "have a round face"
+     ],
+     "answer": "has a round face",
+     "explain": "có khuôn mặt tròn — CN số ít + has\n→ Lan có khuôn mặt tròn.",
+     "note": "Have / Has (miêu tả ngoại hình):\n• I/You/We/They + have\n• He/She/It + has\nPhủ định: don't have / doesn't have\nCâu hỏi: Do/Does + S + have...?"
+    },
+    {
+     "question": "We ___ long hair.",
+     "options": [
+      "don't has",
+      "aren't have",
+      "don't have",
+      "doesn't have"
+     ],
+     "answer": "don't have",
+     "explain": "không có — I/we/you/they + don't have\n→ Chúng tôi không để tóc dài.",
+     "note": "Have / Has (miêu tả ngoại hình):\n• I/You/We/They + have\n• He/She/It + has\nPhủ định: don't have / doesn't have\nCâu hỏi: Do/Does + S + have...?"
+    },
+    {
+     "question": "She ___ an oval face.",
+     "options": [
+      "doesn't has",
+      "don't have",
+      "doesn't have",
+      "isn't have"
+     ],
+     "answer": "doesn't have",
+     "explain": "không có — he/she/it + doesn't have (không dùng has)\n→ Cô ấy không có khuôn mặt trái xoan.",
+     "note": "Have / Has (miêu tả ngoại hình):\n• I/You/We/They + have\n• He/She/It + has\nPhủ định: don't have / doesn't have\nCâu hỏi: Do/Does + S + have...?"
+    },
+    {
+     "question": "___ big ears?",
+     "options": [
+      "Do you have",
+      "Do you has",
+      "Does you have",
+      "Are you have"
+     ],
+     "answer": "Do you have",
+     "explain": "bạn có...không — Do + you + have?\n→ Bạn có đôi tai to không?",
+     "note": "Have / Has (miêu tả ngoại hình):\n• I/You/We/They + have\n• He/She/It + has\nPhủ định: don't have / doesn't have\nCâu hỏi: Do/Does + S + have...?"
+    },
+    {
+     "question": "___ a beard?",
+     "options": [
+      "Is your father have",
+      "Does your father has",
+      "Do your father have",
+      "Does your father have"
+     ],
+     "answer": "Does your father have",
+     "explain": "bố bạn có...không — Does + CN số ít + have?\n→ Bố bạn có để râu không?",
+     "note": "Have / Has (miêu tả ngoại hình):\n• I/You/We/They + have\n• He/She/It + has\nPhủ định: don't have / doesn't have\nCâu hỏi: Do/Does + S + have...?"
+    },
+    {
+     "question": "___ does your mum have?",
+     "options": [
+      "What color hairs",
+      "What colors hair",
+      "What color hair",
+      "Which color hairs"
+     ],
+     "answer": "What color hair",
+     "explain": "tóc màu gì — Wh- + do/does + S + have?\n→ Mẹ bạn có tóc màu gì?",
+     "note": "Have / Has (miêu tả ngoại hình):\n• I/You/We/They + have\n• He/She/It + has\nPhủ định: don't have / doesn't have\nCâu hỏi: Do/Does + S + have...?"
+    },
+    {
+     "question": "She ___.",
+     "options": [
+      "has big brown eyes",
+      "have big brown eyes",
+      "has big brown eye",
+      "has brown big eyes"
+     ],
+     "answer": "has big brown eyes",
+     "explain": "có đôi mắt nâu to — CN số ít + has\n→ Cô ấy có đôi mắt nâu to.",
+     "note": "Have / Has (miêu tả ngoại hình):\n• I/You/We/They + have\n• He/She/It + has\nPhủ định: don't have / doesn't have\nCâu hỏi: Do/Does + S + have...?"
+    },
+    {
+     "question": "My cousins ___.",
+     "options": [
+      "has curly hair",
+      "have hair curly",
+      "have curly hair",
+      "have curly hairs"
+     ],
+     "answer": "have curly hair",
+     "explain": "có tóc xoăn — CN số nhiều + have\n→ Các anh chị họ của tôi có tóc xoăn.",
+     "note": "Have / Has (miêu tả ngoại hình):\n• I/You/We/They + have\n• He/She/It + has\nPhủ định: don't have / doesn't have\nCâu hỏi: Do/Does + S + have...?"
+    },
+    {
+     "question": "I ___ my grandparents this Sunday.",
+     "options": [
+      "is visiting",
+      "am visit",
+      "visiting",
+      "am visiting"
+     ],
+     "answer": "am visiting",
+     "explain": "sẽ thăm — I + am + V-ing (kế hoạch)\n→ Chủ nhật này tôi sẽ đi thăm ông bà.",
+     "note": "Hiện tại tiếp diễn diễn tả kế hoạch tương lai:\nS + am/is/are + V-ing + thời gian tương lai\n(tonight, tomorrow, this Sunday, next week...)\nPhủ định: am not / isn't / aren't + V-ing\nCâu hỏi: Am/Is/Are + S + V-ing?"
+    },
+    {
+     "question": "We ___ to the museum tomorrow.",
+     "options": [
+      "is going",
+      "are going",
+      "going",
+      "are go"
+     ],
+     "answer": "are going",
+     "explain": "sẽ đi — we + are + V-ing\n→ Ngày mai chúng tôi sẽ đi bảo tàng.",
+     "note": "Hiện tại tiếp diễn diễn tả kế hoạch tương lai:\nS + am/is/are + V-ing + thời gian tương lai\n(tonight, tomorrow, this Sunday, next week...)\nPhủ định: am not / isn't / aren't + V-ing\nCâu hỏi: Am/Is/Are + S + V-ing?"
+    },
+    {
+     "question": "Linh ___ a birthday party on Saturday.",
+     "options": [
+      "is having",
+      "is have",
+      "having",
+      "are having"
+     ],
+     "answer": "is having",
+     "explain": "sẽ tổ chức — she + is + V-ing\n→ Linh sẽ tổ chức tiệc sinh nhật vào thứ Bảy.",
+     "note": "Hiện tại tiếp diễn diễn tả kế hoạch tương lai:\nS + am/is/are + V-ing + thời gian tương lai\n(tonight, tomorrow, this Sunday, next week...)\nPhủ định: am not / isn't / aren't + V-ing\nCâu hỏi: Am/Is/Are + S + V-ing?"
+    },
+    {
+     "question": "Nam ___ to the party tonight.",
+     "options": [
+      "isn't coming",
+      "doesn't coming",
+      "aren't coming",
+      "isn't come"
+     ],
+     "answer": "isn't coming",
+     "explain": "sẽ không đến — is + not + V-ing\n→ Tối nay Nam sẽ không đến dự tiệc.",
+     "note": "Hiện tại tiếp diễn diễn tả kế hoạch tương lai:\nS + am/is/are + V-ing + thời gian tương lai\n(tonight, tomorrow, this Sunday, next week...)\nPhủ định: am not / isn't / aren't + V-ing\nCâu hỏi: Am/Is/Are + S + V-ing?"
+    },
+    {
+     "question": "They ___ football tomorrow afternoon.",
+     "options": [
+      "aren't play",
+      "aren't playing",
+      "isn't playing",
+      "don't playing"
+     ],
+     "answer": "aren't playing",
+     "explain": "sẽ không chơi — are + not + V-ing\n→ Chiều mai họ sẽ không đá bóng.",
+     "note": "Hiện tại tiếp diễn diễn tả kế hoạch tương lai:\nS + am/is/are + V-ing + thời gian tương lai\n(tonight, tomorrow, this Sunday, next week...)\nPhủ định: am not / isn't / aren't + V-ing\nCâu hỏi: Am/Is/Are + S + V-ing?"
+    },
+    {
+     "question": "I ___ tonight.",
+     "options": [
+      "not studying",
+      "am not studying",
+      "don't studying",
+      "am not study"
+     ],
+     "answer": "am not studying",
+     "explain": "sẽ không học — am + not + V-ing\n→ Tối nay tôi sẽ không học bài.",
+     "note": "Hiện tại tiếp diễn diễn tả kế hoạch tương lai:\nS + am/is/are + V-ing + thời gian tương lai\n(tonight, tomorrow, this Sunday, next week...)\nPhủ định: am not / isn't / aren't + V-ing\nCâu hỏi: Am/Is/Are + S + V-ing?"
+    },
+    {
+     "question": "___ to Da Nang next week?",
+     "options": [
+      "Are you travelling",
+      "Do you travelling",
+      "Is you travelling",
+      "Are you travel"
+     ],
+     "answer": "Are you travelling",
+     "explain": "bạn sẽ đi...à — Are + you + V-ing?\n→ Tuần sau bạn sẽ đi Đà Nẵng à?",
+     "note": "Hiện tại tiếp diễn diễn tả kế hoạch tương lai:\nS + am/is/are + V-ing + thời gian tương lai\n(tonight, tomorrow, this Sunday, next week...)\nPhủ định: am not / isn't / aren't + V-ing\nCâu hỏi: Am/Is/Are + S + V-ing?"
+    },
+    {
+     "question": "___ her friends this evening?",
+     "options": [
+      "Are she meeting",
+      "Is she meet",
+      "Is she meeting",
+      "Does she meeting"
+     ],
+     "answer": "Is she meeting",
+     "explain": "cô ấy có gặp...không — Is + she + V-ing?\n→ Tối nay cô ấy có gặp bạn bè không?",
+     "note": "Hiện tại tiếp diễn diễn tả kế hoạch tương lai:\nS + am/is/are + V-ing + thời gian tương lai\n(tonight, tomorrow, this Sunday, next week...)\nPhủ định: am not / isn't / aren't + V-ing\nCâu hỏi: Am/Is/Are + S + V-ing?"
+    },
+    {
+     "question": "___ tonight?",
+     "options": [
+      "What is you doing",
+      "What are you doing",
+      "What are you do",
+      "What do you doing"
+     ],
+     "answer": "What are you doing",
+     "explain": "bạn sẽ làm gì — Wh- + are + you + V-ing?\n→ Tối nay bạn sẽ làm gì?",
+     "note": "Hiện tại tiếp diễn diễn tả kế hoạch tương lai:\nS + am/is/are + V-ing + thời gian tương lai\n(tonight, tomorrow, this Sunday, next week...)\nPhủ định: am not / isn't / aren't + V-ing\nCâu hỏi: Am/Is/Are + S + V-ing?\n\nQuy tắc thêm -ing:\n• Thông thường: thêm -ing (read → reading)\n• Tận cùng -e: bỏ e (make → making)\n• Tận cùng -ie: đổi thành y (lie → lying)\n• 1 nguyên âm + 1 phụ âm: gấp đôi phụ âm (swim → swimming)\n• Tận cùng -c: thêm k (picnic → picnicking)"
+    },
+    {
+     "question": "___ lunch tomorrow?",
+     "options": [
+      "Where are they having",
+      "Where are they have",
+      "Where is they having",
+      "Where do they having"
+     ],
+     "answer": "Where are they having",
+     "explain": "họ sẽ...ở đâu — Wh- + are + they + V-ing?\n→ Ngày mai họ sẽ ăn trưa ở đâu?",
+     "note": "Hiện tại tiếp diễn diễn tả kế hoạch tương lai:\nS + am/is/are + V-ing + thời gian tương lai\n(tonight, tomorrow, this Sunday, next week...)\nPhủ định: am not / isn't / aren't + V-ing\nCâu hỏi: Am/Is/Are + S + V-ing?\n\nQuy tắc thêm -ing:\n• Thông thường: thêm -ing (read → reading)\n• Tận cùng -e: bỏ e (make → making)\n• Tận cùng -ie: đổi thành y (lie → lying)\n• 1 nguyên âm + 1 phụ âm: gấp đôi phụ âm (swim → swimming)\n• Tận cùng -c: thêm k (picnic → picnicking)"
+    },
+    {
+     "question": "Mum ___ dinner for our guests tonight.",
+     "options": [
+      "cooking",
+      "is cook",
+      "are cooking",
+      "is cooking"
+     ],
+     "answer": "is cooking",
+     "explain": "sẽ nấu — is + V-ing\n→ Tối nay mẹ sẽ nấu bữa tối mời khách.",
+     "note": "Hiện tại tiếp diễn diễn tả kế hoạch tương lai:\nS + am/is/are + V-ing + thời gian tương lai\n(tonight, tomorrow, this Sunday, next week...)\nPhủ định: am not / isn't / aren't + V-ing\nCâu hỏi: Am/Is/Are + S + V-ing?\n\nQuy tắc thêm -ing:\n• Thông thường: thêm -ing (read → reading)\n• Tận cùng -e: bỏ e (make → making)\n• Tận cùng -ie: đổi thành y (lie → lying)\n• 1 nguyên âm + 1 phụ âm: gấp đôi phụ âm (swim → swimming)\n• Tận cùng -c: thêm k (picnic → picnicking)"
+    },
+    {
+     "question": "We ___ a film on Friday night.",
+     "options": [
+      "are watch",
+      "are watching",
+      "is watching",
+      "watching"
+     ],
+     "answer": "are watching",
+     "explain": "sẽ xem — are + V-ing\n→ Tối thứ Sáu chúng tôi sẽ xem phim.",
+     "note": "Hiện tại tiếp diễn diễn tả kế hoạch tương lai:\nS + am/is/are + V-ing + thời gian tương lai\n(tonight, tomorrow, this Sunday, next week...)\nPhủ định: am not / isn't / aren't + V-ing\nCâu hỏi: Am/Is/Are + S + V-ing?\n\nQuy tắc thêm -ing:\n• Thông thường: thêm -ing (read → reading)\n• Tận cùng -e: bỏ e (make → making)\n• Tận cùng -ie: đổi thành y (lie → lying)\n• 1 nguyên âm + 1 phụ âm: gấp đôi phụ âm (swim → swimming)\n• Tận cùng -c: thêm k (picnic → picnicking)"
+    },
+    {
+     "question": "My uncle ___ to Ho Chi Minh City next Monday.",
+     "options": [
+      "is flies",
+      "are flying",
+      "is flying",
+      "is fly"
+     ],
+     "answer": "is flying",
+     "explain": "sẽ bay — is + V-ing\n→ Thứ Hai tới chú tôi sẽ bay vào TP. Hồ Chí Minh.",
+     "note": "Hiện tại tiếp diễn diễn tả kế hoạch tương lai:\nS + am/is/are + V-ing + thời gian tương lai\n(tonight, tomorrow, this Sunday, next week...)\nPhủ định: am not / isn't / aren't + V-ing\nCâu hỏi: Am/Is/Are + S + V-ing?\n\nQuy tắc thêm -ing:\n• Thông thường: thêm -ing (read → reading)\n• Tận cùng -e: bỏ e (make → making)\n• Tận cùng -ie: đổi thành y (lie → lying)\n• 1 nguyên âm + 1 phụ âm: gấp đôi phụ âm (swim → swimming)\n• Tận cùng -c: thêm k (picnic → picnicking)"
+    },
+    {
+     "question": "Hoa is ___ her new book tonight.",
+     "options": [
+      "read",
+      "reading",
+      "readeing",
+      "readding"
+     ],
+     "answer": "reading",
+     "explain": "đọc — thêm -ing trực tiếp\n→ Tối nay Hoa sẽ đọc cuốn sách mới.",
+     "note": "Hiện tại tiếp diễn diễn tả kế hoạch tương lai:\nS + am/is/are + V-ing + thời gian tương lai\n(tonight, tomorrow, this Sunday, next week...)\nPhủ định: am not / isn't / aren't + V-ing\nCâu hỏi: Am/Is/Are + S + V-ing?\n\nQuy tắc thêm -ing:\n• Thông thường: thêm -ing (read → reading)\n• Tận cùng -e: bỏ e (make → making)\n• Tận cùng -ie: đổi thành y (lie → lying)\n• 1 nguyên âm + 1 phụ âm: gấp đôi phụ âm (swim → swimming)\n• Tận cùng -c: thêm k (picnic → picnicking)"
+    },
+    {
+     "question": "We are ___ a card for our teacher tomorrow.",
+     "options": [
+      "making",
+      "make",
+      "makeing",
+      "makking"
+     ],
+     "answer": "making",
+     "explain": "làm — tận cùng e: bỏ e rồi thêm -ing\n→ Ngày mai chúng tôi sẽ làm thiệp tặng cô giáo.",
+     "note": "Hiện tại tiếp diễn diễn tả kế hoạch tương lai:\nS + am/is/are + V-ing + thời gian tương lai\n(tonight, tomorrow, this Sunday, next week...)\nPhủ định: am not / isn't / aren't + V-ing\nCâu hỏi: Am/Is/Are + S + V-ing?\n\nQuy tắc thêm -ing:\n• Thông thường: thêm -ing (read → reading)\n• Tận cùng -e: bỏ e (make → making)\n• Tận cùng -ie: đổi thành y (lie → lying)\n• 1 nguyên âm + 1 phụ âm: gấp đôi phụ âm (swim → swimming)\n• Tận cùng -c: thêm k (picnic → picnicking)"
+    },
+    {
+     "question": "I am ___ my bike to the park this afternoon.",
+     "options": [
+      "ridding",
+      "riding",
+      "rideing",
+      "ride"
+     ],
+     "answer": "riding",
+     "explain": "đạp xe — bỏ e rồi thêm -ing\n→ Chiều nay tôi sẽ đạp xe ra công viên.",
+     "note": "Hiện tại tiếp diễn diễn tả kế hoạch tương lai:\nS + am/is/are + V-ing + thời gian tương lai\n(tonight, tomorrow, this Sunday, next week...)\nPhủ định: am not / isn't / aren't + V-ing\nCâu hỏi: Am/Is/Are + S + V-ing?\n\nQuy tắc thêm -ing:\n• Thông thường: thêm -ing (read → reading)\n• Tận cùng -e: bỏ e (make → making)\n• Tận cùng -ie: đổi thành y (lie → lying)\n• 1 nguyên âm + 1 phụ âm: gấp đôi phụ âm (swim → swimming)\n• Tận cùng -c: thêm k (picnic → picnicking)"
+    },
+    {
+     "question": "The dog is ___ under the table.",
+     "options": [
+      "lying",
+      "lieing",
+      "lie",
+      "liing"
+     ],
+     "answer": "lying",
+     "explain": "nằm — tận cùng ie: đổi thành y rồi thêm -ing\n→ Con chó đang nằm dưới gầm bàn.",
+     "note": "Quy tắc thêm -ing:\n• Thông thường: thêm -ing (read → reading)\n• Tận cùng -e: bỏ e (make → making)\n• Tận cùng -ie: đổi thành y (lie → lying)\n• 1 nguyên âm + 1 phụ âm: gấp đôi phụ âm (swim → swimming)\n• Tận cùng -c: thêm k (picnic → picnicking)"
+    },
+    {
+     "question": "They are ___ in the pool on Sunday.",
+     "options": [
+      "swim",
+      "swiming",
+      "swimming",
+      "swimmming"
+     ],
+     "answer": "swimming",
+     "explain": "bơi — gấp đôi phụ âm cuối: swim → swimming\n→ Chủ nhật họ sẽ đi bơi ở bể.",
+     "note": "Quy tắc thêm -ing:\n• Thông thường: thêm -ing (read → reading)\n• Tận cùng -e: bỏ e (make → making)\n• Tận cùng -ie: đổi thành y (lie → lying)\n• 1 nguyên âm + 1 phụ âm: gấp đôi phụ âm (swim → swimming)\n• Tận cùng -c: thêm k (picnic → picnicking)"
+    },
+    {
+     "question": "Who is ___ next to you in the exam?",
+     "options": [
+      "sitting",
+      "sitteing",
+      "sit",
+      "siting"
+     ],
+     "answer": "sitting",
+     "explain": "ngồi — gấp đôi phụ âm cuối: sit → sitting\n→ Ai sẽ ngồi cạnh bạn trong kỳ thi?",
+     "note": "Quy tắc thêm -ing:\n• Thông thường: thêm -ing (read → reading)\n• Tận cùng -e: bỏ e (make → making)\n• Tận cùng -ie: đổi thành y (lie → lying)\n• 1 nguyên âm + 1 phụ âm: gấp đôi phụ âm (swim → swimming)\n• Tận cùng -c: thêm k (picnic → picnicking)"
+    },
+    {
+     "question": "We are ___ in the park this weekend.",
+     "options": [
+      "picnic",
+      "picnicing",
+      "picnicking",
+      "picnickking"
+     ],
+     "answer": "picnicking",
+     "explain": "đi dã ngoại — tận cùng c: thêm k rồi -ing\n→ Cuối tuần này chúng tôi sẽ đi dã ngoại ở công viên.",
+     "note": "Quy tắc thêm -ing:\n• Thông thường: thêm -ing (read → reading)\n• Tận cùng -e: bỏ e (make → making)\n• Tận cùng -ie: đổi thành y (lie → lying)\n• 1 nguyên âm + 1 phụ âm: gấp đôi phụ âm (swim → swimming)\n• Tận cùng -c: thêm k (picnic → picnicking)"
+    },
+    {
+     "question": "The bus is ___ in front of the school.",
+     "options": [
+      "stopeing",
+      "stop",
+      "stopping",
+      "stoping"
+     ],
+     "answer": "stopping",
+     "explain": "dừng — gấp đôi phụ âm cuối: stop → stopping\n→ Xe buýt đang dừng trước cổng trường.",
+     "note": "Quy tắc thêm -ing:\n• Thông thường: thêm -ing (read → reading)\n• Tận cùng -e: bỏ e (make → making)\n• Tận cùng -ie: đổi thành y (lie → lying)\n• 1 nguyên âm + 1 phụ âm: gấp đôi phụ âm (swim → swimming)\n• Tận cùng -c: thêm k (picnic → picnicking)"
+    },
+    {
+     "question": "Mai is ___ at the school festival on Friday.",
+     "options": [
+      "dance",
+      "danceing",
+      "dancing",
+      "dancting"
+     ],
+     "answer": "dancing",
+     "explain": "nhảy — bỏ e rồi thêm -ing\n→ Thứ Sáu Mai sẽ biểu diễn nhảy ở lễ hội trường.",
+     "note": "Quy tắc thêm -ing:\n• Thông thường: thêm -ing (read → reading)\n• Tận cùng -e: bỏ e (make → making)\n• Tận cùng -ie: đổi thành y (lie → lying)\n• 1 nguyên âm + 1 phụ âm: gấp đôi phụ âm (swim → swimming)\n• Tận cùng -c: thêm k (picnic → picnicking)"
+    },
+    {
+     "question": "She is ___ a ribbon on the present.",
+     "options": [
+      "tying",
+      "tiing",
+      "tieing",
+      "tie"
+     ],
+     "answer": "tying",
+     "explain": "buộc — tie → tying (ie đổi thành y)\n→ Cô ấy đang buộc ruy băng lên món quà.",
+     "note": "Quy tắc thêm -ing:\n• Thông thường: thêm -ing (read → reading)\n• Tận cùng -e: bỏ e (make → making)\n• Tận cùng -ie: đổi thành y (lie → lying)\n• 1 nguyên âm + 1 phụ âm: gấp đôi phụ âm (swim → swimming)\n• Tận cùng -c: thêm k (picnic → picnicking)"
+    },
+    {
+     "question": "We are ___ up early tomorrow.",
+     "options": [
+      "geting",
+      "get",
+      "getting",
+      "getteing"
+     ],
+     "answer": "getting",
+     "explain": "thức dậy — gấp đôi t: get → getting\n→ Ngày mai chúng tôi sẽ dậy sớm.",
+     "note": "Quy tắc thêm -ing:\n• Thông thường: thêm -ing (read → reading)\n• Tận cùng -e: bỏ e (make → making)\n• Tận cùng -ie: đổi thành y (lie → lying)\n• 1 nguyên âm + 1 phụ âm: gấp đôi phụ âm (swim → swimming)\n• Tận cùng -c: thêm k (picnic → picnicking)"
+    },
+    {
+     "question": "I am ___ in the school race on Friday.",
+     "options": [
+      "run",
+      "running",
+      "runnning",
+      "runing"
+     ],
+     "answer": "running",
+     "explain": "chạy — gấp đôi n: run → running\n→ Thứ Sáu tôi sẽ chạy trong cuộc thi của trường.",
+     "note": "Quy tắc thêm -ing:\n• Thông thường: thêm -ing (read → reading)\n• Tận cùng -e: bỏ e (make → making)\n• Tận cùng -ie: đổi thành y (lie → lying)\n• 1 nguyên âm + 1 phụ âm: gấp đôi phụ âm (swim → swimming)\n• Tận cùng -c: thêm k (picnic → picnicking)\n\nĐề nghị, xin phép, lời mời, giỏi/kém:\n• Can/Could you + V? (nhờ vả) – May/Can I + V? (xin phép)\n• Would you like to + V? → I'd love to. / Sorry, I can't.\n• be good at / bad at + N/V-ing\n• ask sb to + V"
+    },
+    {
+     "question": "___ the chair, please?",
+     "options": [
+      "Can you moves",
+      "Can you move",
+      "Can you moving",
+      "Can you to move"
+     ],
+     "answer": "Can you move",
+     "explain": "bạn dời...được không — Can + you + V?\n→ Bạn dời cái ghế giúp mình được không?",
+     "note": "Quy tắc thêm -ing:\n• Thông thường: thêm -ing (read → reading)\n• Tận cùng -e: bỏ e (make → making)\n• Tận cùng -ie: đổi thành y (lie → lying)\n• 1 nguyên âm + 1 phụ âm: gấp đôi phụ âm (swim → swimming)\n• Tận cùng -c: thêm k (picnic → picnicking)\n\nĐề nghị, xin phép, lời mời, giỏi/kém:\n• Can/Could you + V? (nhờ vả) – May/Can I + V? (xin phép)\n• Would you like to + V? → I'd love to. / Sorry, I can't.\n• be good at / bad at + N/V-ing\n• ask sb to + V"
+    },
+    {
+     "question": "___ me a glass of water?",
+     "options": [
+      "Could you bring",
+      "Could you to bring",
+      "Could you brings",
+      "Could you bringing"
+     ],
+     "answer": "Could you bring",
+     "explain": "bạn mang...được không — Could + you + V? (lịch sự hơn)\n→ Bạn có thể mang cho tôi một cốc nước không?",
+     "note": "Quy tắc thêm -ing:\n• Thông thường: thêm -ing (read → reading)\n• Tận cùng -e: bỏ e (make → making)\n• Tận cùng -ie: đổi thành y (lie → lying)\n• 1 nguyên âm + 1 phụ âm: gấp đôi phụ âm (swim → swimming)\n• Tận cùng -c: thêm k (picnic → picnicking)\n\nĐề nghị, xin phép, lời mời, giỏi/kém:\n• Can/Could you + V? (nhờ vả) – May/Can I + V? (xin phép)\n• Would you like to + V? → I'd love to. / Sorry, I can't.\n• be good at / bad at + N/V-ing\n• ask sb to + V"
+    },
+    {
+     "question": "___ borrow your pen?",
+     "options": [
+      "May me",
+      "Do I may",
+      "May I",
+      "May I to"
+     ],
+     "answer": "May I",
+     "explain": "tôi có thể...không — May + I + V?\n→ Tôi mượn bút của bạn được không?",
+     "note": "Quy tắc thêm -ing:\n• Thông thường: thêm -ing (read → reading)\n• Tận cùng -e: bỏ e (make → making)\n• Tận cùng -ie: đổi thành y (lie → lying)\n• 1 nguyên âm + 1 phụ âm: gấp đôi phụ âm (swim → swimming)\n• Tận cùng -c: thêm k (picnic → picnicking)\n\nĐề nghị, xin phép, lời mời, giỏi/kém:\n• Can/Could you + V? (nhờ vả) – May/Can I + V? (xin phép)\n• Would you like to + V? → I'd love to. / Sorry, I can't.\n• be good at / bad at + N/V-ing\n• ask sb to + V"
+    },
+    {
+     "question": "___ your ruler?",
+     "options": [
+      "Can I using",
+      "Can I to use",
+      "Can me use",
+      "Can I use"
+     ],
+     "answer": "Can I use",
+     "explain": "tôi dùng...được không — Can + I + V?\n→ Mình dùng thước của bạn được không?",
+     "note": "Quy tắc thêm -ing:\n• Thông thường: thêm -ing (read → reading)\n• Tận cùng -e: bỏ e (make → making)\n• Tận cùng -ie: đổi thành y (lie → lying)\n• 1 nguyên âm + 1 phụ âm: gấp đôi phụ âm (swim → swimming)\n• Tận cùng -c: thêm k (picnic → picnicking)\n\nĐề nghị, xin phép, lời mời, giỏi/kém:\n• Can/Could you + V? (nhờ vả) – May/Can I + V? (xin phép)\n• Would you like to + V? → I'd love to. / Sorry, I can't.\n• be good at / bad at + N/V-ing\n• ask sb to + V"
+    },
+    {
+     "question": "Can you help me now? ___.",
+     "options": [
+      "Sorry, I not can",
+      "Sorry, I don't",
+      "Sorry, I can't",
+      "Sorry, I can"
+     ],
+     "answer": "Sorry, I can't",
+     "explain": "xin lỗi, tôi không thể — từ chối lịch sự\n→ Bạn giúp mình bây giờ được không? Xin lỗi, mình không thể.",
+     "note": "Quy tắc thêm -ing:\n• Thông thường: thêm -ing (read → reading)\n• Tận cùng -e: bỏ e (make → making)\n• Tận cùng -ie: đổi thành y (lie → lying)\n• 1 nguyên âm + 1 phụ âm: gấp đôi phụ âm (swim → swimming)\n• Tận cùng -c: thêm k (picnic → picnicking)\n\nĐề nghị, xin phép, lời mời, giỏi/kém:\n• Can/Could you + V? (nhờ vả) – May/Can I + V? (xin phép)\n• Would you like to + V? → I'd love to. / Sorry, I can't.\n• be good at / bad at + N/V-ing\n• ask sb to + V"
+    },
+    {
+     "question": "Could you open the window? ___.",
+     "options": [
+      "Yes, surely not",
+      "Yes, sure",
+      "Yes, I sure",
+      "No, sure"
+     ],
+     "answer": "Yes, sure",
+     "explain": "vâng, được thôi — đồng ý giúp\n→ Bạn mở cửa sổ giúp được không? Được thôi.",
+     "note": "Quy tắc thêm -ing:\n• Thông thường: thêm -ing (read → reading)\n• Tận cùng -e: bỏ e (make → making)\n• Tận cùng -ie: đổi thành y (lie → lying)\n• 1 nguyên âm + 1 phụ âm: gấp đôi phụ âm (swim → swimming)\n• Tận cùng -c: thêm k (picnic → picnicking)\n\nĐề nghị, xin phép, lời mời, giỏi/kém:\n• Can/Could you + V? (nhờ vả) – May/Can I + V? (xin phép)\n• Would you like to + V? → I'd love to. / Sorry, I can't.\n• be good at / bad at + N/V-ing\n• ask sb to + V"
+    },
+    {
+     "question": "___ come to my party?",
+     "options": [
+      "Would you likes to",
+      "Would you like",
+      "Would you like to",
+      "Would you liked to"
+     ],
+     "answer": "Would you like to",
+     "explain": "bạn có muốn...không — Would you like to + V?\n→ Bạn có muốn đến bữa tiệc của mình không?",
+     "note": "Đề nghị, xin phép, lời mời, giỏi/kém:\n• Can/Could you + V? (nhờ vả) – May/Can I + V? (xin phép)\n• Would you like to + V? → I'd love to. / Sorry, I can't.\n• be good at / bad at + N/V-ing\n• ask sb to + V"
+    },
+    {
+     "question": "Would you like to go swimming? Yes, ___.",
+     "options": [
+      "I'd love to going",
+      "I'd loving to",
+      "I'd love to",
+      "I'd love"
+     ],
+     "answer": "I'd love to",
+     "explain": "tôi rất muốn — nhận lời mời\n→ Bạn có muốn đi bơi không? Có, mình rất muốn.",
+     "note": "Đề nghị, xin phép, lời mời, giỏi/kém:\n• Can/Could you + V? (nhờ vả) – May/Can I + V? (xin phép)\n• Would you like to + V? → I'd love to. / Sorry, I can't.\n• be good at / bad at + N/V-ing\n• ask sb to + V"
+    },
+    {
+     "question": "Minh ___ drawing.",
+     "options": [
+      "is well at",
+      "is good at",
+      "is good in",
+      "is good on"
+     ],
+     "answer": "is good at",
+     "explain": "giỏi về — be + good at + N/V-ing\n→ Minh vẽ giỏi.",
+     "note": "Đề nghị, xin phép, lời mời, giỏi/kém:\n• Can/Could you + V? (nhờ vả) – May/Can I + V? (xin phép)\n• Would you like to + V? → I'd love to. / Sorry, I can't.\n• be good at / bad at + N/V-ing\n• ask sb to + V"
+    },
+    {
+     "question": "My sister ___ singing.",
+     "options": [
+      "is bad on",
+      "is bad at",
+      "is badly at",
+      "is bad in"
+     ],
+     "answer": "is bad at",
+     "explain": "kém về — be + bad at + N/V-ing\n→ Em gái tôi hát dở.",
+     "note": "Đề nghị, xin phép, lời mời, giỏi/kém:\n• Can/Could you + V? (nhờ vả) – May/Can I + V? (xin phép)\n• Would you like to + V? → I'd love to. / Sorry, I can't.\n• be good at / bad at + N/V-ing\n• ask sb to + V"
+    },
+    {
+     "question": "I ___ maths.",
+     "options": [
+      "am good at",
+      "am good in",
+      "is good at",
+      "am well at"
+     ],
+     "answer": "am good at",
+     "explain": "tôi giỏi — I + am + good at\n→ Tôi giỏi toán.",
+     "note": "Đề nghị, xin phép, lời mời, giỏi/kém:\n• Can/Could you + V? (nhờ vả) – May/Can I + V? (xin phép)\n• Would you like to + V? → I'd love to. / Sorry, I can't.\n• be good at / bad at + N/V-ing\n• ask sb to + V"
+    },
+    {
+     "question": "Our teacher ___ speak English in class.",
+     "options": [
+      "asks us to",
+      "ask us to",
+      "asks us",
+      "asks we to"
+     ],
+     "answer": "asks us to",
+     "explain": "yêu cầu chúng tôi — ask sb to + V\n→ Cô giáo yêu cầu chúng tôi nói tiếng Anh trong lớp.",
+     "note": "Đề nghị, xin phép, lời mời, giỏi/kém:\n• Can/Could you + V? (nhờ vả) – May/Can I + V? (xin phép)\n• Would you like to + V? → I'd love to. / Sorry, I can't.\n• be good at / bad at + N/V-ing\n• ask sb to + V"
+    },
+    {
+     "question": "Please ___ close the door.",
+     "options": [
+      "ask them to",
+      "ask them",
+      "ask they to",
+      "ask their to"
+     ],
+     "answer": "ask them to",
+     "explain": "bảo họ — ask sb to + V\n→ Làm ơn bảo họ đóng cửa lại.",
+     "note": "Đề nghị, xin phép, lời mời, giỏi/kém:\n• Can/Could you + V? (nhờ vả) – May/Can I + V? (xin phép)\n• Would you like to + V? → I'd love to. / Sorry, I can't.\n• be good at / bad at + N/V-ing\n• ask sb to + V"
+    }
+   ]
+  }
+ ]
+}
