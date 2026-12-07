@@ -1,8 +1,8 @@
 """Tạo module từ vựng Tiếng Anh 6 Global Success Unit 5 và Unit 6 (.mmc).
 
 Chạy:  python3 tools/units_5_6.py
-Ra:    Claude outputs/tieng-anh-6-global-success-unit-5.mmc
-       Claude outputs/tieng-anh-6-global-success-unit-6.mmc
+Ra:    modules/tieng-anh-6-global-success-unit-5.mmc
+       modules/tieng-anh-6-global-success-unit-6.mmc
 
 Mỗi từ: (word, ipa, pos, nghĩa, câu ví dụ, dịch câu ví dụ, icon).
 Câu ví dụ phải chứa đúng nguyên dạng từ (không chia số nhiều/ngôi 3)
@@ -146,7 +146,7 @@ def build(U):
            "name": {"vi": f"Tiếng Anh 6 – Unit {U['num']}: {U['en']}",
                     "en": f"English 6 – Unit {U['num']}: {U['en']}"},
            "icon": U["icon"], "units": units}
-    out = os.path.join(os.path.dirname(__file__), "..", "Claude outputs", U["id"] + ".mmc")
+    out = os.path.join(os.path.dirname(__file__), "..", "modules", U["id"] + ".mmc")
     with open(out, "w", encoding="utf-8") as f:
         json.dump(mod, f, ensure_ascii=False, indent=1)
     print(out, total, "từ,", len(units), "bài")
