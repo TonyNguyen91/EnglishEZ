@@ -439,6 +439,14 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 #wpop .wgsave{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
 #wpop .wgsave input{flex:1 1 180px;min-width:0;font-size:16px;margin:0}
 #wpop .wgsave .mini{white-space:nowrap}
+#wpop .wgex{margin-top:9px;padding:8px 10px;border-radius:12px;background:var(--card);border:1px dashed var(--line)}
+#wpop .wgexh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--muted)}
+#wpop .wgexh .sp{flex:1}
+#wpop .wgexh button{font-size:12.5px;padding:3px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+#wpop .wgext{font-size:15px;color:var(--ink);margin-top:5px;line-height:1.4;overflow-wrap:anywhere}
+#wpop .wgex small{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+#wpop .wgex input{width:100%;box-sizing:border-box;font-size:16px;margin:6px 0 0}
+#wpop .wgex .warn{color:var(--red)}
 #wpop .wgok{font-size:13px;font-weight:700;color:var(--dark);margin-top:8px}
 #wpop .wgrp.saved{border-color:var(--main)}
 #wpop .wall{margin:12px 0 4px;width:100%}
@@ -1645,7 +1653,7 @@ async function fetchT(url, ms){
 }
 const GTX = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&hl=en&dj=1';
 async function gtxLook(q, dict){
-  const r = await fetchT(GTX + '&dt=t' + (dict ? '&dt=bd' : '') + '&q=' + encodeURIComponent(q));
+  const r = await fetchT(GTX + '&dt=t' + (dict ? '&dt=bd&dt=md&dt=ex' : '') + '&q=' + encodeURIComponent(q));
   if(!r.ok) return null;
   return r.json();
 }
@@ -1661,17 +1669,34 @@ async function trSentence(q){
   try{ const j = await gtxLook(q, false); const out = (j && j.sentences || []).map(x => x.trans || '').join('').trim(); if(out) return out; }catch(e){}
   try{ return await mmTrans(q); }catch(e){ return ''; }
 }
+// Làm sạch một câu ví dụ: bỏ thẻ HTML, viết hoa đầu câu, thêm dấu chấm; loại câu quá ngắn/dài.
+function cleanEx(x){
+  let t1 = str(x).replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  t1 = t1.replace(/^["“‘']+|["”’']+$/g, '').trim();
+  if(!t1 || t1.length > 150 || t1.split(' ').length < 3) return '';
+  t1 = t1[0].toUpperCase() + t1.slice(1);
+  if(!/[.!?]$/.test(t1)) t1 += '.';
+  return t1;
+}
+// Câu có chứa từ (đúng dạng gốc → 0, dạng biến đổi như runs/running → 1, không chứa → 2).
+function exRank(ex, w){
+  if(reW(w).test(ex)) return 0;
+  return new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/e$/i, '') + '\\w{0,4}\\b', 'i').test(ex) ? 1 : 2;
+}
+const WEBTR = {};   // bộ nhớ tạm bản dịch câu ví dụ
+async function trCached(q){ if(WEBTR[q] == null){ const v = await trSentence(q); if(v) WEBTR[q] = v; return v; } return WEBTR[q]; }
 async function webLookup(forms, ctx){
   // 1) Từ điển Anh–Anh: tìm dạng gốc đầu tiên có trong từ điển
   let entries = null, word = forms[0];
   for(const f of forms.slice(0, 4)){
     try{ const r = await fetchT('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(f)); if(r.ok){ entries = await r.json(); word = (entries[0] && entries[0].word) || f; break; } }catch(e){}
   }
-  // 2) Nghĩa tiếng Việt theo từ loại
+  // 2) Nghĩa tiếng Việt theo từ loại (+ định nghĩa và câu ví dụ theo từ loại của Google)
   let g = null;
   try{ g = await gtxLook(word, true); }catch(e){}
   const groups = [], byPos = {};
-  const grp = pos => { pos = (pos || '').toLowerCase(); if(!byPos[pos]){ byPos[pos] = {pos, vi: [], defs: []}; groups.push(byPos[pos]); } return byPos[pos]; };
+  const grp = pos => { pos = (pos || '').toLowerCase(); if(!byPos[pos]){ byPos[pos] = {pos, vi: [], defs: [], exs: [], gl: []}; groups.push(byPos[pos]); } return byPos[pos]; };
+  const addEx = (G, x) => { const e = cleanEx(x); if(e && exRank(e, word) < 2 && !G.exs.some(y => y.toLowerCase() === e.toLowerCase())) G.exs.push(e); };
   (g && g.dict || []).forEach(d => {
     const G = grp(d.pos), seen = new Set(G.vi.map(x => x.t.toLowerCase()));
     (d.entry || []).slice(0, 8).forEach(e => {
@@ -1680,6 +1705,13 @@ async function webLookup(forms, ctx){
     });
     if(!d.entry) (d.terms || []).slice(0, 8).forEach(t1 => { if(t1 && !seen.has(t1.toLowerCase())){ seen.add(t1.toLowerCase()); G.vi.push({t: t1, rev: ''}); } });
   });
+  const defPos = {};
+  (g && g.definitions || []).forEach(d => {
+    if(!d || !d.pos) return;
+    const G = grp(d.pos);
+    (d.entry || []).forEach(e => { if(e.definition_id) defPos[e.definition_id] = G; if(e.gloss && G.gl.length < 2) G.gl.push(str(e.gloss)); if(e.example) addEx(G, e.example); });
+  });
+  (g && g.examples && g.examples.example || []).forEach(x => { const G = defPos[x && x.definition_id]; if(G) addEx(G, x.text); });
   // 3) Định nghĩa + câu ví dụ tiếng Anh gắn vào đúng từ loại
   let ipa = '', audio = '';
   (Array.isArray(entries) ? entries : []).forEach(en => {
@@ -1688,7 +1720,10 @@ async function webLookup(forms, ctx){
     if(!audio) audio = str((ph.find(p => p && /^https:\/\/.+\.mp3$/i.test(p.audio || '')) || {}).audio);
     (en.meanings || []).forEach(m => {
       const G = grp(m.partOfSpeech);
-      (m.definitions || []).forEach(d => { if(G.defs.length < 3 && d.definition) G.defs.push({def: str(d.definition).slice(0, 180), ex: str(d.example).slice(0, 160)}); });
+      (m.definitions || []).forEach(d => {
+        if(G.defs.length < 3 && d.definition) G.defs.push({def: str(d.definition).slice(0, 180), ex: str(d.example).slice(0, 160)});
+        if(d.example) addEx(G, d.example);
+      });
     });
   });
   // 4) Không có nghĩa theo từ loại → lấy bản dịch chung
@@ -1697,8 +1732,33 @@ async function webLookup(forms, ctx){
     if(!vi || vi.toLowerCase() === word.toLowerCase()){ try{ vi = await mmTrans(word); }catch(e){ vi = ''; } }
     if(vi && vi.toLowerCase() !== word.toLowerCase()) (groups[0] || grp('')).vi.push({t: vi, rev: ''});
   }
+  // 5) Từ loại còn thiếu câu ví dụ → tra thêm Wiktionary; cuối cùng dùng câu đang học (nếu có chứa từ)
+  if(groups.some(G => (G.vi.length || G.defs.length) && !G.exs.length)){
+    try{
+      const r = await fetchT('https://en.wiktionary.org/api/rest_v1/page/definition/' + encodeURIComponent(word), 7000);
+      if(r.ok){ const j = await r.json(); (j && j.en || []).forEach(sec => {
+        const G = byPos[str(sec.partOfSpeech).toLowerCase()]; if(!G || G.exs.length >= 4) return;
+        (sec.definitions || []).forEach(d => { (d.parsedExamples || []).forEach(x => addEx(G, x && x.example)); (d.examples || []).forEach(x => addEx(G, x)); });
+      }); }
+    }catch(e){}
+  }
   const list = groups.filter(G => G.vi.length || G.defs.length);
   if(!list.length) return null;
+  const cx = cleanEx(ctx);
+  list.forEach(G => {
+    if(!G.exs.length && cx && exRank(cx, word) === 0) G.exs.push(cx);
+    // Ưu tiên câu có đúng dạng gốc (để làm câu điền từ khi ôn tập), rồi câu ngắn gọn dễ hiểu.
+    G.exs = G.exs.map((e, i) => [exRank(e, word) * 1000 + Math.abs(e.length - 55) + i * 0.01, e]).sort((x, y) => x[0] - y[0]).map(x => x[1]).slice(0, 6);
+  });
+  // 6) Mỗi từ loại phải có nghĩa tiếng Việt: thiếu thì dịch định nghĩa tiếng Anh. Dịch sẵn câu ví dụ đầu tiên.
+  await Promise.all(list.map(async G => {
+    if(!G.vi.length){
+      const src = (G.defs[0] && G.defs[0].def) || G.gl[0];
+      let vi = ''; if(src){ try{ vi = await trSentence(src); }catch(e){} }
+      if(vi) G.vi.push({t: vi.replace(/\.$/, '').slice(0, 120), rev: ''});
+    }
+    if(G.exs[0]){ try{ await trCached(G.exs[0]); }catch(e){} }
+  }));
   return {word, ipa, audio, groups: list, ctx};
 }
 async function wpOnline(){
@@ -1714,8 +1774,48 @@ async function wpOnline(){
   // Chọn sẵn nghĩa phổ biến nhất của từ loại khớp với từ trong bài (nếu có), không thì của từ loại đầu tiên.
   // Chọn sẵn nghĩa phổ biến nhất của mỗi từ loại; mỗi từ loại lưu thành một thẻ riêng trong Sổ tay.
   WP.sel = web.groups.map((G, gi) => G.vi.length ? gi + ':0' : '').filter(Boolean);
-  WP.vin = {};
+  WP.vin = {}; WP.exi = {}; WP.exe = {};
   renderWP();
+}
+// Câu ví dụ đang chọn của một từ loại (câu tự sửa nếu có).
+function wpExOf(gi){
+  const G = WP.web.groups[gi], el = document.getElementById('wpex' + gi);
+  if(el) return el.value.trim();
+  if(WP.exe[gi] != null) return WP.exe[gi].trim();
+  return G.exs[WP.exi[gi] || 0] || '';
+}
+function wpKeep(){ const b = document.getElementById('wpbody'), sc = b ? b.scrollTop : 0; renderWP(); if(b) document.getElementById('wpbody').scrollTop = sc; }
+function wpExNext(gi){
+  if(!WP || !WP.web) return;
+  const G = WP.web.groups[gi]; if(G.exs.length < 2) return;
+  delete WP.exe[gi];
+  WP.exi[gi] = ((WP.exi[gi] || 0) + 1) % G.exs.length;
+  const ex = G.exs[WP.exi[gi]], w0 = WP;
+  wpKeep();
+  if(WEBTR[ex] == null) trCached(ex).then(() => { if(WP === w0) wpKeep(); }).catch(() => {});
+}
+function wpExEdit(gi){
+  if(!WP || !WP.web) return;
+  if(WP.exe[gi] == null) WP.exe[gi] = wpExOf(gi);
+  wpKeep();
+  const el = document.getElementById('wpex' + gi); if(el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+}
+function wpExHTML(G, gi, w){
+  const editing = WP.exe[gi] != null || !G.exs.length, ex = editing ? (WP.exe[gi] || '') : wpExOf(gi);
+  const n = G.exs.length, vi = !editing && ex ? WEBTR[ex] : '';
+  const warn = editing && ex && exRank(ex, w) === 2;
+  return `<div class="wgex">
+    <div class="wgexh">💬 ${esc(bi('Câu ví dụ · dùng làm câu ôn tập', 'Example · used for review'))}<span class="sp"></span>
+      ${!editing && ex ? `<button data-text="${esc(ex)}" onclick="speak(this.dataset.text)" aria-label="${esc(t('listen_s'))}">🔊</button>` : ''}
+      ${n > 1 ? `<button onclick="wpExNext(${gi})">🔄 ${esc(bi('Câu khác', 'Another'))} ${editing ? '' : ((WP.exi[gi] || 0) + 1) + '/' + n}</button>` : ''}
+      ${!editing ? `<button onclick="wpExEdit(${gi})">✏️ ${esc(bi('Sửa', 'Edit'))}</button>` : ''}
+    </div>
+    ${editing
+      ? `<input id="wpex${gi}" lang="en" value="${esc(ex)}" oninput="WP.exe[${gi}]=this.value" autocomplete="off" autocapitalize="sentences"
+           placeholder="${esc(n ? bi('Sửa câu ví dụ…', 'Edit the example…') : bi('Chưa tìm thấy câu ví dụ – nhập một câu có chữ “' + w + '”', 'No example found – type a sentence with “' + w + '”'))}">
+         ${warn ? `<small class="warn">${esc(bi('Câu nên có chữ “' + w + '” để làm câu điền từ khi ôn tập.', 'Include “' + w + '” so it can be used for fill-in review.'))}</small>` : ''}`
+      : `<div class="wgext" lang="en">${hl(ex, w)}</div><small lang="vi">${vi ? esc(vi) : '⏳'}</small>`}
+  </div>`;
 }
 function wpSelText(gi){
   const G = WP.web.groups[gi], out = [];
@@ -1746,8 +1846,10 @@ function wpWebHTML(){
       const c = wpCust(G), k = c && 'custom:' + c.w + '#' + c.p, lv = k && P[k] ? P[k].box : 0;
       return `<div class="wgrp ${c ? 'saved' : ''}">
       <span class="wpos">${esc(posName(G.pos))}${SET.lang !== 'en' && G.pos ? ` <i>${esc(G.pos)}</i>` : ''}</span>
+      ${!G.vi.length ? `<div class="wgdef">${esc(bi('Chưa có nghĩa tiếng Việt – tự nhập ở ô dưới.', 'No Vietnamese meaning yet – type it below.'))}</div>` : ''}
       ${G.vi.length ? `<div class="wchips">${G.vi.map((x, ti) => `<button class="wchip ${WP.sel.includes(gi + ':' + ti) ? 'on' : ''}" onclick="wpPick(${gi},${ti})"><span lang="vi">${esc(x.t)}</span>${x.rev ? `<small lang="en">${esc(x.rev)}</small>` : ''}</button>`).join('')}</div>` : ''}
-      ${G.defs.slice(0, 2).map(d => `<div class="wgdef" lang="en">📖 ${esc(d.def)}${d.ex ? `<em>“${hl(d.ex, web.word)}”</em>` : ''}</div>`).join('')}
+      ${G.defs.slice(0, 1).map(d => `<div class="wgdef" lang="en">📖 ${esc(d.def)}</div>`).join('')}
+      ${wpExHTML(G, gi, web.word)}
       ${c ? `<div class="wgok">✓ ${esc(bi('Đã có trong Sổ tay', 'In notebook'))}${lv ? ' · ' + esc(bi('cấp ', 'level ')) + lv : ''}: <span lang="vi">${esc(c.vi)}</span></div>` : ''}
       <div class="wgsave">
         <input id="wpvi${gi}" lang="vi" value="${esc(vinOf(gi))}" oninput="WP.vin[${gi}]=this.value" placeholder="${esc(bi('Chọn nghĩa ở trên hoặc tự nhập…', 'Pick meanings above or type…'))}" autocomplete="off">
@@ -1774,16 +1876,21 @@ async function wpWebSave(gis){
   const w0 = WP, web = WP.web, w = web.word, re = reW(w);
   const val = gi => { const el = document.getElementById('wpvi' + gi); return ((el ? el.value : (WP.vin[gi] ?? wpSelText(gi))) || '').trim().slice(0, 160); };
   if(!gis) gis = web.groups.map((G, gi) => gi).filter(gi => val(gi));
-  const jobs = gis.map(gi => ({G: web.groups[gi], vi: val(gi)})).filter(j => j.G && j.vi);
+  const jobs = gis.map(gi => ({G: web.groups[gi], gi, vi: val(gi), ex: wpExOf(gi).slice(0, 200)})).filter(j => j.G && j.vi);
+  const noEx = jobs.find(j => !j.ex);
+  if(noEx){
+    toast(bi('✍️ Cần câu ví dụ cho ' + posName(noEx.G.pos) + ' – câu này sẽ dùng để ôn tập.', '✍️ Add an example for the ' + posName(noEx.G.pos) + ' – it is used for review.'));
+    WP.exe[noEx.gi] = WP.exe[noEx.gi] || ''; WP.pf = ''; wpKeep();
+    const el = document.getElementById('wpex' + noEx.gi); if(el){ el.focus(); el.scrollIntoView({block: 'center'}); }
+    return;
+  }
   if(!jobs.length){ toast(bi('Chọn hoặc nhập nghĩa tiếng Việt trước nhé.', 'Pick or type a Vietnamese meaning first.')); const el = document.getElementById('wpvi' + gis[0]); if(el) el.focus(); return; }
   WP.saving = true; toast(bi('⏳ Đang lưu…', '⏳ Saving…'));
   const names = [];
-  for(const {G, vi} of jobs){
-    // Câu ví dụ: câu ví dụ của đúng từ loại; không có thì dùng câu đang học (có chứa từ).
-    let ex = (G.defs.find(d => d.ex && re.test(d.ex)) || {}).ex || '';
-    if(!ex && web.ctx && re.test(web.ctx) && web.ctx.length <= 160) ex = web.ctx;
+  for(const {G, vi, ex} of jobs){
+    // Câu ví dụ đã chọn/sửa của đúng từ loại – lưu kèm thẻ và dùng làm câu ôn tập (câu điền từ).
     let exVi = '';
-    if(ex){ try{ exVi = await trSentence(ex); }catch(e){} }
+    try{ exVi = WEBTR[ex] || await trCached(ex); }catch(e){}
     let c = CUSTOM.find(x => x.p === posKey(G) && x.w.toLowerCase() === w.toLowerCase());
     if(!c){ c = {w, p: posKey(G)}; CUSTOM.push(c); }
     c.vi = vi; if(web.ipa) c.ipa = web.ipa; if(G.pos) c.pos = G.pos;
