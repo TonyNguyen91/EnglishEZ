@@ -301,6 +301,16 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 .row .vi2{color:var(--dark);font-size:16px;text-align:right;max-width:150px}
 .when{font-size:13px;color:var(--muted);min-width:90px;text-align:right}
 .when.isdue{color:var(--red);font-weight:700}
+.card.viweb{display:block;padding:12px 14px;margin-bottom:12px}
+.viweb .vih{font-weight:800;color:var(--dark);font-size:15px;margin-bottom:6px}
+.viweb .vih small{font-weight:600;color:var(--muted);font-size:12.5px}
+.viweb .vig{margin-top:10px}
+.viweb .vipos{display:inline-block;font-size:12.5px;font-weight:800;color:#fff;background:var(--main);border-radius:8px;padding:2px 8px}
+.viweb .vipos i{font-weight:600;opacity:.85}
+.viweb .vichips{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px}
+.viweb .vichip{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:1px;padding:7px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px;font-weight:800}
+.viweb .vichip small{font-size:12px;font-weight:600;color:var(--muted)}
+.viweb .vihint{font-size:12.5px;color:var(--muted);margin-top:10px}
 .res{padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;gap:12px}
 .res .t{flex:1;min-width:0}
 .res .t b{font-size:19px}
@@ -943,7 +953,7 @@ function ipaLine(wd){
 }
 
 let S = {tab:'new', mod:null, lesson:null, level:1, q:'', rv:'vocab', nv:'vocab'};
-let LK = {dir:'en-vi', q:'', items:[]};
+let LK = {dir:'en-vi', q:'', items:[], web:null};
 let Q = null;
 const app = document.getElementById('app'), nav = document.getElementById('nav');
 
@@ -1430,10 +1440,14 @@ function renderRes(){
   if(!fold(LK.q)){ el.innerHTML = `<p class="tag center">${esc(t('lk_hint'))}</p>`; return; }
   const list = searchWords(LK.q), vl = vSearch(LK.q), vh = vl.length ? vLookupHTML(vl) : '';
   LK.items = list;
-  const canWeb = LK.dir === 'en-vi' && /^[a-z][a-z' -]{0,40}$/i.test(LK.q.trim());
-  const webBtn = canWeb ? `<button class="cta" style="margin:14px auto" onclick="lkOnline()">🌐 ${esc(bi(`Tra “${LK.q.trim()}” trên mạng`, `Look up “${LK.q.trim()}” online`))}</button>` : '';
-  if(!list.length){ el.innerHTML = vh || `<p class="tag center">${esc(t('lk_empty'))}</p>${webBtn}`; return; }
-  el.innerHTML = vh + `<p class="tag" style="margin:0 4px 10px">${esc(t('lk_count', list.length))}</p>` + (canWeb ? webBtn.replace('margin:14px auto', 'margin:0 auto 12px') : '') + list.map((wd, i) => {
+  const qq = LK.q.trim(), isVi = LK.dir === 'vi-en';
+  const canWeb = isVi ? /^[\p{L}][\p{L}' -]{0,40}$/u.test(qq) : /^[a-z][a-z' -]{0,40}$/i.test(qq);
+  const viw = isVi && LK.web && LK.web.q === qq ? viWebHTML() : '';
+  const webBtn = canWeb && !viw ? `<button class="cta" style="margin:14px auto" onclick="lkOnline()">🌐 ${esc(isVi
+    ? bi(`Tra “${qq}” trên mạng (Việt → Anh)`, `Look up “${qq}” online (Vietnamese → English)`)
+    : bi(`Tra “${qq}” trên mạng`, `Look up “${qq}” online`))}</button>` : '';
+  if(!list.length){ el.innerHTML = viw + (vh || `${viw ? '' : `<p class="tag center">${esc(t('lk_empty'))}</p>`}${webBtn}`); return; }
+  el.innerHTML = viw + vh + `<p class="tag" style="margin:0 4px 10px">${esc(t('lk_count', list.length))}</p>` + (canWeb ? webBtn.replace('margin:14px auto', 'margin:0 auto 12px') : '') + list.map((wd, i) => {
     const saved = !!P[wd.k];
     const where = wd.custom ? t('tab_book') : modName(wd.m) + (wd.unit ? ' · ' + wd.unit : '');
     return `<div class="res">
@@ -1543,9 +1557,9 @@ function flashRange(rg){
     setTimeout(() => { if(sp.parentNode){ sp.replaceWith(...sp.childNodes); } }, 900);
   }catch(e){}
 }
-function openWP(tap, ctx){
-  const forms = wordForms(tap);
-  WP = {tap, ctx, forms, wd: findLocal(forms), d: null, vb: findVerb(forms)};
+function openWP(tap, ctx, hint){
+  const forms = tap.includes(' ') ? [tap.toLowerCase()] : wordForms(tap);
+  WP = {tap, ctx, forms, wd: findLocal(forms), d: null, vb: findVerb(forms), hint: hint || null};
   WP.st = WP.wd || WP.vb ? 'ok' : 'none';
   WP.ws = ''; WP.sel = []; WP.pf = '';
   renderWP();
@@ -1775,6 +1789,16 @@ async function wpOnline(){
   // Chọn sẵn nghĩa phổ biến nhất của mỗi từ loại; mỗi từ loại lưu thành một thẻ riêng trong Sổ tay.
   WP.sel = web.groups.map((G, gi) => G.vi.length ? gi + ':0' : '').filter(Boolean);
   WP.vin = {}; WP.exi = {}; WP.exe = {};
+  // Tra từ chiều Việt → Anh: chọn sẵn nghĩa khớp với từ tiếng Việt đã gõ, và lọc đúng từ loại.
+  if(WP.hint && WP.hint.vq){
+    const fq = fold(WP.hint.vq);
+    web.groups.forEach((G, gi) => {
+      let ti = G.vi.findIndex(x => fold(x.t) === fq);
+      if(ti < 0) ti = G.vi.findIndex(x => fold(x.t).includes(fq) || fq.includes(fold(x.t)));
+      if(ti >= 0) WP.sel = WP.sel.filter(k => !k.startsWith(gi + ':')).concat(gi + ':' + ti);
+    });
+    if(WP.hint.pos && web.groups.length > 1 && web.groups.some(G => G.pos === WP.hint.pos)) WP.pf = WP.hint.pos;
+  }
   renderWP();
 }
 // Câu ví dụ đang chọn của một từ loại (câu tự sửa nếu có).
@@ -1911,9 +1935,72 @@ let AUD = null;
 function playUrl(src){
   try{ if(AUD) AUD.pause(); AUD = new Audio(src); AUD.volume = (SET.vol ?? 80) / 100; AUD.play().catch(() => toast(bi('Không phát được âm thanh.', 'Could not play the audio.'))); }catch(e){}
 }
+/* ---------- Tra Việt → Anh trên mạng ----------
+   Google Dịch (sl=vi, tl=en) trả các từ tiếng Anh gom theo từ loại. Chạm một từ tiếng Anh → mở cửa sổ tra từ
+   y như chiều Anh → Việt (nghĩa theo từ loại, câu ví dụ, lưu Sổ tay), chọn sẵn nghĩa khớp với từ tiếng Việt đã gõ. */
+const GTX_VI = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=vi&tl=en&hl=vi&dj=1&dt=t&dt=bd';
+const VIWEBC = {};
+async function viLookup(q){
+  const groups = [], byPos = {};
+  const grp = pos => { pos = (pos || '').toLowerCase(); if(!byPos[pos]){ byPos[pos] = {pos, en: []}; groups.push(byPos[pos]); } return byPos[pos]; };
+  const ok = w => /^[a-z][a-z' -]{0,40}$/i.test(w);
+  let g = null;
+  try{ const r = await fetchT(GTX_VI + '&q=' + encodeURIComponent(q)); if(r.ok) g = await r.json(); }catch(e){}
+  (g && g.dict || []).forEach(d => {
+    const G = grp(d.pos), seen = new Set(G.en.map(x => x.w.toLowerCase()));
+    (d.entry || []).slice(0, 8).forEach(e => {
+      const w = str(e.word); if(!ok(w) || seen.has(w.toLowerCase())) return;
+      seen.add(w.toLowerCase()); G.en.push({w, rev: (e.reverse_translation || []).slice(0, 3).join(', ')});
+    });
+    if(!d.entry) (d.terms || []).slice(0, 8).forEach(w => { w = str(w); if(ok(w) && !seen.has(w.toLowerCase())){ seen.add(w.toLowerCase()); G.en.push({w, rev: ''}); } });
+  });
+  // Không có nghĩa theo từ loại → bản dịch chung (Google, dự phòng MyMemory)
+  if(!groups.some(G => G.en.length)){
+    let en = (g && g.sentences || []).map(x => x.trans || '').join('').trim();
+    if(!en){ try{
+      const r = await fetchT('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(q) + '&langpair=' + encodeURIComponent('vi|en'));
+      const j = r.ok ? await r.json() : null; en = str(j && j.responseData && j.responseData.translatedText);
+      if(/MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID/i.test(en)) en = '';
+    }catch(e){ en = ''; } }
+    en = en.replace(/[.!?]+$/, '').trim();
+    if(en && fold(en) !== fold(q)){ const w = q === q.toLowerCase() ? en.toLowerCase() : en; (groups[0] || grp('')).en.push({w, rev: ''}); }
+  }
+  const list = groups.filter(G => G.en.length);
+  return list.length ? list : null;
+}
+async function viOnline(q){
+  if(navigator.onLine === false){ toast(bi('📵 iPad đang không có mạng.', '📵 You are offline.')); return; }
+  LK.web = {q, st: 'net'}; renderRes();
+  let groups = VIWEBC[q];
+  if(!groups){ try{ groups = await viLookup(q); }catch(e){ groups = null; } if(groups) VIWEBC[q] = groups; }
+  if(!LK.web || LK.web.q !== q) return;
+  LK.web = groups ? {q, st: 'web', groups} : {q, st: 'err'};
+  renderRes();
+}
+function viWebHTML(){
+  const W = LK.web;
+  if(W.st === 'net') return `<div class="card viweb"><p class="wload">🌐 <i>⏳</i> ${esc(bi('Đang tra “' + W.q + '” trên mạng…', 'Looking up “' + W.q + '” online…'))}</p></div>`;
+  if(W.st === 'err') return `<div class="card viweb"><p class="wload">${esc(bi('Không tra được trên mạng (mất mạng hoặc không tìm thấy từ).', 'Could not look it up online (offline or not found).'))}</p>
+    <button class="cta" style="margin:8px auto 4px" onclick="lkOnline()">🔄 ${esc(bi('Thử tra lại', 'Try again'))}</button></div>`;
+  return `<div class="card viweb">
+    <div class="vih">🌐 ${esc(bi('Từ điển trên mạng', 'Online dictionary'))} <small>· “${esc(W.q)}” ${esc(bi('trong tiếng Anh', 'in English'))}</small></div>
+    ${W.groups.map((G, gi) => `<div class="vig">
+      <span class="vipos">${esc(posName(G.pos))}${SET.lang !== 'en' && G.pos ? ` <i>${esc(G.pos)}</i>` : ''}</span>
+      <div class="vichips">${G.en.map((x, xi) => `<button class="vichip" onclick="viPick(${gi},${xi})"><span lang="en">${esc(x.w)}</span>${x.rev ? `<small lang="vi">${esc(x.rev)}</small>` : ''}</button>`).join('')}</div>
+    </div>`).join('')}
+    <p class="vihint">👆 ${esc(bi('Chạm vào một từ tiếng Anh để xem nghĩa theo từ loại, câu ví dụ và lưu vào Sổ tay.', 'Tap an English word to see meanings, examples and save it to your notebook.'))}</p>
+  </div>`;
+}
+function viPick(gi, xi){
+  const W = LK.web, G = W && W.groups && W.groups[gi], x = G && G.en[xi];
+  if(!x) return;
+  openWP(x.w, '', {vq: W.q, pos: G.pos});
+  if(WP && WP.ws === '') wpOnline();
+}
 function lkOnline(){
   const q = LK.q.trim();
   if(!q) return;
+  if(LK.dir === 'vi-en') return viOnline(q);
   openWP(q, '');
   if(WP && WP.ws === '') wpOnline();
 }
