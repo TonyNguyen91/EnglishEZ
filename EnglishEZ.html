@@ -249,6 +249,22 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 .progressline{height:8px;margin-bottom:16px}
 .step-actions,.audio-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .result{font-size:72px}
+.pkbox{text-align:left;margin:6px 0 18px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}
+.pkbox h3{margin:0 0 4px;font-size:19px}
+.pkbar{display:flex;align-items:center;gap:14px;margin:8px 0;font-weight:700;font-size:14px}
+.pkbar span{flex:1}.pkbar .linkbtn{margin:0;padding:4px 0}
+.pklist{display:flex;flex-direction:column;gap:8px}
+.pk{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:var(--card);border-radius:12px;border:1px solid var(--line)}
+.pk.off{opacity:.6}.pk.have{opacity:.75}
+.pk input[type=checkbox]{width:26px;height:26px;min-width:26px;margin:2px 0 0}
+.pkc{width:26px;min-width:26px;text-align:center;font-weight:700;color:var(--dark)}
+.pkt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.pkt label{margin:0;cursor:pointer}.pkvi{display:block;color:var(--muted);font-size:15px}
+.pkn{display:block;font-size:13px;line-height:1.4}.pkn.ok{color:var(--dark);font-weight:700}.pkn.warn{color:var(--orange)}.pkn.info{color:var(--dark)}
+.pkseg{display:flex;gap:6px;flex-wrap:wrap}
+.pkseg button{font-size:13px;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:0;width:auto}
+.pkseg button.on{background:var(--main);color:var(--pico-primary-inverse);border-color:var(--main)}
+.pk .speak{flex:none}
 .fx-top{display:flex;align-items:center;gap:14px;padding:calc(16px + env(safe-area-inset-top)) 0 18px}
 .xbtn{flex:none;font-size:26px;font-weight:700;color:var(--muted);padding:4px 8px;line-height:1}
 .pbar{position:relative;flex:1;height:14px;border-radius:99px;background:var(--track)}
@@ -711,6 +727,9 @@ const TXT = {
 
 /* ================= TRẠNG THÁI ================= */
 const KEY = 'mochi-vi-v2', DKEY = 'mochi-vi-day', CKEY = 'mochi-vi-custom', SKEY = 'mochi-vi-settings', PKEY = 'mochi-vi-profile';
+// Từ đã học xong nhưng không đưa vào Sổ tay: { key: 1 (bỏ qua) | 'm:<key thẻ đã có>' (đã gộp nghĩa vào thẻ đó) }.
+// Nghĩa gộp thêm vào thẻ đã có trong Sổ tay: { key thẻ: ['nghĩa thêm', ...] }.
+const SKIPKEY = 'mochi-vi-skip', XKEY = 'mochi-vi-xvi';
 const INTERVALS = {1:10*60e3, 2:864e5, 3:3*864e5, 4:7*864e5, 5:21*864e5};
 const COLORS = ['', '#e05a5a', '#ffc145', '#6ccfef', '#3b7ddd', '#233a85'];
 
@@ -762,6 +781,19 @@ let SET = fixSET(load(SKEY, {}));
 let PROF = fixPROF(load(PKEY, {}));
 if(!localStorage.getItem(PKEY)) store(PKEY, PROF);
 let P = fixP(load(KEY, {})), DAY = fixObj(load(DKEY, {})), CUSTOM = fixCUSTOM(load(CKEY, []));
+let SKIP = fixObj(load(SKIPKEY, {})), XVI = fixXVI(load(XKEY, {}));
+function fixXVI(v){ const o = {}; if(isObj(v)) Object.keys(v).forEach(k => { const a = Array.isArray(v[k]) ? v[k].filter(x => typeof x === 'string' && x.trim()) : []; if(a.length) o[k] = a; }); return o; }
+function saveSkip(){ store(SKIPKEY, SKIP); store(XKEY, XVI); }
+// Đã học xong bài chứa từ này (có trong Sổ tay, hoặc đã chọn không đưa vào Sổ tay).
+function known(k){ return !!(P[k] || SKIP[k]); }
+// Nghĩa của thẻ = nghĩa gốc + các nghĩa đã gộp thêm (bỏ nghĩa trùng).
+function mergeVi(base, extra){ let v = base || ''; (extra || []).forEach(x => { if(!viSame(v, x)) v += (v ? '; ' : '') + x; }); return v; }
+function refreshVi(wd){ if(wd.vi0 == null) wd.vi0 = wd.vi; wd.vi = mergeVi(wd.vi0, XVI[wd.k]); }
+function viToks(v){ return String(v || '').toLowerCase().replace(/\([^)]*\)/g, ' ').split(/[,;\/]|\bhoặc\b/).map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean); }
+// Hai nghĩa coi là giống nhau khi có một ý trùng (hoặc ý này nằm trong ý kia, vd "kế toán" / "nhân viên kế toán").
+function viSame(a, b){ const A = viToks(a), B = viToks(b); return A.some(x => B.some(y => x === y || (x.length >= 3 && y.includes(x)) || (y.length >= 3 && x.includes(y)))); }
+const POS_AB = {n:'noun', v:'verb', adj:'adjective', adv:'adverb', prep:'preposition', pron:'pronoun', conj:'conjunction', 'danh từ':'noun', 'động từ':'verb', 'tính từ':'adjective', 'trạng từ':'adverb'};
+function posNorm(p){ p = String(p || '').toLowerCase().replace(/[.()]/g, '').trim(); return POS_AB[p] || p; }
 
 // Module có "units" thì mỗi unit là một bài; không có thì chia 5 từ một bài.
 function prepModule(m){
@@ -784,11 +816,12 @@ let ALL = [];
 function mkCustom(c){
   const o = {w:c.w, vi:c.vi, icon:'📌', custom:true, m:MODULES[0], k:'custom:'+c.w+(c.p?'#'+c.p:'')};
   ['ipa','pos','ex','exVi'].forEach(f => { if(c[f]) o[f] = c[f]; });
+  refreshVi(o);
   return o;
 }
 function buildAll(){
   ALL = [];
-  MODULES.forEach(m => m.words.forEach(wd => { wd.m = m; wd.k = m.id + ':' + wd.w; ALL.push(wd); }));
+  MODULES.forEach(m => m.words.forEach(wd => { wd.m = m; wd.k = m.id + ':' + wd.w; refreshVi(wd); ALL.push(wd); }));
   CUSTOM.forEach(c => c && c.w && c.vi && ALL.push(mkCustom(c)));
 }
 rebuildModules();
@@ -865,7 +898,7 @@ async function normModule(raw){
 // Bản sạch (không có tham chiếu vòng) để lưu IndexedDB và xuất hồ sơ.
 function cleanModule(m){
   return {id:m.id, name:m.name, icon:m.icon, user:true,
-    units: m.units.map(u => ({title:u.title, img:u.img, icon:u.icon, words:u.words.map(({m, k, ...r}) => r)}))};
+    units: m.units.map(u => ({title:u.title, img:u.img, icon:u.icon, words:u.words.map(({m, k, vi0, ...r}) => vi0 != null ? {...r, vi: vi0} : r)}))};   // lưu nghĩa gốc, không kèm nghĩa đã gộp
 }
 async function saveModule(mod){
   try{ await idbDo('readwrite', st => st.put(cleanModule(mod))); }catch(e){ toast('⚠️ ' + t('mod_nostore')); }
@@ -1312,12 +1345,12 @@ function newView(){
   if(S.nv === 'grammar'){ app.innerHTML = grammarHead() + newSeg() + grammarList(); return; }
   if(S.nv === 'verb'){ verbView(); return; }
   const m = curModule();
-  let cur = m.lessons.findIndex(ls => ls.words.some(wd => !P[wd.k]));
+  let cur = m.lessons.findIndex(ls => ls.words.some(wd => !known(wd.k)));
   app.innerHTML = `
     ${head('', `<button class="modpick" onclick="pickModule()" aria-label="${esc(bi('Chọn học phần','Choose a course'))}"><span class="nm">${esc(modName(m))}</span><span class="chev">▼</span></button>`, m.icon)}
     ${newSeg()}
     <div class="mlessons">${m.lessons.map((ls, li) => {
-      const ws = ls.words, n = ws.filter(wd => P[wd.k]).length, done = n === ws.length;
+      const ws = ls.words, n = ws.filter(wd => known(wd.k)).length, done = n === ws.length;
       const title = ls.title || (t('lesson') + ' ' + (li+1));
       return `<button class="mles ${done ? 'done' : ''} ${li === cur ? 'cur' : ''}" onclick="learnLesson(${li})">
         <span class="mimg">${ls.img ? `<img src="${esc(ls.img)}" alt="">` : ls.icon ? esc(ls.icon) : thumb(ws.find(wd => wd.img) || ws[0])}</span>
@@ -1329,7 +1362,7 @@ function newView(){
 }
 function pickModule(){
   sheet(`<h3>${esc(bi('Chọn học phần','Choose a course'))}</h3>${MODULES.map((m, i) => {
-    const n = m.words.filter(wd => P[wd.k]).length;
+    const n = m.words.filter(wd => known(wd.k)).length;
     return `<button class="mrow ${m === S.mod ? 'on' : ''}" onclick="openMod(${i})"><span class="mi">${esc(m.icon)}</span>
       <span class="mt"><b>${esc(modName(m))}</b>${m.user ? `<span class="badge">${esc(t('imported'))}</span>` : ''}<small>${esc(t('learned_of', n, m.words.length))}</small>
       <span class="bar" style="display:block;height:7px;margin-top:6px"><i style="width:${n/m.words.length*100}%"></i></span></span></button>`;
@@ -1341,7 +1374,7 @@ function learnLesson(li){
   const ls = curModule().lessons[li];
   startRide(ls.title || (t('lesson') + ' ' + (li+1)), () => {
     // Bài dài: mỗi lượt học 10 từ chưa học tiếp theo (hết từ mới thì học lại 10 từ đầu).
-    const fresh = ls.words.filter(wd => !P[wd.k]);
+    const fresh = ls.words.filter(wd => !known(wd.k));
     S.lesson = {li, title: ls.title, words: (fresh.length ? fresh : ls.words).slice(0, BATCH), idx: 0};
     learnCard();
   });
@@ -1469,6 +1502,7 @@ function saveItem(i){
   const wd = LK.items && LK.items[i];
   if(!wd) return;
   if(!P[wd.k]){ P[wd.k] = {box:1, next: Date.now() + INTERVALS[1]}; save(); bump('learn'); }
+  if(SKIP[wd.k]){ delete SKIP[wd.k]; saveSkip(); }
   renderRes();
 }
 
@@ -2172,6 +2206,15 @@ function commit(){
 function saveLearned(){
   if(!Q || Q.committed || (Q.mode !== 'learn' && Q.mode !== 'glearn' && Q.mode !== 'vlearn')) return;
   Q.committed = true;
+  if(Q.mode === 'learn'){   // bài từ vựng: lưu theo lựa chọn mặc định, con chỉnh lại trên màn hình hoàn tất
+    const fresh = Q.words.filter(wd => !known(wd.k));
+    Q.pick = pickRows(Q.words);
+    Q.pick.forEach(r => { if(!r.applied && r.kind !== 'have') pkSet(r, pkAct(r)); });
+    save(); saveSkip();
+    bump('learn', fresh.length);
+    bump('lnew', fresh.length);
+    return;
+  }
   const fresh = Q.words.filter(wd => !P[wd.k]);
   fresh.forEach(wd => { P[wd.k] = {box:1, next: Date.now() + INTERVALS[1]}; });
   save();
@@ -2205,8 +2248,117 @@ function finish(){
       ${fresh ? `<p class="qtoday" style="justify-content:center">🎉 ${esc(bi(`Hoàn thành nhiệm vụ hôm nay! +${money(DAILY_REWARD)} đã vào quỹ.`, `Today's quests done! +${money(DAILY_REWARD)} went into your fund.`))}</p>
         <button class="cta orange" onclick="go('quest')">${esc(bi('Xem nhiệm vụ','See quests'))}</button>` : ''}
       ${(Q.mode === 'review' || Q.mode === 'greview' || Q.mode === 'vreview') && !reviewLeft() ? `<p class="qtoday" style="justify-content:center;text-align:center">${esc(capMsg())}</p>` : ''}
+      ${Q.pick ? `<div class="pkbox" id="pkbox"></div>` : ''}
       <button class="cta" onclick="endSession()">${esc(t(Q.backKey))}</button>
     </div>`;
+  if(Q.pick) pkRender();
+}
+
+/* ================= CHỌN TỪ ĐƯA VÀO SỔ TAY SAU BÀI HỌC =================
+   Học xong bài từ vựng: liệt kê các từ vừa học, mỗi từ một ô chọn. Mặc định đã lưu ngay khi xong bài
+   (thoát app giữa chừng cũng không mất), mỗi lần bấm đổi lựa chọn thì cập nhật ngay.
+   So với Sổ tay (cùng chữ, không phân biệt hoa thường):
+   - have : chính từ này (cùng bài) đã có trong Sổ tay → không thêm lại.
+   - dup  : đã có cùng từ, cùng từ loại, nghĩa giống → mặc định KHÔNG thêm (tránh ôn trùng).
+   - mean : đã có cùng từ, cùng từ loại nhưng nghĩa khác → mặc định GỘP nghĩa mới vào thẻ cũ (một thẻ, ôn một lần);
+            có thể đổi sang thẻ riêng.
+   - pos  : đã có cùng từ nhưng KHÁC từ loại → mặc định thêm THẺ RIÊNG (mỗi từ loại có câu ví dụ riêng để ôn,
+            giống cách Tra từ lưu mỗi từ loại một thẻ).
+   - new  : chưa có → thêm.
+   Từ không thêm vẫn tính là đã học xong bài (lưu ở SKIP), không bị đưa lại vào lượt học sau. */
+function pickRows(words){
+  const book = learned();
+  return words.map(wd => {
+    const r = {wd, on: true, mode: 'add', applied: null, kind: 'new'};
+    if(P[wd.k]){ r.kind = 'have'; return r; }
+    const w = wd.w.trim().toLowerCase(), p = posNorm(wd.pos);
+    const same = book.filter(x => x.k !== wd.k && x.w.trim().toLowerCase() === w);
+    const sp = same.filter(x => !p || !posNorm(x.pos) || posNorm(x.pos) === p);
+    const myVi = wd.vi0 ?? wd.vi;
+    const dup = sp.find(x => viSame(x.vi, myVi));
+    if(dup){ r.kind = 'dup'; r.t = dup; r.on = false; }
+    else if(sp.length){ r.kind = 'mean'; r.t = sp[0]; r.mode = 'merge'; }
+    else if(same.length){ r.kind = 'pos'; r.others = same; }
+    // Lần học lại: giữ lựa chọn trước đó.
+    const prev = SKIP[wd.k];
+    if(prev){
+      r.on = false;
+      if(typeof prev === 'string' && prev.startsWith('m:')){
+        const t = ALL.find(x => x.k === prev.slice(2));
+        if(t){ r.on = true; r.mode = 'merge'; r.t = t; r.kind = 'mean'; }
+      }
+      r.applied = pkAct(r);
+    }
+    return r;
+  });
+}
+function pkAct(r){ return !r.on ? 'skip' : (r.kind === 'mean' && r.mode === 'merge' ? 'merge' : 'add'); }
+function pkSet(r, act){
+  const k = r.wd.k, myVi = r.wd.vi0 ?? r.wd.vi;
+  // Hoàn tác lựa chọn cũ
+  if(r.applied === 'add') delete P[k];
+  if(r.applied === 'skip' || r.applied === 'merge') delete SKIP[k];
+  if(r.applied === 'merge' && r.t){
+    const a = (XVI[r.t.k] || []).filter(x => x !== myVi);
+    if(a.length) XVI[r.t.k] = a; else delete XVI[r.t.k];
+    refreshVi(r.t);
+  }
+  // Áp dụng lựa chọn mới
+  if(act === 'add') P[k] = {box:1, next: Date.now() + INTERVALS[1]};
+  if(act === 'skip') SKIP[k] = 1;
+  if(act === 'merge' && r.t){
+    SKIP[k] = 'm:' + r.t.k;
+    const a = XVI[r.t.k] || [];
+    if(!a.includes(myVi)) a.push(myVi);
+    XVI[r.t.k] = a;
+    refreshVi(r.t);
+  }
+  r.applied = act;
+}
+function pkChange(i, on, mode){
+  const r = Q && Q.pick && Q.pick[i];
+  if(!r || r.kind === 'have') return;
+  if(on != null) r.on = on;
+  if(mode) r.mode = mode;
+  const act = pkAct(r);
+  if(act !== r.applied){ pkSet(r, act); save(); saveSkip(); }
+  pkRender();
+}
+function pkAll(on){
+  if(!Q || !Q.pick) return;
+  Q.pick.forEach(r => { if(r.kind === 'have') return; r.on = on; const act = pkAct(r); if(act !== r.applied) pkSet(r, act); });
+  save(); saveSkip(); pkRender();
+}
+function pkSrc(x){ return x.custom ? bi('Tra từ', 'Lookup') : modName(x.m) + (x.unit ? ' · ' + x.unit : ''); }
+function pkRender(){
+  const el = document.getElementById('pkbox');
+  if(!el || !Q || !Q.pick) return;
+  const rows = Q.pick, can = rows.filter(r => r.kind !== 'have'), nOn = can.filter(r => r.on).length;
+  const nAdd = rows.filter(r => r.applied === 'add').length, nMerge = rows.filter(r => r.applied === 'merge').length;
+  const q = s => `“${esc(s)}”`;
+  el.innerHTML = `
+    <h3>📒 ${esc(bi('Chọn từ đưa vào Sổ tay để ôn tập', 'Choose words for your review notebook'))}</h3>
+    <p class="tag">${esc(bi('Bỏ chọn những từ con đã thuộc chắc, không cần ôn lại. Từ bỏ chọn vẫn tính là đã học xong bài.', 'Untick words you already know well. Unticked words still count as learned.'))}</p>
+    ${can.length > 1 ? `<div class="pkbar"><span>${esc(bi(`Đã chọn ${nOn}/${can.length} từ`, `${nOn}/${can.length} chosen`))}</span>
+      <button class="linkbtn" onclick="pkAll(true)">${esc(bi('Chọn hết', 'Select all'))}</button>
+      <button class="linkbtn" onclick="pkAll(false)">${esc(bi('Bỏ hết', 'Clear all'))}</button></div>` : ''}
+    <div class="pklist">${rows.map((r, i) => {
+      const wd = r.wd, myVi = wd.vi0 ?? wd.vi;
+      let note = '';
+      if(r.kind === 'have') note = `<span class="pkn ok">✓ ${esc(bi('Đã có trong Sổ tay · cấp ', 'Already in notebook · level ') + P[wd.k].box)}</span>`;
+      else if(r.kind === 'dup') note = `<span class="pkn warn">⚠️ ${esc(bi('Trùng: Sổ tay đã có', 'Duplicate: notebook has'))} ${q(r.t.w)}${r.t.pos ? ' (' + esc(posName(r.t.pos)) + ')' : ''} = ${q(r.t.vi)} · ${esc(pkSrc(r.t))}. ${esc(bi('Nên bỏ qua.', 'Better skip it.'))}</span>`;
+      else if(r.kind === 'mean') note = `<span class="pkn warn">🔀 ${esc(bi('Sổ tay đã có', 'Notebook has'))} ${q(r.t.w)}${r.t.pos ? ' (' + esc(posName(r.t.pos)) + ')' : ''} ${esc(bi('với nghĩa khác', 'with another meaning'))}: ${q(r.t.vi0 ?? r.t.vi)} · ${esc(pkSrc(r.t))}</span>
+        ${r.on ? `<span class="pkseg"><button class="${r.mode === 'merge' ? 'on' : ''}" onclick="pkChange(${i}, null, 'merge')">🔗 ${esc(bi('Gộp nghĩa vào thẻ cũ', 'Merge into that card'))}</button><button class="${r.mode === 'add' ? 'on' : ''}" onclick="pkChange(${i}, null, 'add')">➕ ${esc(bi('Thẻ riêng', 'Separate card'))}</button></span>
+        ${r.mode === 'merge' ? `<span class="pkn">${esc(bi('Thẻ cũ sẽ là:', 'That card becomes:'))} <b>${esc(mergeVi(r.t.vi0 ?? r.t.vi, (XVI[r.t.k] || []).concat(r.applied === 'merge' ? [] : [myVi])))}</b></span>` : ''}` : ''}`;
+      else if(r.kind === 'pos') note = `<span class="pkn info">🧩 ${esc(bi('Khác từ loại với từ đã có:', 'Different part of speech from:'))} ${r.others.map(x => `${q(x.w)} (${esc(posName(x.pos))}) = ${q(x.vi)}`).join('; ')}. ${esc(bi('Thêm thẻ riêng vì mỗi từ loại có cách dùng và câu ví dụ riêng.', 'Added as its own card: each part of speech has its own usage and example.'))}</span>`;
+      return `<div class="pk ${r.kind === 'have' ? 'have' : r.on ? '' : 'off'}">
+        ${r.kind === 'have' ? `<span class="pkc">✓</span>` : `<input type="checkbox" id="pk${i}" ${r.on ? 'checked' : ''} onchange="pkChange(${i}, this.checked)">`}
+        <div class="pkt"><label for="pk${i}"><b lang="en">${esc(wd.w)}</b>${wd.pos ? ` <i class="ipa-s">${esc(posName(wd.pos))}</i>` : ''}
+          <span class="pkvi">${esc(myVi)}</span></label>${note}</div>
+        <button class="speak" data-w="${esc(wd.w)}" onclick="speak(this.dataset.w)" aria-label="${esc(t('listen_w'))}">🔊</button>
+      </div>`;
+    }).join('')}</div>
+    <p class="tag center">${esc(bi(`Sẽ ôn: ${nAdd} thẻ mới${nMerge ? `, ${nMerge} nghĩa gộp vào thẻ cũ` : ''}.`, `To review: ${nAdd} new card${nAdd === 1 ? '' : 's'}${nMerge ? `, ${nMerge} merged meaning${nMerge === 1 ? '' : 's'}` : ''}.`))}</p>`;
 }
 function endSession(){
   commit();
@@ -2913,8 +3065,8 @@ function onAvatar(inp){
 
 function askReset(){
   ask(t('c_reset'), t('del'), 'red', () => {
-    P = {}; DAY = {}; CUSTOM = []; GP = {};
-    store(KEY, P); store(DKEY, DAY); store(CKEY, CUSTOM); store(GKEY, GP);
+    P = {}; DAY = {}; CUSTOM = []; GP = {}; SKIP = {}; XVI = {};
+    store(KEY, P); store(DKEY, DAY); store(CKEY, CUSTOM); store(GKEY, GP); saveSkip();
     buildAll(); renderSettings(); toast(t('reset_done'));
   });
 }
@@ -2932,7 +3084,7 @@ function b64dec(b64){
 }
 async function exportProfile(){
   const data = {format:'mcmc', version:1, exportedAt: new Date().toISOString(),
-                profile: PROF, settings: SET, progress: P, days: DAY, custom: CUSTOM,
+                profile: PROF, settings: SET, progress: P, days: DAY, custom: CUSTOM, skip: SKIP, mergedVi: XVI,
                 modules: USER_MODS.map(cleanModule), grammar: GRAM_USER.map(cleanGrammar), verbs: VUSER.map(cleanVerbs),
                 grammarProgress: GP, rewards: RW};   // kèm module đã nhập để máy khác học tiếp được
   const text = 'MCMC1\n' + b64enc(JSON.stringify(data));
@@ -2977,7 +3129,7 @@ function onImport(inp){
       PROF = fixPROF(d.profile);
       SET = fixSET(d.settings);
       if(!SET.pinH && keepPin) SET.pinH = keepPin;   // hồ sơ cũ chưa có mật khẩu → giữ mật khẩu bố mẹ trên máy này
-      P = fixP(d.progress); DAY = fixObj(d.days); CUSTOM = fixCUSTOM(d.custom);
+      P = fixP(d.progress); DAY = fixObj(d.days); CUSTOM = fixCUSTOM(d.custom); SKIP = fixObj(d.skip); XVI = fixXVI(d.mergedVi); saveSkip();
       store(PKEY, PROF); store(SKEY, SET); store(KEY, P); store(DKEY, DAY); store(CKEY, CUSTOM);
       GP = fixObj(d.grammarProgress); store(GKEY, GP);
       if(isObj(d.rewards)){ RW = fixRW(d.rewards); saveRW(); }
@@ -3537,7 +3689,7 @@ async function downloadVerbTemplate(){
 
 
 // Phiên bản app: phải trùng với CACHE trong sw.js (mochi-vNN). Tăng cả hai mỗi lần sửa app.
-const APP_VERSION = 'v49', APP_DATE = '10/12/2026';
+const APP_VERSION = 'v50', APP_DATE = '10/12/2026';
 // Kiểm tra bản mới: hỏi sw.js trên mạng; nếu có bản mới thì xóa bộ nhớ đệm cũ và tải lại trang.
 async function checkUpdate(btn){
   if(!navigator.onLine){ toast(bi('Đang không có mạng, chưa kiểm tra được.', 'You are offline.')); return; }
