@@ -489,7 +489,7 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 .qtoday .amt{text-align:right;font-size:28px;font-weight:800;color:var(--orange);white-space:nowrap}
 .qtoday .amt small{display:block;font-size:11px;font-weight:700;background:color-mix(in srgb,var(--orange) 18%,var(--card));color:var(--orange);border-radius:8px;padding:3px 6px;margin-top:2px;text-align:center}
 .qtoday .cta{margin:12px 0 0;width:100%;font-size:17px;padding:13px}
-.miles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.miles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
 .mile{padding:14px 10px;text-align:center}
 .mile .me{font-size:28px}
 .mile b{display:block;font-size:15px;margin:4px 0}
@@ -2393,7 +2393,9 @@ function closeSheet(){ document.getElementById('sheet').classList.remove('open')
 
 /* ================= NHIỆM VỤ HÀNG NGÀY & QUỸ THƯỞNG =================
    Hoàn thành tất cả nhiệm vụ trong ngày → +10.000đ cộng thẳng vào QUỸ TỔNG.
-   Chuỗi ngày liên tiếp: mỗi 10 ngày +200.000đ, mỗi 30 ngày +500.000đ, mỗi 365 ngày +2.000.000đ (cũng vào quỹ).
+   Thưởng chuỗi (mỗi mốc chỉ nhận 1 lần duy nhất): 10 ngày +200.000đ, 1 tháng (30 ngày) +500.000đ,
+   3 tháng (90 ngày) +1.000.000đ, 6 tháng (180 ngày) +1.500.000đ, 1 năm (365 ngày) +2.000.000đ.
+   Sau khi đã nhận thưởng 1 năm: mỗi ngày duy trì chuỗi +2.000đ, cộng dồn và trả mỗi 10 ngày (+20.000đ).
    Phạt: bỏ lỡ 1 ngày khi đang có chuỗi → mất chuỗi, quỹ −50.000đ. Sau khi mất chuỗi, mỗi ngày tiếp theo
    không hoàn thành nhiệm vụ → −5.000đ/ngày. Quỹ có thể âm.
    Lĩnh tiền: bố mẹ nhập mật khẩu → phát toàn bộ quỹ (khi quỹ > 0), quỹ về 0.
@@ -2405,8 +2407,13 @@ const NEW_GOAL = 10, REVIEW_GOAL = 40;   // nhiệm vụ ngày: học 10 từ m�
 const MILESTONES = [
   {n:10, amt:200000, icon:'🔥', vi:'10 ngày liên tiếp', en:'10-day streak'},
   {n:30, amt:500000, icon:'🌙', vi:'1 tháng liên tiếp', en:'1-month streak'},
+  {n:90, amt:1000000, icon:'🌟', vi:'3 tháng liên tiếp', en:'3-month streak'},
+  {n:180, amt:1500000, icon:'💎', vi:'6 tháng liên tiếp', en:'6-month streak'},
   {n:365, amt:2000000, icon:'👑', vi:'1 năm liên tiếp', en:'1-year streak'}
 ];
+const KEEP_DAY = 2000, KEEP_EVERY = 10;   // sau mốc 1 năm: 2.000đ/ngày duy trì, trả mỗi 10 ngày
+const YEAR_N = 365;
+function gotMile(n){ return RW.bonus.some(b => b.n === n); }
 let RW = fixRW(load(RKEY, {}));
 function saveRW(){ store(RKEY, RW); }
 function money(n){ n = Math.round(Number(n) || 0); return (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('vi-VN') + 'đ'; }
@@ -2487,17 +2494,25 @@ function checkQuests(){
   RW.days[k] = {amt: DAILY_REWARD, paid: true};
   fundAdd(DAILY_REWARD, 'day', k, `✅ Hoàn thành nhiệm vụ ngày ${dmy(k)}`, `✅ Daily quests on ${dmy(k)}`);
   const s = rstreak();
-  MILESTONES.forEach(m => { if(s % m.n === 0){
+  const hadYear = gotMile(YEAR_N);
+  // Mỗi mốc chuỗi chỉ được nhận 1 lần duy nhất.
+  MILESTONES.forEach(m => { if(s >= m.n && !gotMile(m.n)){
     RW.bonus.push({id: 's' + m.n + ':' + k, day: k, n: m.n, amt: m.amt, paid: true});
     fundAdd(m.amt, 'bonus', k, `${m.icon} Thưởng chuỗi ${m.vi} (${dmy(k)})`, `${m.icon} ${m.en} bonus (${dmy(k)})`);
   } });
+  // Đã nhận thưởng 1 năm từ trước: mỗi ngày duy trì chuỗi +2.000đ, cộng dồn trả mỗi 10 ngày.
+  if(hadYear && s % KEEP_EVERY === 0){
+    const amt = KEEP_DAY * KEEP_EVERY;
+    RW.bonus.push({id: 'keep:' + k, day: k, n: 'keep', amt, paid: true});
+    fundAdd(amt, 'bonus', k, `🏅 Thưởng duy trì ${KEEP_EVERY} ngày (${dmy(k)})`, `🏅 ${KEEP_EVERY}-day keep-up bonus (${dmy(k)})`);
+  }
   saveRW();
   return true;
 }
 function rewardItems(){
   const items = Object.entries(RW.days).map(([k, v]) => ({type:'day', id:k, day:k, amt:v.amt, paid:!!v.paid, paidAt:v.paidAt,
     label: bi('Hoàn thành nhiệm vụ ngày ', 'Daily quests on ') + k.split('-').reverse().join('/')}));
-  RW.bonus.forEach(b => { const m = MILESTONES.find(x => x.n === b.n) || {icon:'🎁', vi:'Chuỗi', en:'Streak'};
+  RW.bonus.forEach(b => { const m = MILESTONES.find(x => x.n === b.n) || (b.n === 'keep' ? {icon:'🏅', vi:'duy trì 10 ngày', en:'10-day keep-up'} : {icon:'🎁', vi:'Chuỗi', en:'Streak'});
     items.push({type:'bonus', id:b.id, day:b.day, amt:b.amt, paid:!!b.paid, paidAt:b.paidAt, label: `${m.icon} ${bi('Thưởng chuỗi ' + m.vi, m.en + ' bonus')} (${b.day.split('-').reverse().join('/')})`}); });
   return items.sort((a, b) => a.day < b.day ? -1 : a.day > b.day ? 1 : a.type === 'day' ? -1 : 1);
 }
@@ -2608,11 +2623,16 @@ function questView(){
     <div class="qsec" style="margin-top:22px">${esc(bi('Chuỗi ngày liên tiếp', 'Streak'))} · ${s} ${esc(bi('ngày', 'days'))} 🔥</div>
     <p class="qsub">${esc(bi(`Ngày nào cũng hoàn thành hết nhiệm vụ để nhận thưởng lớn. Bỏ lỡ một ngày: mất chuỗi và bị trừ ${money(STREAK_LOSS)}. Sau đó mỗi ngày không học bị trừ thêm ${money(IDLE_FINE)}.`, `Finish every quest each day for big bonuses. Miss a day: the streak restarts and you lose ${money(STREAK_LOSS)}. After that, every day without study costs ${money(IDLE_FINE)}.`))}</p>
     <div class="miles">${MILESTONES.map(m => {
-      const r = s % m.n, hit = s > 0 && r === 0, left = m.n - r;
+      const got = gotMile(m.n), hit = got || s >= m.n, r = Math.min(s, m.n), left = m.n - r;
       return `<div class="mile"><div class="me">${m.icon}</div><b>${esc(bi(m.vi, m.en))}</b><div class="mv">+${money(m.amt)}</div>
         <div class="bar"><i style="width:${hit ? 100 : r/m.n*100}%"></i></div>
-        <small>${esc(hit ? bi('Đã đạt! 🎉', 'Reached! 🎉') : bi(`Còn ${left} ngày`, `${left} days to go`))}</small></div>`;
-    }).join('')}</div>
+        <small>${esc(hit ? bi('Đã nhận ✓ (chỉ 1 lần)', 'Claimed ✓ (once only)') : bi(`Còn ${left} ngày`, `${left} days to go`))}</small></div>`;
+    }).join('')}${(() => {
+      const on = gotMile(YEAR_N), r = s % KEEP_EVERY;
+      return `<div class="mile"><div class="me">🏅</div><b>${esc(bi('Duy trì sau 1 năm', 'Keep-up after 1 year'))}</b><div class="mv">+${money(KEEP_DAY)}/${esc(bi('ngày', 'day'))}</div>
+        <div class="bar"><i style="width:${on ? r/KEEP_EVERY*100 : 0}%"></i></div>
+        <small>${esc(on ? bi(`Đang tích ${money(r * KEEP_DAY)}, nhận sau ${KEEP_EVERY - r} ngày`, `${money(r * KEEP_DAY)} saved, paid in ${KEEP_EVERY - r} days`) : bi(`Mở sau khi nhận thưởng 1 năm. Trả mỗi ${KEEP_EVERY} ngày`, `Unlocks after the 1-year bonus. Paid every ${KEEP_EVERY} days`))}</small></div>`;
+    })()}</div>
 
     <div class="qsec">${esc(bi(`Quỹ thưởng của ${kid()}`, `${kid()}'s reward fund`))}</div>
     <div class="fund ${fund < 0 ? 'neg' : ''}">
@@ -2623,7 +2643,7 @@ function questView(){
     </div>
     ${log.length ? `<div class="qsec" style="margin-top:20px;font-size:14px">${esc(bi('Sổ quỹ (gần đây)', 'Fund history (recent)'))}</div>
       ${log.map(x => `<div class="pend ${x.amt >= 0 ? 'paid' : ''}"><span class="pt">${esc(bi(x.vi, x.en))}<small>${esc(new Date(x.ts).toLocaleDateString(SET.lang === 'en' ? 'en-GB' : 'vi-VN'))}</small></span><span class="pa ${x.amt < 0 ? 'neg' : ''}">${x.kind === 'withdraw' ? esc(money(-x.amt)) : esc(signed(x.amt))}</span></div>`).join('')}` : ''}
-    <p class="tag center" style="margin:22px 0 8px">${esc(bi(`Mỗi ngày xong hết nhiệm vụ: +${money(DAILY_REWARD)}. Mỗi 10 ngày liên tiếp: +200.000đ · mỗi 30 ngày: +500.000đ · mỗi 365 ngày: +2.000.000đ. Mất chuỗi: −${money(STREAK_LOSS)}, sau đó mỗi ngày không học: −${money(IDLE_FINE)}. Tiền tích vào quỹ, ${DAD} xác nhận khi lĩnh thì quỹ về 0.`, `All quests done each day: +${money(DAILY_REWARD)}. Every 10-day streak: +200,000đ · 30 days: +500,000đ · 365 days: +2,000,000đ. Losing a streak: −${money(STREAK_LOSS)}, then −${money(IDLE_FINE)} per day without study. Money builds up in the fund; when parents confirm a cash-out it resets to 0.`))}</p>`;
+    <p class="tag center" style="margin:22px 0 8px">${esc(bi(`Mỗi ngày xong hết nhiệm vụ: +${money(DAILY_REWARD)}. Thưởng chuỗi, mỗi mốc chỉ nhận 1 lần: 10 ngày +200.000đ · 1 tháng +500.000đ · 3 tháng +1.000.000đ · 6 tháng +1.500.000đ · 1 năm +2.000.000đ. Sau 1 năm: duy trì mỗi ngày +2.000đ, cộng dồn nhận mỗi 10 ngày. Mất chuỗi: −${money(STREAK_LOSS)}, sau đó mỗi ngày không học: −${money(IDLE_FINE)}. Tiền tích vào quỹ, ${DAD} xác nhận khi lĩnh thì quỹ về 0.`, `All quests done each day: +${money(DAILY_REWARD)}. Streak bonuses, each once only: 10 days +200,000đ · 1 month +500,000đ · 3 months +1,000,000đ · 6 months +1,500,000đ · 1 year +2,000,000đ. After 1 year: +2,000đ per day kept, paid every 10 days. Losing a streak: −${money(STREAK_LOSS)}, then −${money(IDLE_FINE)} per day without study. Money builds up in the fund; when parents confirm a cash-out it resets to 0.`))}</p>`;
 }
 
 /* ================= MÀN HÌNH XE CHẠY + ĐẾM NGƯỢC 3-2-1 ================= */
