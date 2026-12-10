@@ -2883,6 +2883,7 @@ Note: Siri voices are not available to web apps.`))}</p></details>
       <button class="card click" onclick="changePin()"><span class="ci">🔑</span><div class="ct">${esc(bi('Đổi mật khẩu bố mẹ', 'Change parent password'))}<small>${esc(SET.pinH ? bi('Dùng khi lĩnh tiền thưởng.', 'Used to cash out rewards.') : bi('Đang dùng mật khẩu mặc định 123456 – hãy đổi để bé không tự lĩnh tiền.', 'Still using the default 123456 – change it so kids cannot cash out alone.'))}</small></div></button>
 
       <div class="sect">${esc(t('s_data'))}</div>
+      <button class="card click" onclick="checkUpdate(this)"><span class="ci">🆕</span><div class="ct">${esc(bi(`Phiên bản ${APP_VERSION}`, `Version ${APP_VERSION}`))}<small>${esc(bi(`Cập nhật ngày ${APP_DATE}. Bấm để kiểm tra và tải bản mới nhất.`, `Updated ${APP_DATE}. Tap to check for and load the latest version.`))}</small></div></button>
       <button class="card click" onclick="exportProfile()"><span class="ci">📤</span><div class="ct">${esc(t('export'))}<small>${esc(t('export_desc'))}</small></div></button>
       <button class="card click" onclick="document.getElementById('importFile').click()"><span class="ci">📥</span><div class="ct">${esc(t('import'))}<small>${esc(t('import_desc'))}</small></div></button>
       <button class="card click" onclick="askReset()"><span class="ci">🗑️</span><div class="ct" style="color:#e05a5a">${esc(t('reset'))}<small>${esc(t('reset_desc'))}</small></div></button>
@@ -3535,6 +3536,24 @@ async function downloadVerbTemplate(){
 }
 
 
+// Phiên bản app: phải trùng với CACHE trong sw.js (mochi-vNN). Tăng cả hai mỗi lần sửa app.
+const APP_VERSION = 'v49', APP_DATE = '10/12/2026';
+// Kiểm tra bản mới: hỏi sw.js trên mạng; nếu có bản mới thì xóa bộ nhớ đệm cũ và tải lại trang.
+async function checkUpdate(btn){
+  if(!navigator.onLine){ toast(bi('Đang không có mạng, chưa kiểm tra được.', 'You are offline.')); return; }
+  if(btn) btn.disabled = true;
+  try{
+    const txt = await (await fetch('sw.js?t=' + Date.now(), {cache:'no-store'})).text();
+    const m = txt.match(/mochi-(v\d+)/), latest = m ? m[1] : '';
+    if(latest && latest === APP_VERSION){ toast(bi(`Đang dùng bản mới nhất (${APP_VERSION}) ✓`, `You have the latest version (${APP_VERSION}) ✓`)); if(btn) btn.disabled = false; return; }
+    toast(bi(`Đang tải bản mới ${latest}…`, `Loading new version ${latest}…`));
+    if(window.caches) for(const k of await caches.keys()) await caches.delete(k);
+    const r = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
+    if(r) await r.update().catch(() => {});
+    await fetch('EnglishEZ.html', {cache:'reload'}).catch(() => {});
+    setTimeout(() => location.reload(), 600);
+  }catch(e){ toast(bi('Không kiểm tra được bản mới, thử lại sau nhé.', 'Could not check for updates, try again later.')); if(btn) btn.disabled = false; }
+}
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   // Có bản mới: tự tải lại trang (đợi học xong nếu đang trong bài) để không phải mở app hai lần.
   const hadSW = !!navigator.serviceWorker.controller;
