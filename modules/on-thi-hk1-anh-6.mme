@@ -1,0 +1,1783 @@
+{
+ "format": "mme",
+ "version": 1,
+ "id": "on-thi-hk1-anh-6-2026",
+ "name": {
+  "vi": "Ôn tập kiểm tra học kỳ I – Tiếng Anh 6",
+  "en": "English 6 – First Term Test Revision"
+ },
+ "sub": "ENGLISH 6 · 2026 – 2027 · REVISION FOR THE FIRST TERM TEST – GRADE 6",
+ "icon": "📝",
+ "sections": [
+  {
+   "title": "I. Choose the word which has a different sound in the part underlined.",
+   "vi": "Chọn từ có phần gạch chân phát âm khác các từ còn lại.",
+   "type": "mc",
+   "groups": [
+    {
+     "items": [
+      {
+       "q": "",
+       "opts": [
+        "arr[i]ve",
+        "qu[i]ckly",
+        "h[i]storic",
+        "b[e]tween"
+       ],
+       "a": 0,
+       "ex": "arrive /aɪ/; các từ còn lại /ɪ/"
+      },
+      {
+       "q": "",
+       "opts": [
+        "spe[c]ial",
+        "[s]pring",
+        "[sh]e",
+        "[s]ugar"
+       ],
+       "a": 1,
+       "ex": "spring /s/; các từ còn lại /ʃ/"
+      },
+      {
+       "q": "",
+       "opts": [
+        "ch[ea]p",
+        "tr[ee]",
+        "br[ea]d",
+        "str[ee]t"
+       ],
+       "a": 2,
+       "ex": "bread /e/; các từ còn lại /iː/"
+      },
+      {
+       "q": "",
+       "opts": [
+        "[s]mile",
+        "ri[c]e",
+        "[s]pring",
+        "noi[s]e"
+       ],
+       "a": 3,
+       "ex": "noise /z/; các từ còn lại /s/"
+      },
+      {
+       "q": "",
+       "opts": [
+        "conv[e]nient",
+        "p[eo]ple",
+        "[e]xcuse",
+        "cl[ea]n"
+       ],
+       "a": 2,
+       "ex": "excuse /ɪ/; các từ còn lại /iː/"
+      },
+      {
+       "q": "",
+       "opts": [
+        "discu[ss]ion",
+        "[sh]y",
+        "celebra[t]ion",
+        "ques[t]ion"
+       ],
+       "a": 3,
+       "ex": "question /tʃ/; các từ còn lại /ʃ/"
+      },
+      {
+       "q": "",
+       "opts": [
+        "c[i]nema",
+        "f[i]ve",
+        "excit[i]ng",
+        "nois[y]"
+       ],
+       "a": 1,
+       "ex": "five /aɪ/; các từ còn lại /ɪ/ hoặc /i/"
+      },
+      {
+       "q": "",
+       "opts": [
+        "[s]pring",
+        "tradi[t]ion",
+        "[sh]opping",
+        "wi[sh]"
+       ],
+       "a": 0,
+       "ex": "spring /s/; các từ còn lại /ʃ/"
+      },
+      {
+       "q": "",
+       "opts": [
+        "[e]xpensive",
+        "cath[e]dral",
+        "ch[ea]p",
+        "p[ea]ceful"
+       ],
+       "a": 0,
+       "ex": "expensive /ɪ/; các từ còn lại /iː/"
+      },
+      {
+       "q": "",
+       "opts": [
+        "[s]ell",
+        "[c]elebrate",
+        "[c]alendar",
+        "[s]mile"
+       ],
+       "a": 2,
+       "ex": "calendar /k/; các từ còn lại /s/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "II. Choose the best answers.",
+   "vi": "Chọn đáp án đúng nhất.",
+   "type": "mc",
+   "groups": [
+    {
+     "items": [
+      {
+       "q": "The air in this area is ______ with smoke from factories.",
+       "opts": [
+        "polluted",
+        "fresh",
+        "noisy",
+        "clean"
+       ],
+       "a": 0,
+       "ex": "polluted with = bị ô nhiễm bởi"
+      },
+      {
+       "q": "The weather is nice, so I enjoy doing _____ activities.",
+       "opts": [
+        "outdoor",
+        "inside",
+        "outdoors",
+        "boring"
+       ],
+       "a": 0,
+       "ex": "outdoor (tính từ) đứng trước danh từ activities"
+      },
+      {
+       "q": "A _____ is place where we can buy medicines, soap, and make-up.",
+       "opts": [
+        "chemist’s",
+        "grocer’s",
+        "square",
+        "temple"
+       ],
+       "a": 0,
+       "ex": "chemist’s = hiệu thuốc"
+      },
+      {
+       "q": "The Imperial City in Hue is the greatest ______.",
+       "opts": [
+        "tourist attraction",
+        "tourist attractions",
+        "tour attraction",
+        "attraction tourist"
+       ],
+       "a": 0,
+       "ex": "the greatest + danh từ số ít: tourist attraction"
+      },
+      {
+       "q": "Ha Long Bay is the number one ____ in Viet Nam.",
+       "opts": [
+        "nature wonder",
+        "natural wonder",
+        "wonderful nature",
+        "wonder nature"
+       ],
+       "a": 1,
+       "ex": "natural wonder = kỳ quan thiên nhiên"
+      },
+      {
+       "q": "You must remember to bring a ____ - it’s very useful when you go climbing.",
+       "opts": [
+        "compass",
+        "backpack",
+        "sleeping bag",
+        "waterproof coat"
+       ],
+       "a": 0,
+       "ex": "compass = la bàn, giúp không bị lạc khi leo núi"
+      },
+      {
+       "q": "The _____ in Ha Long Bay are named after things around us.",
+       "opts": [
+        "sand dunes",
+        "islands",
+        "holidays",
+        "wonders"
+       ],
+       "a": 1,
+       "ex": "Các đảo ở Vịnh Hạ Long được đặt tên theo đồ vật quanh ta"
+      },
+      {
+       "q": "People in Laos _____ water over one another.",
+       "opts": [
+        "give",
+        "throw",
+        "take",
+        "bring"
+       ],
+       "a": 1,
+       "ex": "throw water = té nước (Tết Lào)"
+      },
+      {
+       "q": "People in many countries in the world often wear their ____ clothes on the New Year Day.",
+       "opts": [
+        "tradition",
+        "traditional",
+        "ordinary",
+        "summer"
+       ],
+       "a": 1,
+       "ex": "traditional (tính từ) + clothes"
+      },
+      {
+       "q": "In London people cheer and sing when the clock _____ midnight on New Year’s Eve.",
+       "opts": [
+        "gets",
+        "strikes",
+        "sees",
+        "goes"
+       ],
+       "a": 1,
+       "ex": "the clock strikes midnight = đồng hồ điểm nửa đêm"
+      },
+      {
+       "q": "The streets in my neighbourhood are __________ than the streets in the city centre.",
+       "opts": [
+        "more busy",
+        "busier",
+        "busiest",
+        "busy"
+       ],
+       "a": 1,
+       "ex": "busy → busier (tính từ 2 âm tiết tận cùng -y)"
+      },
+      {
+       "q": "My new neighbourhood in the countryside is much __________ than the city centre.",
+       "opts": [
+        "more quiet",
+        "quieter",
+        "quietest",
+        "quiet"
+       ],
+       "a": 1,
+       "ex": "quiet → quieter"
+      },
+      {
+       "q": "The new shopping mall near my house is __________ than the old market.",
+       "opts": [
+        "more modern",
+        "moderner",
+        "most modern",
+        "modern"
+       ],
+       "a": 0,
+       "ex": "modern → more modern"
+      },
+      {
+       "q": "Watching fireworks at Tet is __________ than cleaning the house.",
+       "opts": [
+        "more exciting",
+        "excitinger",
+        "most exciting",
+        "as exciting"
+       ],
+       "a": 0,
+       "ex": "exciting (tính từ dài) → more exciting"
+      },
+      {
+       "q": "A trip to the mountains is __________ than a trip to the beach in winter.",
+       "opts": [
+        "gooder",
+        "more good",
+        "better",
+        "best"
+       ],
+       "a": 2,
+       "ex": "good → better (bất quy tắc)"
+      },
+      {
+       "q": "There is a lot of __________ in my red envelope this Tet.",
+       "opts": [
+        "money",
+        "moneys",
+        "a money",
+        "monies"
+       ],
+       "a": 0,
+       "ex": "money là danh từ không đếm được"
+      },
+      {
+       "q": "There are many __________ in the street near my school on Tet holiday.",
+       "opts": [
+        "person",
+        "persons",
+        "people",
+        "peoples"
+       ],
+       "a": 2,
+       "ex": "many + people"
+      },
+      {
+       "q": "My mother needs to buy some __________ for our family breakfast on New Year's Day.",
+       "opts": [
+        "bread",
+        "breads",
+        "a bread",
+        "two bread"
+       ],
+       "a": 0,
+       "ex": "bread không đếm được → some bread"
+      },
+      {
+       "q": "You can see many beautiful __________ when you take a boat trip around Ha Long Bay.",
+       "opts": [
+        "island",
+        "islands",
+        "an island",
+        "islandes"
+       ],
+       "a": 1,
+       "ex": "many + danh từ số nhiều"
+      },
+      {
+       "q": "Please take a __________ when you walk around the old town so you don't get lost.",
+       "opts": [
+        "maps",
+        "map",
+        "some map",
+        "many map"
+       ],
+       "a": 1,
+       "ex": "a + danh từ số ít"
+      },
+      {
+       "q": "You must ______ a compass in the forest so you don't get lost.",
+       "opts": [
+        "take",
+        "takes",
+        "taking",
+        "to take"
+       ],
+       "a": 0,
+       "ex": "must + V nguyên mẫu"
+      },
+      {
+       "q": "You mustn't ______ this river because it is dangerous.",
+       "opts": [
+        "swim",
+        "swims",
+        "swimming",
+        "to swim"
+       ],
+       "a": 0,
+       "ex": "mustn't + V nguyên mẫu"
+      },
+      {
+       "q": "Our room is dirty. We must ______ it now.",
+       "opts": [
+        "to clean",
+        "is cleaning",
+        "cleaning",
+        "clean"
+       ],
+       "a": 3,
+       "ex": "must + V nguyên mẫu"
+      },
+      {
+       "q": "It's rainy and very cold there, so ______ must ______ a waterproof coat.",
+       "opts": [
+        "he – take",
+        "she – takes",
+        "you – taking",
+        "they – taking"
+       ],
+       "a": 0,
+       "ex": "must + V nguyên mẫu (take)"
+      },
+      {
+       "q": "Visitors must ______ careful when they climb the mountain.",
+       "opts": [
+        "be",
+        "are",
+        "is",
+        "am"
+       ],
+       "a": 0,
+       "ex": "must + be"
+      },
+      {
+       "q": "It is very cold in the mountain. You ______ take warm clothes with you.",
+       "opts": [
+        "shouldn't",
+        "should",
+        "should to",
+        "shoulds"
+       ],
+       "a": 1,
+       "ex": "Lời khuyên: should + V"
+      },
+      {
+       "q": "Children ______ break anything at Tet because it brings bad luck.",
+       "opts": [
+        "should",
+        "shouldn't",
+        "shouldn't to",
+        "are shouldn't"
+       ],
+       "a": 1,
+       "ex": "Không nên làm vỡ đồ: shouldn't + V"
+      },
+      {
+       "q": "Nam wants lucky money, so he ______ ask for it at Tet.",
+       "opts": [
+        "should",
+        "shouldn't",
+        "should not to",
+        "doesn't should"
+       ],
+       "a": 1,
+       "ex": "Không nên đòi tiền lì xì: shouldn't + V"
+      },
+      {
+       "q": "Everyone ______ make a wish when they watch fireworks at Tet.",
+       "opts": [
+        "shouldn't",
+        "should",
+        "should to",
+        "shoulds"
+       ],
+       "a": 1,
+       "ex": "should + V"
+      },
+      {
+       "q": "We ______ decorate our house with peach flowers for Tet.",
+       "opts": [
+        "shouldn't",
+        "should",
+        "should to",
+        "don't should"
+       ],
+       "a": 1,
+       "ex": "should + V"
+      },
+      {
+       "q": "Would you like __________ orange juice? — Yes, please!",
+       "opts": [
+        "any",
+        "some",
+        "many",
+        "a few"
+       ],
+       "a": 1,
+       "ex": "Lời mời (Would you like…?) dùng some"
+      },
+      {
+       "q": "Hurry up! We only have __________ time before the bus leaves for Ha Long Bay.",
+       "opts": [
+        "a few",
+        "many",
+        "a little",
+        "any"
+       ],
+       "a": 2,
+       "ex": "time không đếm được → a little"
+      },
+      {
+       "q": "There are only __________ people in the street on the first morning of Tet.",
+       "opts": [
+        "a little",
+        "much",
+        "any",
+        "a few"
+       ],
+       "a": 3,
+       "ex": "people đếm được → a few"
+      },
+      {
+       "q": "Are there __________ tall buildings in your neighbourhood?",
+       "opts": [
+        "some",
+        "much",
+        "any",
+        "a little"
+       ],
+       "a": 2,
+       "ex": "Câu hỏi dùng any"
+      },
+      {
+       "q": "We don't have __________ water in our bottle. Let's buy some!",
+       "opts": [
+        "some",
+        "many",
+        "any",
+        "a few"
+       ],
+       "a": 2,
+       "ex": "Câu phủ định dùng any"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "III. Read the following advertisements or announcements and mark the letter A, B, C, or D to indicate the correct option that best fits each of the numbered blanks.",
+   "vi": "Đọc quảng cáo / thông báo, chọn đáp án đúng cho mỗi chỗ trống.",
+   "type": "mc",
+   "groups": [
+    {
+     "passage": "Are you looking for a nice place to live and relax? Welcome to my neighbourhood! It is modern and peaceful. There are many beautiful parks, shopping centres, restaurants and sports facilities. The streets are wide and clean, with (1) ________ of green trees. You can go cycling, play sports or (2) ________ delicious food with your friends. The neighbours are always (3) ________ and helpful. Don't miss the chance to visit this wonderful place. Come and enjoy your life here!",
+     "items": [
+      {
+       "q": "(1)",
+       "opts": [
+        "a lot of",
+        "any",
+        "much",
+        "lots"
+       ],
+       "a": 3,
+       "ex": "lots of + danh từ số nhiều"
+      },
+      {
+       "q": "(2)",
+       "opts": [
+        "to enjoy",
+        "enjoy",
+        "enjoys",
+        "enjoying"
+       ],
+       "a": 1,
+       "ex": "can … play sports or enjoy (song song, V nguyên mẫu)"
+      },
+      {
+       "q": "(3)",
+       "opts": [
+        "kindly",
+        "kindliness",
+        "kind",
+        "kindness"
+       ],
+       "a": 2,
+       "ex": "be + tính từ: kind and helpful"
+      }
+     ]
+    },
+    {
+     "title": "DISCOVER THE NATURAL WONDERS OF THE WORLD!",
+     "passage": "Do you love nature and adventure? Come and explore the natural wonders of the world! There are (1) ________ beautiful places to visit, such as Ha Long Bay, the Grand Canyon and Niagara Falls. You can see a lot of amazing mountains, beautiful beaches and wonderful caves. There are also some exciting (2) ________ for visitors. You can take a few photos, go hiking and enjoy lots of fresh air. Don't (3) ________ this wonderful trip! Book your adventure today and enjoy the beauty of nature!",
+     "items": [
+      {
+       "q": "(1)",
+       "opts": [
+        "a lot",
+        "any",
+        "much",
+        "many"
+       ],
+       "a": 3,
+       "ex": "many + danh từ đếm được số nhiều"
+      },
+      {
+       "q": "(2)",
+       "opts": [
+        "active",
+        "actors",
+        "activities",
+        "activity"
+       ],
+       "a": 2,
+       "ex": "some exciting + danh từ số nhiều: activities"
+      },
+      {
+       "q": "(3)",
+       "opts": [
+        "missing",
+        "to miss",
+        "misses",
+        "miss"
+       ],
+       "a": 3,
+       "ex": "Don't + V nguyên mẫu"
+      }
+     ]
+    },
+    {
+     "title": "WELCOME TO OUR TET HOLIDAY!",
+     "passage": "Do you want (1) ________ a wonderful Tet holiday in Viet Nam? Tet is the most important festival of the year. There are many interesting activities for everyone. You can see lots of colourful flowers, buy some special food and visit your relatives. There are a lot of (2) ________ decorations in the streets. You can also take a (3) ________ photos and receive lucky money. Don't worry about your busy days! Spend much time with your family and friends. Come and enjoy the happy atmosphere of Tet!",
+     "items": [
+      {
+       "q": "(1)",
+       "opts": [
+        "to enjoys",
+        "enjoy",
+        "to enjoy",
+        "enjoying"
+       ],
+       "a": 2,
+       "ex": "want + to V"
+      },
+      {
+       "q": "(2)",
+       "opts": [
+        "beautiful",
+        "crowded",
+        "busy",
+        "noisy"
+       ],
+       "a": 0,
+       "ex": "beautiful decorations = đồ trang trí đẹp"
+      },
+      {
+       "q": "(3)",
+       "opts": [
+        "lots",
+        "many",
+        "much",
+        "few"
+       ],
+       "a": 3,
+       "ex": "a few + danh từ số nhiều"
+      }
+     ]
+    },
+    {
+     "title": "CLEAN AND GREEN NEIGHBOURHOOD DAY!",
+     "passage": "Join us this week for our CLEAN AND GREEN NEIGHBOURHOOD DAY!! All Grade 6 students and residents are invited to take part in cleaning streets and planting flowers in the central square. Please assemble at the central (1) ______ before 8:00 AM this Sunday. Remember that participants (2) ______ leave rubbish on the sidewalks. After the activity, we will enjoy (3) ______ fresh lemonade and sandwiches together. Don't forget to register your name at the community office before Friday!",
+     "items": [
+      {
+       "q": "(1)",
+       "opts": [
+        "square",
+        "waterfall",
+        "desert",
+        "island"
+       ],
+       "a": 0,
+       "ex": "central square = quảng trường trung tâm"
+      },
+      {
+       "q": "(2)",
+       "opts": [
+        "mustn't",
+        "must",
+        "should",
+        "can"
+       ],
+       "a": 0,
+       "ex": "Không được xả rác: mustn't"
+      },
+      {
+       "q": "(3)",
+       "opts": [
+        "a",
+        "any",
+        "much",
+        "some"
+       ],
+       "a": 3,
+       "ex": "Câu khẳng định: some"
+      }
+     ]
+    },
+    {
+     "title": "WELCOME TO OUR NEW SCHOOL!",
+     "passage": "Dear students,\nWelcome to your new school! We are very excited to (1) ______ this journey with you.\nYour classrooms are ready with desks, computers, a clock, and a projector to help you enjoy every lesson. You will learn (2) ______ subjects like English, Science, Physics, History, and Music. Don’t (3) ______ to bring your school bag, notebook, textbook, pen, pencil case, ruler, dictionary, and calculator every day.\nLet’s have a great start!",
+     "items": [
+      {
+       "q": "(1)",
+       "opts": [
+        "take",
+        "finish",
+        "go",
+        "start"
+       ],
+       "a": 3,
+       "ex": "start this journey = bắt đầu hành trình"
+      },
+      {
+       "q": "(2)",
+       "opts": [
+        "many",
+        "much",
+        "a lot",
+        "a little"
+       ],
+       "a": 0,
+       "ex": "many + danh từ số nhiều (subjects)"
+      },
+      {
+       "q": "(3)",
+       "opts": [
+        "forget",
+        "forgets",
+        "forgetting",
+        "to forget"
+       ],
+       "a": 0,
+       "ex": "Don't + V nguyên mẫu"
+      }
+     ]
+    },
+    {
+     "passage": "We are (1) ______ to welcome students to our brand-new international boarding school! Located in a peaceful area, the school is surrounded by nature and includes a beautiful greenhouse, a large swimming pool, and high-quality equipment for every activity, from art to judo. Students from overseas will make new friends and learn with caring classmates. Our goal (2) ______ to help each student grow to be more (3) ______, smart, and confident. Every week, we will conduct an interview session where students can share their thoughts and reflect on what they’ve learned. So when opportunity knocks, be ready to step forward! This is a school you will always remember a place full of learning, laughter, and growth. We can’t wait to see you be part of this amazing adventure!",
+     "note": "Trong đề gốc, đáp án của câu (2) và (3) bị in đổi chỗ; ở đây đã xếp lại cho đúng chỗ trống.",
+     "items": [
+      {
+       "q": "(1)",
+       "opts": [
+        "exciting",
+        "excite",
+        "excitement",
+        "excited"
+       ],
+       "a": 3,
+       "ex": "Người cảm thấy hào hứng: excited"
+      },
+      {
+       "q": "(2)",
+       "opts": [
+        "are",
+        "being",
+        "be",
+        "is"
+       ],
+       "a": 3,
+       "ex": "Our goal (số ít) + is"
+      },
+      {
+       "q": "(3)",
+       "opts": [
+        "creative",
+        "helpful",
+        "comfortable",
+        "friendly"
+       ],
+       "a": 0,
+       "ex": "more creative, smart, and confident = sáng tạo, thông minh và tự tin hơn"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "IV. Read the text and circle the letter A, B, C, or D to indicate the correct answer to each of the numbered blanks.",
+   "vi": "Đọc đoạn văn, chọn đáp án đúng cho mỗi chỗ trống.",
+   "type": "mc",
+   "groups": [
+    {
+     "passage": "My neighbour is John. He is from Australia. We have been friends for over (1) ________ year. We both live in the countryside with our family. John's parents are farmers. He often helps (2) _______ to look (3) _________ vegetables in the garden in his free time. He likes growing vegetables and flowers. He'd like to be a farmer in the future and to work on a farm. He thinks farming is exciting and interesting. Now he (4) ________ biology hard at school. He wants to be good at biology (5) ________ it's important for his future job.",
+     "items": [
+      {
+       "q": "(1)",
+       "opts": [
+        "many",
+        "some",
+        "much",
+        "a"
+       ],
+       "a": 3,
+       "ex": "over a year = hơn một năm"
+      },
+      {
+       "q": "(2)",
+       "opts": [
+        "him",
+        "they",
+        "them",
+        "her"
+       ],
+       "a": 2,
+       "ex": "helps them (bố mẹ John)"
+      },
+      {
+       "q": "(3)",
+       "opts": [
+        "after",
+        "at",
+        "for",
+        "up"
+       ],
+       "a": 0,
+       "ex": "look after = chăm sóc"
+      },
+      {
+       "q": "(4)",
+       "opts": [
+        "study",
+        "studied",
+        "is studying",
+        "will study"
+       ],
+       "a": 2,
+       "ex": "Now → hiện tại tiếp diễn"
+      },
+      {
+       "q": "(5)",
+       "opts": [
+        "or",
+        "because",
+        "but",
+        "and"
+       ],
+       "a": 1,
+       "ex": "because = bởi vì"
+      }
+     ]
+    },
+    {
+     "passage": "Hello, I’m Erik. If you asked me, I would say my neighborhood is the most (1) _______ place in my life. I live in (2) _______ apartment in a big city, (3) _______ my neighborhood is not a noisy place. There are lots of trees and flowers in a large park. My sister and I often (4) _______ there after school. There is also a small supermarket to the right of the park. We shop there every weekend. It’s really convenient. The supermarket has everything we need. In our free time, my sister and I often go to the cinema (5) _______ the supermarket to see a movie. It’s a lot of fun.",
+     "items": [
+      {
+       "q": "(1)",
+       "opts": [
+        "amazing",
+        "quiet",
+        "beautiful",
+        "clean"
+       ],
+       "a": 0,
+       "ex": "the most + tính từ dài: amazing (beautiful cũng được chấp nhận)",
+       "alt": [
+        2
+       ]
+      },
+      {
+       "q": "(2)",
+       "opts": [
+        "a",
+        "an",
+        "the",
+        "X"
+       ],
+       "a": 1,
+       "ex": "an + từ bắt đầu bằng nguyên âm (apartment)"
+      },
+      {
+       "q": "(3)",
+       "opts": [
+        "but",
+        "because",
+        "so",
+        "and"
+       ],
+       "a": 0,
+       "ex": "Ở thành phố lớn NHƯNG không ồn: but"
+      },
+      {
+       "q": "(4)",
+       "opts": [
+        "plays",
+        "playing",
+        "to play",
+        "play"
+       ],
+       "a": 3,
+       "ex": "My sister and I (số nhiều) + play"
+      },
+      {
+       "q": "(5)",
+       "opts": [
+        "next",
+        "between",
+        "among",
+        "opposite"
+       ],
+       "a": 3,
+       "ex": "opposite = đối diện (next phải là next to)"
+      }
+     ]
+    },
+    {
+     "passage": "I live in a house with my family. My house is located near the city center of Delhi City. It is (1) __________ two-storied building. It has a total of ten rooms. We use five rooms and the other five (2) __________ are for rent. Two families live there with us (3) __________ the 2nd floor. On our part, we have two bedrooms, a kitchen, two bathrooms, and every room has an attached veranda. The house is a bit old, (4) __________ we have maintained it amazingly. I feel good to live there with my family. There are enough things available for (5) __________ time with entertainment. My house is the best place for me to live in.",
+     "items": [
+      {
+       "q": "(1)",
+       "opts": [
+        "an",
+        "a",
+        "X",
+        "the"
+       ],
+       "a": 1,
+       "ex": "a two-storied building"
+      },
+      {
+       "q": "(2)",
+       "opts": [
+        "houses",
+        "rooms",
+        "tables",
+        "doors"
+       ],
+       "a": 1,
+       "ex": "the other five rooms"
+      },
+      {
+       "q": "(3)",
+       "opts": [
+        "of",
+        "at",
+        "in",
+        "on"
+       ],
+       "a": 3,
+       "ex": "on the 2nd floor = ở tầng 2"
+      },
+      {
+       "q": "(4)",
+       "opts": [
+        "or",
+        "so",
+        "but",
+        "yet"
+       ],
+       "a": 2,
+       "ex": "Nhà hơi cũ NHƯNG được giữ gìn tốt: but (yet cũng được chấp nhận)",
+       "alt": [
+        3
+       ]
+      },
+      {
+       "q": "(5)",
+       "opts": [
+        "spends",
+        "to spend",
+        "spend",
+        "spending"
+       ],
+       "a": 3,
+       "ex": "Sau giới từ for + V-ing"
+      }
+     ]
+    },
+    {
+     "passage": "My family loves travelling and we have been to (1) ________ beautiful places in Viet Nam. In spring, we usually (2) ________ to the northwest of the country. In places such as Moc Chau or Bac Ha, we can enjoy beautiful apricot and peach blossoms together with the cold fresh air. (3) ________ summer, we go to the south to visit amazing beaches in Nha Trang or Quy Nhon. We (4) ________ water sports, go swimming, enjoy seafood and visit special places. In autumn, my family goes camping in Ba Vi National Park. We collect cones (5) ________ climb the mountain. The more we travel, the more we love our country.",
+     "items": [
+      {
+       "q": "(1)",
+       "opts": [
+        "many",
+        "much",
+        "little",
+        "few"
+       ],
+       "a": 0,
+       "ex": "many + places"
+      },
+      {
+       "q": "(2)",
+       "opts": [
+        "travels",
+        "to travel",
+        "travel",
+        "travelling"
+       ],
+       "a": 2,
+       "ex": "we usually + V nguyên mẫu"
+      },
+      {
+       "q": "(3)",
+       "opts": [
+        "on",
+        "at",
+        "for",
+        "in"
+       ],
+       "a": 3,
+       "ex": "in + mùa (in summer)"
+      },
+      {
+       "q": "(4)",
+       "opts": [
+        "have",
+        "give",
+        "play",
+        "win"
+       ],
+       "a": 2,
+       "ex": "play water sports"
+      },
+      {
+       "q": "(5)",
+       "opts": [
+        "because",
+        "so",
+        "but",
+        "and"
+       ],
+       "a": 3,
+       "ex": "collect cones AND climb the mountain"
+      }
+     ]
+    },
+    {
+     "passage": "I live in a small village called Northville. There are about 2000 people here. I love the village (1) ______ it is very quiet and life is slow and easy. The village is always clean; people look (2) _______ it with great care. The air is always clean, too. People are much friendlier here than in a city because everyone (3) ______ the others, and if someone has a problem, there are always people who can help.\nThere are only a few things that I don't like about Northville. One thing is that we have not got many things to do in the evening; we haven't got (4) ______ cinemas or theaters. The other thing is that people always talk about (5) ______, and everyone knows what everyone is doing. But I still prefer village life to life in a big city.",
+     "items": [
+      {
+       "q": "(1)",
+       "opts": [
+        "so",
+        "although",
+        "because",
+        "but"
+       ],
+       "a": 2,
+       "ex": "because = bởi vì"
+      },
+      {
+       "q": "(2)",
+       "opts": [
+        "for",
+        "at",
+        "up",
+        "after"
+       ],
+       "a": 3,
+       "ex": "look after = chăm sóc"
+      },
+      {
+       "q": "(3)",
+       "opts": [
+        "knows",
+        "know",
+        "is knowing",
+        "knew"
+       ],
+       "a": 0,
+       "ex": "everyone (số ít) + knows"
+      },
+      {
+       "q": "(4)",
+       "opts": [
+        "little",
+        "some",
+        "any",
+        "few"
+       ],
+       "a": 2,
+       "ex": "Câu phủ định: any"
+      },
+      {
+       "q": "(5)",
+       "opts": [
+        "others",
+        "other",
+        "another",
+        "one another"
+       ],
+       "a": 3,
+       "ex": "talk about one another = bàn tán về nhau"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "V. Read the following passages and mark the letter A, B, C or D to indicate the correct answers to the questions.",
+   "vi": "Đọc đoạn văn và trả lời câu hỏi.",
+   "type": "mc",
+   "groups": [
+    {
+     "passage": "London is the capital city of the United Kingdom. There are a lot of cars in the city. People go everywhere by car, so traffic in the city centre is heavier than that in the suburbs. It is harder to find a place to park a car than to do it in other areas. The public means of transport is cheaper than cars but the Londoners prefer their own cars. Moreover, there are more and more tourists and visitors coming to London for sightseeing or shopping. At weekends, the streets are noisier and busier than they are on weekdays. Now, traffic jams are worse than ever before.\nAlthough the living cost in the suburbs and the countryside is cheaper than that in the city centre, most young people prefer living in the city centre. London is richer than other cities in the United Kingdom, but it is more polluted because of factories, vehicles, and plenty of people.",
+     "items": [
+      {
+       "q": "Question 1. What is the passage mainly about?",
+       "opts": [
+        "The advantages of living in the countryside.",
+        "Traffic problems and living conditions in London.",
+        "Famous tourist attractions in London.",
+        "The development of public transport in the UK."
+       ],
+       "a": 1
+      },
+      {
+       "q": "Question 2. Why is traffic in the city centre heavier than that in the suburbs?",
+       "opts": [
+        "Because there are more tourists in the suburbs.",
+        "Because people prefer travelling by bus.",
+        "Because there are more shopping centres in the suburbs.",
+        "Because many people go everywhere by car."
+       ],
+       "a": 3
+      },
+      {
+       "q": "Question 3. Which of the following is NOT TRUE according to the passage?",
+       "opts": [
+        "The streets are quieter and less busy at weekends.",
+        "Public transport is cheaper than travelling by car.",
+        "It is difficult to find a place to park a car in London.",
+        "London is more polluted than other cities in the UK."
+       ],
+       "a": 0
+      },
+      {
+       "q": "Question 4. The word “cheaper” in paragraph 2 is OPPOSITE in meaning to ______.",
+       "opts": [
+        "lower",
+        "more expensive",
+        "less expensive",
+        "more affordable"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Question 5. The word “prefer” in paragraph 1 is CLOSEST in meaning to ______.",
+       "opts": [
+        "dislike",
+        "avoid",
+        "refuse",
+        "like better"
+       ],
+       "a": 3
+      }
+     ]
+    },
+    {
+     "passage": "Korean New Year is on the first day of the Korean Lunar calendar. It is one of the most important and traditional Korean holidays. The celebration lasts three days: the day before Korean New Year’s Day, Korean New Year’s Day itself, and the day after Korean New Year’s Day.\nKorean New Year is a family holiday. Most people try to return home to spend time with their relatives. It is important to spend the holiday at home. During the first morning of New Year, Koreans show their respect to their ancestors. Traditional foods are placed on a table as an offering to their ancestors, and they pray for well-being and good health. They prepare a lot of traditional foods for family members coming to have meals.\nGifts are given to family members. Koreans wear new beautiful traditional clothes called Hanbok during New Year.",
+     "gloss": "respect (n): sự kính trọng · ancestor (n): tổ tiên",
+     "items": [
+      {
+       "q": "Question 1. What is the passage mainly about?",
+       "opts": [
+        "The history of the Korean Lunar calendar.",
+        "The traditional activities and customs of Korean New Year.",
+        "The differences between Korean and Vietnamese New Year.",
+        "The traditional clothes and food in Korea."
+       ],
+       "a": 1
+      },
+      {
+       "q": "Question 2. How long does the Korean New Year celebration last?",
+       "opts": [
+        "One day.",
+        "Two days.",
+        "Three days.",
+        "Four days."
+       ],
+       "a": 2
+      },
+      {
+       "q": "Question 3. Which of the following is TRUE according to the passage?",
+       "opts": [
+        "Korean New Year lasts for five days.",
+        "Most people prefer to spend Korean New Year with their friends.",
+        "Koreans show respect to their ancestors on the first morning of New Year.",
+        "Koreans wear modern clothes during Korean New Year."
+       ],
+       "a": 2
+      },
+      {
+       "q": "Question 4. The word “important” in paragraph 1 is OPPOSITE in meaning to ______.",
+       "opts": [
+        "necessary",
+        "special",
+        "unimportant",
+        "meaningful"
+       ],
+       "a": 2
+      },
+      {
+       "q": "Question 5. The word “relatives” in paragraph 2 is CLOSEST in meaning to ______.",
+       "opts": [
+        "neighbours",
+        "family members",
+        "classmates",
+        "friends"
+       ],
+       "a": 1
+      }
+     ]
+    },
+    {
+     "title": "NOISY NEIGHBOURS",
+     "passage": "Do you sometimes have problems with your neighbors such as noise or littering? Well, the people of Pilton in Somerset, England have such problems every summer. For three or four days every year, the village is full of people of all ages who come here for the annual Glastonbury pop music festival. They usually stay in tents, caravans and motorhomes. They leave drink cans and papers all over the streets. The music plays until the early hours of the morning, and you can hear people talking and singing all night. The quiet country village becomes a nightmare to live in and some villagers are even thinking of moving to another village. A villager said last year: “I don’t want to stop the Glastonbury Festival. I just want the fans to enjoy the festival without disturbing normal village life.”",
+     "items": [
+      {
+       "q": "Question 1. What is the passage mainly about?",
+       "opts": [
+        "The history of the Glastonbury music festival.",
+        "The problems local people have because of the Glastonbury music festival.",
+        "The reasons why people love pop music festivals.",
+        "The best places to stay during music festivals."
+       ],
+       "a": 1
+      },
+      {
+       "q": "Question 2. How long does the Glastonbury music festival usually last?",
+       "opts": [
+        "One or two days.",
+        "Two or three days.",
+        "Three or four days.",
+        "Four or five days."
+       ],
+       "a": 2
+      },
+      {
+       "q": "Question 3. Which of the following is NOT TRUE according to the passage?",
+       "opts": [
+        "The festival takes place every summer.",
+        "Visitors often stay in tents, caravans and motorhomes.",
+        "The music usually stops early in the evening.",
+        "Some villagers are thinking of moving to another village."
+       ],
+       "a": 2
+      },
+      {
+       "q": "Question 4. The word “quiet” in the passage is OPPOSITE in meaning to ______.",
+       "opts": [
+        "peaceful",
+        "noisy",
+        "silent",
+        "calm"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Question 5. The word “annual” in the passage is CLOSEST in meaning to ______.",
+       "opts": [
+        "daily",
+        "weekly",
+        "yearly",
+        "monthly"
+       ],
+       "a": 2
+      }
+     ]
+    },
+    {
+     "passage": "When people talk about Nha Trang, the biggest city in Khanh Hoa Province, they often think of a tropical paradise. Nha Trang is a famous seaside resort. It has a long coastline with beautiful white sandy beaches.\nIn the morning and afternoon, tourists can take part in various fascinating outdoor activities such as mud bathing, swimming, snorkeling or scuba diving. Snorkeling and scuba diving are both interesting sports, as swimmers may swim underwater and admire the lives at the bottom of the sea. Besides, tourists can also take boat trips to the islands. One of the most enjoyable trips is the trip to Mieu Island, where Tri Nguyen Aquarium was built in 1999. This aquarium is now home to different kinds of colorful fish and even a few sharks.\nIn addition, tourists can spend an evening visiting a fishing village, where they could get a taste of the local seafood. There are crabs, shrimps, lobsters, clams, oysters, and several other kinds of fish - all are fresh and delicious.",
+     "items": [
+      {
+       "q": "Question 1. What is the passage mainly about?",
+       "opts": [
+        "The history of Nha Trang city.",
+        "The tourist attractions and activities in Nha Trang.",
+        "The different kinds of seafood in Khanh Hoa Province.",
+        "The development of scuba diving in Viet Nam."
+       ],
+       "a": 1
+      },
+      {
+       "q": "Question 2. When was Tri Nguyen Aquarium built?",
+       "opts": [
+        "In 1989.",
+        "In 1990.",
+        "In 1999.",
+        "In 2009."
+       ],
+       "a": 2
+      },
+      {
+       "q": "Question 3. Which of the following is NOT TRUE according to the passage?",
+       "opts": [
+        "Nha Trang is a famous seaside resort.",
+        "Tourists can take boat trips to the islands.",
+        "Tri Nguyen Aquarium is home to different kinds of colourful fish and some sharks.",
+        "Tourists cannot enjoy local seafood in Nha Trang."
+       ],
+       "a": 3
+      },
+      {
+       "q": "Question 4. The word “fascinating” in paragraph 2 is OPPOSITE in meaning to ______.",
+       "opts": [
+        "interesting",
+        "exciting",
+        "boring",
+        "attractive"
+       ],
+       "a": 2
+      },
+      {
+       "q": "Question 5. The word “delicious” in the last paragraph is CLOSEST in meaning to ______.",
+       "opts": [
+        "awful",
+        "tasty",
+        "boring",
+        "unhealthy"
+       ],
+       "a": 1
+      }
+     ]
+    },
+    {
+     "passage": "Lunar New Year, or Tet, is Vietnam's main holiday. It is the most important occasion in the year which happens in late January or early February. Tet marks the beginning of spring and the start of a new year.\nTet’s preparation and celebrations nowadays are shorter than those in the past. Streets are decorated with coloured lights and red banners. Shops are full of goods. People are busy buying gifts, cleaning and decorating their houses and cooking traditional foods.\nHouses are often decorated with plants and flowers at this time. Peach blossom is traditional at Tet in the North while apricot blossom is traditional in the South. The kumquat tree with its ripe deep orange fruits is popular throughout the country. One of Tet’s most special foods is Banh Chung, which is made from sticky rice, green beans and fatty pork. Mut, which is candied fruits such as sugared apples, plums or tomatoes, is also popular.",
+     "gloss": "mark (v): đánh dấu · preparation (n): sự chuẩn bị · ripe deep orange fruits: quả chín vàng rộm · plum (n): quả mận",
+     "items": [
+      {
+       "q": "Question 1. What is the passage mainly about?",
+       "opts": [
+        "The history of Lunar New Year in Viet Nam.",
+        "The preparation, decorations and traditional foods for Tet in Viet Nam.",
+        "The differences between Tet in the North and the South.",
+        "The traditional activities of Vietnamese people in spring."
+       ],
+       "a": 1
+      },
+      {
+       "q": "Question 2. Which flower is traditionally used to decorate houses during Tet in the South of Viet Nam?",
+       "opts": [
+        "Peach blossom.",
+        "Apricot blossom.",
+        "Sunflower.",
+        "Rose."
+       ],
+       "a": 1
+      },
+      {
+       "q": "Question 3. Which of the following is TRUE according to the passage?",
+       "opts": [
+        "Tet happens in late January or early February.",
+        "Tet preparations nowadays are longer than those in the past.",
+        "Peach blossom is traditional in the South of Viet Nam.",
+        "Banh Chung is made from sticky rice, fruit and fatty pork."
+       ],
+       "a": 0
+      },
+      {
+       "q": "Question 4. The word “shorter” in paragraph 2 is OPPOSITE in meaning to ______.",
+       "opts": [
+        "smaller",
+        "longer",
+        "shorter",
+        "quicker"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Question 5. The word “popular” in paragraph 3 is CLOSEST in meaning to ______.",
+       "opts": [
+        "famous",
+        "unpopular",
+        "ordinary",
+        "unusual"
+       ],
+       "a": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "VI. Mark the letter A, B, C, or D to indicate the best arrangement of utterances to make a meaningful exchange.",
+   "vi": "Chọn thứ tự đúng để tạo thành đoạn hội thoại.",
+   "type": "mc",
+   "groups": [
+    {
+     "title": "A. Making arrangements",
+     "items": [
+      {
+       "q": "a. Sure! What time works for you?\nb. Hi Minh, are you free this Saturday morning to visit the flower market and buy peach blossoms?\nc. Let's meet at 8:00 a.m. at the gate of the flower market.\nd. Great! See you there on Saturday morning.",
+       "opts": [
+        "b – a – c – d",
+        "c – a – b – d",
+        "b – c – a – d",
+        "a – b – c – d"
+       ],
+       "a": 0
+      },
+      {
+       "q": "a. How about Sunday morning? We can go to the supermarket to buy a backpack and some sun cream.\nb. Sorry, I have to help my parents clean the furniture on Saturday afternoon. Can we go on Sunday?\nc. Hey Lan, are you free this Saturday afternoon to shop for our trip to Ha Long Bay?\nd. Yes, Sunday morning works great for me!",
+       "opts": [
+        "c – d – b – a",
+        "b – c – a – d",
+        "c – b – d – a",
+        "a – b – c – d"
+       ],
+       "a": 2
+      },
+      {
+       "q": "a. No problem. How about Friday at 5:00 p.m.?\nb. Hello Nga, can you come to my house on Thursday evening to help me decorate the living room for Tet?\nc. Friday at 5:00 p.m. sounds good. I'll bring some colourful lights!\nd. I'm busy on Thursday evening. Could we change it to another day?",
+       "opts": [
+        "b – a – d – c",
+        "d – b – a – c",
+        "b – d – a – c",
+        "a – c – b – d"
+       ],
+       "a": 2
+      },
+      {
+       "q": "a. Yes, I'm free after school today.\nb. Awesome! Let's meet at the school gate at 4:30 p.m.\nc. Hey Tuan, would you like to go to the bookshop to buy a map and a compass for our mountain trip?\nd. Let's go right after our last lesson.",
+       "opts": [
+        "c – d – a – b",
+        "c – a – d – b",
+        "a – c – d – b",
+        "d – c – a – b"
+       ],
+       "a": 1
+      },
+      {
+       "q": "a. Sure! What time should we start?\nb. Hi Mai, are you free this Sunday morning to make our Tet wish list together?\nc. Let's meet at 9:00 a.m. at my house.\nd. Sounds great! See you on Sunday morning.",
+       "opts": [
+        "b – a – c – d",
+        "a – b – c – d",
+        "b – c – a – d",
+        "c – a – b – d"
+       ],
+       "a": 0
+      }
+     ]
+    },
+    {
+     "title": "B. Giving directions",
+     "items": [
+      {
+       "q": "a. Turn left at the traffic lights and then walk straight for five minutes.\nb. Excuse me, how can I get to the post office from here?\nc. Go along this street first. You will see the post office on your right.",
+       "opts": [
+        "b – c – a",
+        "a – b – c",
+        "c – a – b",
+        "b – a – c"
+       ],
+       "a": 3,
+       "alt": [
+        0
+       ]
+      },
+      {
+       "q": "a. Go straight along this road until you pass the school, then turn right at the corner.\nb. Thank you so much! Is it next to the park?\nc. Excuse me, could you tell me the way to the supermarket?",
+       "opts": [
+        "c – a – b",
+        "b – c – a",
+        "a – b – c",
+        "c – b – a"
+       ],
+       "a": 0
+      },
+      {
+       "q": "a. Yes, it is. Go straight and take the second turning on the left after the bank.\nb. Got it! Turn left at the second turning after the bank. Thank you!\nc. Excuse me, is the museum near here?",
+       "opts": [
+        "c – b – a",
+        "b – c – a",
+        "c – a – b",
+        "a – c – b"
+       ],
+       "a": 2
+      },
+      {
+       "q": "a. Walk past the supermarket and turn right at the first corner; the bus stop is right there.\nb. Thank you! I'll walk there right now.\nc. Excuse me, where is the nearest bus stop?",
+       "opts": [
+        "a – c – b",
+        "c – a – b",
+        "b – c – a",
+        "c – b – a"
+       ],
+       "a": 1
+      },
+      {
+       "q": "a. Thanks a lot for your help!\nb. Go straight along this street and cross the bridge; the park is on your left.\nc. Excuse me, how do I get to the city park?",
+       "opts": [
+        "b – c – a",
+        "c – b – a",
+        "a – b – c",
+        "c – a – b"
+       ],
+       "a": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "VII. Complete the second sentence so that it means the same as the first one.",
+   "vi": "Viết lại câu sao cho nghĩa không đổi. Gõ phần còn thiếu vào ô.",
+   "type": "write",
+   "groups": [
+    {
+     "items": [
+      {
+       "q": "Excuse me, could you tell me where the police station is?",
+       "pre": "Excuse me, where",
+       "ans": [
+        "is the police station?"
+       ]
+      },
+      {
+       "q": "Nam is the tallest student in my class.",
+       "pre": "No one",
+       "ans": [
+        "in my class is taller than Nam.",
+        "is taller than Nam in my class.",
+        "in my class is as tall as Nam."
+       ]
+      },
+      {
+       "q": "Mai feels tired because she goes to bed late. (give advice)",
+       "pre": "She",
+       "ans": [
+        "should go to bed early.",
+        "should go to bed earlier.",
+        "shouldn't go to bed late.",
+        "should not go to bed late.",
+        "should go to bed earlier.",
+        "should not stay up late.",
+        "shouldn't stay up late."
+       ]
+      },
+      {
+       "q": "Not many students can understand his lecture. (some)",
+       "pre": "Only",
+       "ans": [
+        "some students can understand his lecture.",
+        "a few students can understand his lecture."
+       ]
+      },
+      {
+       "q": "Could you show me the way to the museum?",
+       "pre": "Could you tell me how",
+       "ans": [
+        "to get to the museum?",
+        "I can get to the museum?",
+        "to go to the museum?",
+        "I can go to the museum?"
+       ]
+      },
+      {
+       "q": "This exercise is easier than that exercise. (difficult)",
+       "pre": "",
+       "ans": [
+        "That exercise is more difficult than this exercise.",
+        "That exercise is more difficult than this one.",
+        "That exercise is more difficult than this."
+       ]
+      },
+      {
+       "q": "It is bad for your health to eat too much fast food. (give advice)",
+       "pre": "You",
+       "ans": [
+        "shouldn't eat too much fast food.",
+        "should not eat too much fast food."
+       ]
+      },
+      {
+       "q": "We have no rice at home. (any)",
+       "pre": "We don’t",
+       "ans": [
+        "have any rice at home."
+       ]
+      },
+      {
+       "q": "Could you tell me the way to the post office?",
+       "pre": "Could you tell me how",
+       "ans": [
+        "to get to the post office?",
+        "I can get to the post office?",
+        "to go to the post office?",
+        "I can go to the post office?"
+       ]
+      },
+      {
+       "q": "The city is noisier than the countryside. (quiet)",
+       "pre": "",
+       "ans": [
+        "The countryside is quieter than the city.",
+        "The countryside is more quiet than the city."
+       ]
+      },
+      {
+       "q": "It is important to be kind to your friends. (give advice)",
+       "pre": "You",
+       "ans": [
+        "should be kind to your friends."
+       ]
+      },
+      {
+       "q": "She has no sugar in her coffee. (any)",
+       "pre": "She doesn't",
+       "ans": [
+        "have any sugar in her coffee.",
+        "put any sugar in her coffee."
+       ]
+      },
+      {
+       "q": "How can I get to the cinema?",
+       "pre": "Could you show me",
+       "ans": [
+        "the way to the cinema?",
+        "how to get to the cinema?",
+        "how I can get to the cinema?",
+        "how to go to the cinema?"
+       ]
+      },
+      {
+       "q": "Yesterday was colder than today. (hot)",
+       "pre": "",
+       "ans": [
+        "Today is hotter than yesterday.",
+        "Today is hotter than yesterday was."
+       ]
+      },
+      {
+       "q": "It is a good idea to do your homework every day. (give advice)",
+       "pre": "You",
+       "ans": [
+        "should do your homework every day."
+       ]
+      },
+      {
+       "q": "I have some books and notebooks in my schoolbag. (some)",
+       "pre": "There",
+       "ans": [
+        "are some books and notebooks in my schoolbag."
+       ]
+      },
+      {
+       "q": "Excuse me, where is the supermarket?",
+       "pre": "Excuse me, could you",
+       "ans": [
+        "tell me where the supermarket is?",
+        "show me where the supermarket is?",
+        "tell me the way to the supermarket?",
+        "show me the way to the supermarket?",
+        "tell me how to get to the supermarket?",
+        "show me how to get to the supermarket?"
+       ]
+      },
+      {
+       "q": "My house is smaller than your house. (big)",
+       "pre": "Your house",
+       "ans": [
+        "is bigger than my house.",
+        "is bigger than mine."
+       ]
+      },
+      {
+       "q": "Don’t forget to wear a helmet when riding a bike. (give advice)",
+       "pre": "You should",
+       "ans": [
+        "wear a helmet when riding a bike.",
+        "wear a helmet when you ride a bike.",
+        "wear a helmet when riding a bicycle.",
+        "remember to wear a helmet when riding a bike."
+       ]
+      },
+      {
+       "q": "Are there a few tomatoes in the garden? (any)",
+       "pre": "Are",
+       "ans": [
+        "there any tomatoes in the garden?"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "VIII. Mistake correction.",
+   "vi": "Chọn phần gạch chân bị sai (A, B, C hoặc D).",
+   "type": "err",
+   "groups": [
+    {
+     "items": [
+      {
+       "q": "{Life} in Ha Noi {is} {more} {expensiver} than life in Da Lat.",
+       "a": 3,
+       "ex": "expensiver → expensive (more expensive)"
+      },
+      {
+       "q": "{Staying} in a {hotel} is {gooder} {than} in a motel.",
+       "a": 2,
+       "ex": "gooder → better"
+      },
+      {
+       "q": "{Mai} {is} {pretty} than {her sister}.",
+       "a": 2,
+       "ex": "pretty → prettier"
+      },
+      {
+       "q": "My house {is} more {convenienter} {than} {the old one}.",
+       "a": 1,
+       "ex": "convenienter → convenient (more convenient)"
+      },
+      {
+       "q": "Which skirt {is} {cheap}, {this one} or {that one}?",
+       "a": 1,
+       "ex": "cheap → cheaper (so sánh 2 vật)"
+      },
+      {
+       "q": "{Jack} and {Tom} need only {some} {onion}.",
+       "a": 3,
+       "ex": "onion → onions"
+      },
+      {
+       "q": "{There} are {a little} {people} in {the park}.",
+       "a": 1,
+       "ex": "a little → a few (people đếm được)"
+      },
+      {
+       "q": "{Daisy} {has} {got} {an} new car.",
+       "a": 3,
+       "ex": "an → a (new bắt đầu bằng phụ âm)"
+      },
+      {
+       "q": "{There} {isn't} {some} {rice} in the bowl.",
+       "a": 2,
+       "ex": "some → any (câu phủ định)"
+      },
+      {
+       "q": "{Jack} will put {a} {salt} in {his soup}.",
+       "a": 1,
+       "ex": "a → some (salt không đếm được)"
+      },
+      {
+       "q": "{I} {really} {likes} {cooking}.",
+       "a": 2,
+       "ex": "likes → like (chủ ngữ I)"
+      },
+      {
+       "q": "{Look at} that {man}! He {is} {rides} a horse.",
+       "a": 3,
+       "ex": "rides → riding (is riding)"
+      },
+      {
+       "q": "When {do} {Susie} {usually} {do} her homework?",
+       "a": 0,
+       "ex": "do → does (Susie số ít)"
+      },
+      {
+       "q": "{Does} {your sister} {learning} German {at present}?",
+       "a": 0,
+       "ex": "Does → Is (Is your sister learning…?)"
+      },
+      {
+       "q": "{They} {often} {visits} their parents in {the holidays}.",
+       "a": 2,
+       "ex": "visits → visit (They)"
+      },
+      {
+       "q": "{My brother} {sometimes} {playing} guitar in {a band}.",
+       "a": 2,
+       "ex": "playing → plays"
+      },
+      {
+       "q": "{He} can't {speak} on the phone {because} he {has} a shower.",
+       "a": 3,
+       "ex": "has → is having (đang tắm)"
+      },
+      {
+       "q": "{We} {are} {plays} football {now}.",
+       "a": 2,
+       "ex": "plays → playing"
+      },
+      {
+       "q": "{He} {is reading} {a} magazine {every week}.",
+       "a": 1,
+       "ex": "is reading → reads (every week: thói quen)"
+      },
+      {
+       "q": "{They} {doesn't} {like} {eggs}.",
+       "a": 1,
+       "ex": "doesn't → don't"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
