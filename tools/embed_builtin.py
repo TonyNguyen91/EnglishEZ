@@ -4,6 +4,7 @@ Chạy:  python3 tools/embed_builtin.py
 
 - modules/*.mmc  -> thẻ <script id="builtin-mods">  (từ vựng)
 - modules/*.mmg  -> thẻ <script id="builtin-gram">  (ngữ pháp)
+- modules/*.mme  -> thẻ <script id="builtin-exams"> (đề ôn thi dạng bài kiểm tra, tab Bài học → Đề thi)
 Module cùng id đã có sẵn thì được thay bằng bản mới; các module gốc khác giữ nguyên.
 Id giữ đúng như khi nhập file (mmc:<id>, mmg:<id>) nên tiến độ học cũ của bé vẫn còn.
 Thứ tự: theo tên file (unit-1-3, unit-4, unit-5, ...), xếp sau các module gốc của app.
@@ -83,9 +84,29 @@ def norm_grammar(raw):
             "kind": "mmg", "units": units}
 
 
+def norm_exam(raw):
+    """Đề ôn thi: kiểm tra cấu trúc rồi giữ nguyên (app đọc trực tiếp)."""
+    assert raw.get("format") == "mme" and raw.get("id")
+    for s_ in raw["sections"]:
+        assert s_["type"] in ("mc", "write", "err"), s_["type"]
+        for g in s_["groups"]:
+            for it in g["items"]:
+                if s_["type"] == "mc":
+                    assert len(it["opts"]) >= 2 and 0 <= it["a"] < len(it["opts"]), it
+                elif s_["type"] == "err":
+                    assert len(re.findall(r"\{[^}]+\}", it["q"])) == 4 and 0 <= it["a"] < 4, it
+                else:
+                    assert it["ans"], it
+    return {k: raw[k] for k in ("id", "name", "sub", "icon", "sections") if k in raw}
+
+
 def replace_block(html, tag_id, new_mods):
     pat = re.compile(r'(<script type="application/json" id="%s">)(.*?)(</script>)' % tag_id, re.S)
     m = pat.search(html)
+    if not m:   # thẻ chưa có: thêm ngay trước thẻ động từ bất quy tắc
+        i = html.index('<script type="application/json" id="builtin-verbs">')
+        html = html[:i] + '<script type="application/json" id="%s">[]</script>\n' % tag_id + html[i:]
+        m = pat.search(html)
     cur = json.loads(m.group(2))
     ids = {x["id"] for x in new_mods}
     cur = [x for x in cur if x["id"] not in ids] + new_mods
@@ -96,6 +117,8 @@ def replace_block(html, tag_id, new_mods):
 
 def main():
     files = sorted(glob.glob(os.path.join(ROOT, "modules", "*.mm[cg]")))
+    exams = [norm_exam(json.load(open(f, encoding="utf-8-sig")))
+             for f in sorted(glob.glob(os.path.join(ROOT, "modules", "*.mme")))]
     vocab, gram = [], []
     for f in files:
         raw = json.load(open(f, encoding="utf-8-sig"))
@@ -103,6 +126,7 @@ def main():
     html = open(HTML, encoding="utf-8").read()
     html = replace_block(html, "builtin-mods", vocab)
     html = replace_block(html, "builtin-gram", gram)
+    html = replace_block(html, "builtin-exams", exams)
     open(HTML, "w", encoding="utf-8").write(html)
 
 
