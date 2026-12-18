@@ -604,6 +604,48 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 .res .t,.row .wd,.pend .pt,.mrow .mt,.mles .mt{min-width:0}
 .mles b,.lesson b,.lcard .word,.lcard .vi,.lcard .lex,.lcard .exvi,.opt,.gq,.ex,.res .t b,.res .t small,.row .wd b,.row .vi2,.mrow .mt b,.pend .pt,.fx-tag,#wpop .ww,#wpop .wvi,#wpop .wex{overflow-wrap:anywhere;word-break:normal}
 
+/* Màn xe chạy + đếm ngược */
+#ride{position:fixed;inset:0;z-index:50;display:none;overflow:hidden;background:linear-gradient(180deg,#6ccff6 0%,#bdeeff 55%,#bdeeff 56%);user-select:none;-webkit-user-select:none}
+#ride.open{display:block}
+#ride .sun{position:absolute;top:9%;right:12%;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#fff6a8,#ffd23f 60%,#ffb800);box-shadow:0 0 60px #ffe15a;animation:sunpulse 1.6s ease-in-out infinite alternate}
+@keyframes sunpulse{to{transform:scale(1.08)}}
+#ride .cloud{position:absolute;width:160px;height:50px;background:#fff;border-radius:50px;opacity:.95;animation:drift linear infinite}
+#ride .cloud::before,#ride .cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+#ride .cloud::before{width:70px;height:70px;left:24px;top:-34px}
+#ride .cloud::after{width:54px;height:54px;left:82px;top:-24px}
+#ride .c1{top:12%;animation-duration:9s}
+#ride .c2{top:24%;animation-duration:13s;animation-delay:-6s;transform:scale(.7)}
+#ride .c3{top:6%;animation-duration:11s;animation-delay:-3s}
+@keyframes drift{from{left:110%}to{left:-30%}}
+#ride .layer{position:absolute;left:0;width:200%;background-repeat:repeat-x;animation:scroll linear infinite}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#ride .hills{bottom:30%;height:30%;background-image:radial-gradient(ellipse 260px 150px at 200px 100%,#7fd36a 98%,transparent 100%),radial-gradient(ellipse 200px 120px at 470px 100%,#5fc256 98%,transparent 100%);background-size:600px 100%;animation-duration:9s}
+#ride .trees{bottom:29%;height:110px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='110'><rect x='52' y='70' width='12' height='40' fill='%238a5a2b'/><circle cx='58' cy='52' r='34' fill='%232e9e44'/><circle cx='44' cy='64' r='20' fill='%2337b24f'/><rect x='186' y='80' width='10' height='30' fill='%238a5a2b'/><polygon points='191,20 222,86 160,86' fill='%23238a3c'/></svg>");background-size:260px 110px;animation-duration:2.6s}
+#ride .ground{position:absolute;left:0;right:0;bottom:0;height:31%;background:#55b947}
+#ride .road{position:absolute;left:0;right:0;bottom:6%;height:20%;background:#4a4f58;border-top:8px solid #d9d9d9;border-bottom:8px solid #d9d9d9}
+#ride .lines{top:50%;height:10px;margin-top:-5px;background-image:linear-gradient(90deg,#fff 0 70px,transparent 70px 140px);background-size:140px 10px;animation-duration:.45s}
+#ride .car{position:absolute;left:50%;bottom:14%;width:min(340px,70vw);transform:translateX(-50%);animation:bounce .35s ease-in-out infinite alternate}
+#ride .car svg{width:100%;height:auto;display:block;filter:drop-shadow(0 12px 6px rgba(0,0,0,.25))}
+#ride .wheel{transform-box:fill-box;transform-origin:center;animation:spin .4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bounce{to{transform:translateX(-50%) translateY(-6px)}}
+#ride .puff{position:absolute;bottom:17%;left:calc(50% - min(170px,35vw) - 30px);width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.85);animation:puff .7s ease-out infinite}
+#ride .puff.p2{animation-delay:.35s}
+@keyframes puff{from{transform:translate(0,0) scale(.5);opacity:.9}to{transform:translate(-70px,-30px) scale(1.6);opacity:0}}
+#ride .count{position:absolute;left:0;right:0;top:22%;text-align:center;font-size:150px;font-weight:900;color:#fff;-webkit-text-stroke:5px #ff7a00;paint-order:stroke fill;text-shadow:0 8px 0 #ff7a00,0 14px 24px rgba(0,0,0,.25);line-height:1}
+#ride .count.go{color:#ffe14d;-webkit-text-stroke-color:#1f9d3a;text-shadow:0 8px 0 #1f9d3a,0 14px 24px rgba(0,0,0,.25);font-size:110px}
+#ride .count.pop{animation:pop .8s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{0%{transform:scale(2.6) rotate(-8deg);opacity:0}35%{transform:scale(1) rotate(0);opacity:1}80%{transform:scale(1);opacity:1}100%{transform:scale(.6);opacity:0}}
+#ride .rtitle{position:absolute;left:0;right:0;top:calc(18px + env(safe-area-inset-top));text-align:center;font-weight:800;font-size:20px;color:#11507a}
+#ride .skip{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));border:0;border-radius:99px;background:rgba(0,0,0,.35);color:#fff;font:inherit;font-weight:700;padding:10px 18px;cursor:pointer}
+#ride .cheer{position:absolute;left:50%;top:30%;max-width:88%;transform:translate(-50%,40px) scale(.6);opacity:0;background:#fff;color:#ff7a00;font-size:30px;font-weight:900;padding:16px 26px;border-radius:26px;border:4px solid #ffcf4a;box-shadow:0 8px 0 #ff9f0a,0 16px 30px rgba(0,0,0,.2);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ride .cheer.show{animation:cheer-up 1.9s cubic-bezier(.2,1.3,.4,1) forwards}
+@keyframes cheer-up{0%{opacity:0;transform:translate(-50%,60px) scale(.5)}25%{opacity:1;transform:translate(-50%,0) scale(1.05)}35%{transform:translate(-50%,0) scale(1)}85%{opacity:1;transform:translate(-50%,-14px) scale(1)}100%{opacity:0;transform:translate(-50%,-50px) scale(.95)}}
+@media (max-width:600px){#ride .cheer{font-size:22px;white-space:normal}}
+#ride.leave{animation:ride-out .45s ease-in forwards}
+@keyframes ride-out{to{opacity:0;transform:scale(1.15)}}
+#ride .skip{width:auto;margin:0;cursor:pointer}
+@media (max-width:600px){#ride .count{font-size:110px}}
 </style>
 </head>
 <body>
@@ -3689,7 +3731,7 @@ async function downloadVerbTemplate(){
 
 
 // Phiên bản app: phải trùng với CACHE trong sw.js (mochi-vNN). Tăng cả hai mỗi lần sửa app.
-const APP_VERSION = 'v50', APP_DATE = '10/12/2026';
+const APP_VERSION = 'v51', APP_DATE = '18/12/2026';
 // Kiểm tra bản mới: hỏi sw.js trên mạng; nếu có bản mới thì xóa bộ nhớ đệm cũ và tải lại trang.
 async function checkUpdate(btn){
   if(!navigator.onLine){ toast(bi('Đang không có mạng, chưa kiểm tra được.', 'You are offline.')); return; }
