@@ -75,7 +75,7 @@
 
 /* ---------- Nền chung ---------- */
 *{-webkit-tap-highlight-color:transparent}
-html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{touch-action:pan-x pan-y;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{margin:0;min-height:100%}
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);isolation:isolate;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:var(--scene,var(--bg));pointer-events:none}
@@ -129,7 +129,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 
 /* ---------- Tiêu đề trên cùng ---------- */
 .mhead{position:sticky;top:0;z-index:4;margin:0 -16px 16px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:12px;
-  background:color-mix(in srgb,var(--pico-card-background-color) 88%,transparent);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+  background:color-mix(in srgb,var(--pico-card-background-color) 97%,transparent);
   border-bottom:var(--pico-border-width) solid var(--line)}
 .mhead .deco{display:none}
 .hbadge{flex:none;width:46px;height:46px;border-radius:var(--r);background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:26px}
@@ -157,7 +157,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 /* ---------- Thanh tab dưới ---------- */
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:6;width:min(640px,100%);display:flex;justify-content:space-around;
   padding:6px 4px calc(6px + env(safe-area-inset-bottom));
-  background:color-mix(in srgb,var(--pico-card-background-color) 92%,transparent);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+  background:color-mix(in srgb,var(--pico-card-background-color) 97%,transparent);
   border-top:var(--pico-border-width) solid var(--line)}
 body.focus nav{display:none}
 nav button{position:relative;flex:1;font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:12px;text-align:center}
@@ -345,7 +345,7 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 @keyframes settings-enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .custom-scene #settings{background:var(--scene,var(--bg));background-attachment:fixed}
 .shead{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:14px 60px;padding-top:calc(14px + env(safe-area-inset-top));font-size:19px;font-weight:700;
-  background:color-mix(in srgb,var(--pico-card-background-color) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:var(--pico-border-width) solid var(--line);color:var(--pico-h1-color)}
+  background:color-mix(in srgb,var(--pico-card-background-color) 97%,transparent);border-bottom:var(--pico-border-width) solid var(--line);color:var(--pico-h1-color)}
 .shead .x{position:absolute;left:12px;bottom:8px;width:38px;height:38px;border-radius:50%;background:var(--chip);color:var(--ink);font-size:18px;font-weight:700;text-align:center}
 .sbody{max-width:640px;margin:0 auto;padding:22px 18px 40px}
 .profile{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
@@ -404,7 +404,7 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 .mgadd{flex:1;padding:12px}
 
 /* ---------- Hộp thoại, bảng chọn, thông báo (kiểu modal Pico) ---------- */
-#modal,#sheet,#wpop{position:fixed;inset:0;display:none;background:var(--pico-modal-overlay-background-color,rgba(0,0,0,.45));-webkit-backdrop-filter:var(--pico-modal-overlay-backdrop-filter,blur(.375rem));backdrop-filter:var(--pico-modal-overlay-backdrop-filter,blur(.375rem))}
+#modal,#sheet,#wpop{position:fixed;inset:0;display:none;background:rgba(0,0,0,.45)}
 #modal{z-index:30;align-items:center;justify-content:center;padding:20px}
 #sheet{z-index:25;align-items:flex-end;justify-content:center}
 #wpop{z-index:28;align-items:flex-end;justify-content:center}
@@ -1042,9 +1042,11 @@ function blank(text, w){ return esc(text).replace(reW(esc(w)), '<span class="bla
 function shuffle(a){ return a.map(x=>[Math.random(), x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]); }
 // Chọn giọng tiếng Anh tường minh: Safari trên iPad đôi khi không dùng giọng mặc định của hệ thống.
 const PREF_VOICE = /Samantha|Ava|Allison|Susan|Zoe|Nicky|Google US English|Alex/i;
+let VOICES = null;   // nhớ danh sách giọng: getVoices() trên iPad chậm khi máy có nhiều giọng
 function englishVoices(){
   if(!('speechSynthesis' in window)) return [];
-  return speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang) && !NOVELTY.test(v.name))
+  if(VOICES && VOICES.length) return VOICES;
+  return VOICES = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang) && !NOVELTY.test(v.name))
     .sort((a, b) => voiceScore(b) - voiceScore(a) || a.name.localeCompare(b.name));
 }
 // Giọng vui/giọng máy cũ của iOS – nghe khó, không dùng để học.
@@ -1064,9 +1066,20 @@ function pickVoice(){
   if(SET.voice){ const v = list.find(x => x.voiceURI === SET.voice); if(v) return v; }
   return list[0] || null;   // đã xếp theo chất lượng
 }
+let SPEAK_OK = false, SPEAK_T = 0;
+// iPad chỉ cho đọc khi người dùng chạm: lần chạm đầu tiên "mở khoá" giọng đọc bằng một câu rỗng.
+function unlockSpeech(){
+  if(SPEAK_OK || !('speechSynthesis' in window)) return;
+  SPEAK_OK = true;
+  try{ const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }catch(e){}
+}
 function speak(txt, rate = 0.9){
   if(!('speechSynthesis' in window) || !SET.vol) return;
-  speechSynthesis.cancel();
+  // Đọc sau khi màn hình đã vẽ xong để nút bấm phản hồi tức thì.
+  cancelAnimationFrame(SPEAK_T); SPEAK_T = requestAnimationFrame(() => setTimeout(() => speakNow(txt, rate), 0));
+}
+function speakNow(txt, rate){
+  if(speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(txt);
   const v = pickVoice();
   if(v){ u.voice = v; u.lang = v.lang; } else { u.lang = 'en-US'; }
@@ -1081,24 +1094,49 @@ function audioButtons(wd){
 }
 // Danh sách giọng có thể đến muộn, nên vẽ lại Cài đặt khi đã có giọng.
 if('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {
+  VOICES = null;
   if(document.getElementById('settings') && document.getElementById('settings').classList.contains('open')) renderSettings();
 };
 let AC = null;
+// Hiệu ứng âm thanh vui nhộn (tự tạo bằng Web Audio, chạy offline).
 function beep(ok){
   if(!SET.vol) return;
+  const ac = audioCtx(); if(!ac) return;
   try{
-    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
-    const notes = ok ? [660, 880] : [300, 220];
-    notes.forEach((f, i) => {
-      const o = AC.createOscillator(), g = AC.createGain(), t0 = AC.currentTime + i * 0.12;
-      o.frequency.value = f; o.type = 'sine';
-      g.gain.setValueAtTime(0.0001, t0);
-      g.gain.exponentialRampToValueAtTime(0.25 * SET.vol / 100 + 0.0001, t0 + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.2);
-      o.connect(g).connect(AC.destination); o.start(t0); o.stop(t0 + 0.22);
-    });
+    const v = 0.3 * SET.vol / 100 + 0.0001, t = ac.currentTime + 0.01;
+    if(ok){   // "ting-ting" vui: 3 nốt đi lên + lấp lánh
+      [[76, 0], [81, 0.09], [88, 0.18]].forEach(([n, d]) => tone(ac, ac.destination, midi(n), t + d, 0.22, 'triangle', v));
+      tone(ac, ac.destination, midi(100), t + 0.27, 0.12, 'sine', v * 0.35);
+    } else {  // "bùm bụp" trượt xuống, không làm bé sợ
+      tone(ac, ac.destination, 330, t, 0.18, 'square', v * 0.35, 260);
+      tone(ac, ac.destination, 250, t + 0.16, 0.28, 'square', v * 0.35, 150);
+    }
   }catch(e){}
 }
+// Tiếng "tách" ngắn mỗi lần bấm nút.
+function clickSound(){
+  if(!SET.vol) return;
+  const ac = audioCtx(); if(!ac) return;
+  try{ const v = 0.22 * SET.vol / 100 + 0.0001, t = ac.currentTime; tone(ac, ac.destination, 1100, t, 0.05, 'triangle', v, 700); }catch(e){}
+}
+// Nhạc mừng khi hoàn thành bài.
+function fanfare(){
+  if(!SET.vol) return;
+  const ac = audioCtx(); if(!ac) return;
+  try{
+    const v = 0.28 * SET.vol / 100 + 0.0001, t = ac.currentTime + 0.05;
+    [72, 76, 79, 84].forEach((n, i) => tone(ac, ac.destination, midi(n), t + i * 0.11, 0.2, 'square', v * 0.6));
+    [84, 88, 91].forEach(n => tone(ac, ac.destination, midi(n), t + 0.5, 0.6, 'triangle', v * 0.6));
+    [0.55, 0.7, 0.85].forEach((d, i) => tone(ac, ac.destination, midi(96 + i * 3), t + d, 0.1, 'sine', v * 0.3));
+  }catch(e){}
+}
+document.addEventListener('pointerdown', e => {
+  unlockSpeech();
+  audioCtx();   // đánh thức âm thanh ngay trong lúc chạm (iPad chỉ cho phép khi người dùng chạm)
+  const b = e.target.closest('button, a, select, summary, label, .click, [onclick], [role="button"]');
+  if(b && !b.disabled) clickSound();
+}, {capture: true, passive: true});
+document.addEventListener('visibilitychange', () => { if(!document.hidden && AC && AC.state !== 'running') AC.resume().catch(() => {}); });
 function toast(msg){
   const el = document.getElementById('toast');
   el.textContent = msg; el.style.display = 'block';
@@ -1294,9 +1332,9 @@ new MutationObserver(() => {
   if(matchMedia('(prefers-reduced-motion: reduce)').matches || !app.animate) return;
   screenAnimation?.cancel();
   screenAnimation = app.animate([
-    {opacity:0,transform:`translate3d(${motionDirection*16}px,8px,0)`},
+    {opacity:.55,transform:`translate3d(${motionDirection*10}px,4px,0)`},
     {opacity:1,transform:'translate3d(0,0,0)'}
-  ],{duration:260,easing:'cubic-bezier(.22,1,.36,1)'});
+  ],{duration:160,easing:'cubic-bezier(.22,1,.36,1)'});
   motionDirection=1;
 }).observe(app,{childList:true});
 
@@ -2095,7 +2133,6 @@ document.addEventListener('keydown', e => {
 });
 // Chặn phóng to/thu nhỏ bằng 2 ngón tay (Safari iPad bỏ qua user-scalable=no); chạm đúp đã bị chặn bằng touch-action.
 ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), {passive: false}));
-document.addEventListener('touchmove', e => { if(e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault(); }, {passive: false});
 document.addEventListener('wheel', e => { if(e.ctrlKey) e.preventDefault(); }, {passive: false});
 // Lần đầu học: nhắc rằng có thể chạm vào từ tiếng Anh để xem nghĩa.
 function tapHint(){
@@ -2267,6 +2304,7 @@ function finish(){
   const pct = Q.first ? Math.round(Q.ok / Q.first * 100) : 0;
   if(!Q.finished){
     Q.finished = true;
+    fanfare();
     if(Q.mode === 'learn' || Q.mode === 'vlearn') bump('lessons');   // bài động từ cũng tính nhiệm vụ "học 1 bài mới"
     if(Q.mode === 'vreview') bump('vsess');
     if(Q.mode === 'review') bump('rsess');
@@ -2853,7 +2891,15 @@ const CAR_SVG = `<svg viewBox="0 0 320 150" aria-hidden="true">
 </svg>`;
 let RIDE = null;
 function audioCtx(){
-  try{ AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if(AC.state === 'suspended') AC.resume(); return AC; }catch(e){ return null; }
+  try{
+    // Phát cả khi iPad đang bật chế độ im lặng (Safari 17+).
+    if(!AC && navigator.audioSession) try{ navigator.audioSession.type = 'playback'; }catch(e){}
+    if(AC && AC.state === 'closed') AC = null;
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)({latencyHint: 'interactive'});
+    // iPad để "suspended" hoặc "interrupted" sau khi chuyển app / khoá màn hình → đánh thức lại.
+    if(AC.state !== 'running') AC.resume().catch(() => {});
+    return AC;
+  }catch(e){ return null; }
 }
 const midi = n => 440 * Math.pow(2, (n - 69) / 12);
 function tone(ac, out, freq, t0, dur, type, vol, slideTo){
@@ -3731,7 +3777,7 @@ async function downloadVerbTemplate(){
 
 
 // Phiên bản app: phải trùng với CACHE trong sw.js (mochi-vNN). Tăng cả hai mỗi lần sửa app.
-const APP_VERSION = 'v51', APP_DATE = '18/12/2026';
+const APP_VERSION = 'v52', APP_DATE = '18/12/2026';
 // Kiểm tra bản mới: hỏi sw.js trên mạng; nếu có bản mới thì xóa bộ nhớ đệm cũ và tải lại trang.
 async function checkUpdate(btn){
   if(!navigator.onLine){ toast(bi('Đang không có mạng, chưa kiểm tra được.', 'You are offline.')); return; }
