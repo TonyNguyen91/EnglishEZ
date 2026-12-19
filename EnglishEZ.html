@@ -703,6 +703,11 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 .extab{width:100%;max-width:520px;margin:6px auto 10px;font-size:15px}
 .extab td{padding:6px 8px;text-align:left}.extab td:last-child{text-align:right;font-weight:800;white-space:nowrap}
 .extab td.g{color:#15803d}.extab td.r{color:#e0262f}
+.exsf{display:flex;justify-content:center;margin:12px 0 4px}
+.exsf .exchk{margin:0;font-size:17px;padding:11px 22px}
+.exsf.done{justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:10px 14px}
+.exsf.done b{display:block;font-size:17px}.exsf.done b.g{color:#15803d}.exsf.done b.r{color:#e0262f}
+.exsf.done small{color:var(--muted)}.exsf.done .btn{margin:0;padding:8px 14px;font-size:15px}
 .exact{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .exact .btn{margin:0}
 @media (max-width:440px){.seg2 button{font-size:14px;padding:10px 3px}}
@@ -2847,17 +2852,52 @@ function examPaper(){
         <button class="cta" onclick="submitExam()">📤 ${esc(bi('Nộp bài', 'Submit'))}</button>`}</div>
     </div>`;
 }
+// Phần đã chấm: cả đề đã nộp, hoặc đã bấm "Kiểm tra phần này" (st.ss[si]).
+function exSecDone(st, si){ return !!(st.sub || (st.ss && st.ss[si])); }
 function exSection(e, st, s, si){
-  const done = !!st.sub;
+  const done = exSecDone(st, si);
   let num = 0;
-  return `<section class="exsec"><h3>${esc(s.title)}</h3>${s.vi ? `<p class="exvi">${esc(s.vi)}</p>` : ''}
+  return `<section class="exsec ${done ? 'graded' : ''}" id="sec-${si}"><h3>${esc(s.title)}</h3>${s.vi ? `<p class="exvi">${esc(s.vi)}</p>` : ''}
     ${s.groups.map((g, gi) => {
       if(gi && s.type !== 'write') num = 0;
       return `<div class="exg">${g.title ? `<h4>${esc(g.title)}</h4>` : ''}
         ${g.passage ? `<div class="expass" lang="en">${g.passage.split('\n').map(p => `<p>${exTxt(p)}</p>`).join('')}</div>` : ''}
         ${g.gloss ? `<p class="exgl">📖 ${esc(g.gloss)}</p>` : ''}${g.note ? `<p class="exgl">ℹ️ ${esc(g.note)}</p>` : ''}
         ${g.items.map((it, ii) => { num++; return exItem(st, s, `${si}.${gi}.${ii}`, it, num, done); }).join('')}</div>`;
-    }).join('')}</section>`;
+    }).join('')}${exSecFoot(e, st, s, si, done)}</section>`;
+}
+function exSecFoot(e, st, s, si, done){
+  const name = s.title.replace(/^([IVX]+)\..*$/, '$1');
+  if(!done) return `<div class="exsf"><button class="btn exchk" onclick="checkSection(${si})">✅ ${esc(bi(`Kiểm tra phần ${name}`, `Check part ${name}`))}</button></div>`;
+  const ys = exItems(e).filter(x => x.si === si), ok = ys.filter(x => exCorrect(st, x)).length, r = ok / ys.length;
+  const msg = r === 1 ? bi('Đúng hết, giỏi quá! 🏆', 'All correct! 🏆') : r >= .8 ? bi('Rất tốt! 🌟', 'Very good! 🌟') : r >= .5 ? bi('Khá lắm, xem lại câu sai nhé 💪', 'Good, check the mistakes 💪') : bi('Xem kỹ đáp án rồi làm lại phần này nhé 🌱', 'Check the answers and try this part again 🌱');
+  return `<div class="exsf done" id="sf-${si}"><div><b class="${r === 1 ? 'g' : r < .5 ? 'r' : ''}">${esc(bi(`Phần ${name}: đúng ${ok}/${ys.length} câu`, `Part ${name}: ${ok}/${ys.length} correct`))}</b><small>${esc(msg)}</small></div>
+    <button class="btn ghost" onclick="retrySection(${si})">🔁 ${esc(bi('Làm lại phần này', 'Redo this part'))}</button></div>`;
+}
+function checkSection(si){
+  const e = EXAMS[S.ex], st = exState(e), left = exItems(e).filter(x => x.si === si && !exAnswered(st, x));
+  const go2 = () => {
+    clearTimeout(typeEx.h);
+    st.ss = st.ss || {}; st.ss[si] = 1;
+    if(e.sections.every((s, i) => st.ss[i])){ doSubmitExam(); return; }   // phần cuối cùng: chấm cả đề
+    saveEX();
+    const ys = exItems(e).filter(x => x.si === si), r = ys.filter(x => exCorrect(st, x)).length / ys.length;
+    if(r >= .5) fanfare(); else beep(false);
+    const el = document.getElementById('sec-' + si); if(el) el.outerHTML = exSection(e, st, e.sections[si], si);
+    const f = document.getElementById('sf-' + si); if(f) f.scrollIntoView({behavior: 'smooth', block: 'center'});
+  };
+  if(left.length) ask(bi(`Phần này còn ${left.length} câu chưa làm. Vẫn kiểm tra chứ?`, `${left.length} questions in this part are empty. Check anyway?`), bi('Kiểm tra', 'Check'), '', go2);
+  else go2();
+}
+function retrySection(si){
+  const e = EXAMS[S.ex], st = exState(e);
+  ask(bi('Xoá bài làm của phần này để làm lại?', 'Clear this part and try again?'), bi('Làm lại', 'Redo'), '', () => {
+    exItems(e).filter(x => x.si === si).forEach(x => delete st.a[x.k]);
+    if(st.sub){ st.sub = 0; st.ss = {}; e.sections.forEach((s, i) => { if(i !== si) st.ss[i] = 1; }); }
+    else if(st.ss) delete st.ss[si];
+    saveEX(); examPaper();
+    const el = document.getElementById('sec-' + si); if(el) el.scrollIntoView({block: 'start'});
+  });
 }
 function exItem(st, s, k, it, num, done){
   const v = st.a[k], x = {k, s, it}, ok = done && exCorrect(st, x);
@@ -2903,14 +2943,14 @@ function exBar(){
   if(c) c.textContent = bi(`Đã làm ${n}/${xs.length} câu`, `Answered ${n}/${xs.length}`);
 }
 function pickEx(k, j){
-  const e = EXAMS[S.ex], st = exState(e); if(st.sub) return;
+  const e = EXAMS[S.ex], st = exState(e); if(exSecDone(st, +k.split('.')[0])) return;
   if(st.a[k] === j) delete st.a[k]; else st.a[k] = j;
   saveEX();
   document.querySelectorAll(`#q-${CSS.escape(k)} .exo`).forEach((b, i) => b.classList.toggle('on', st.a[k] === i));
   exBar();
 }
 function typeEx(el){
-  const e = EXAMS[S.ex], st = exState(e); if(st.sub) return;
+  const e = EXAMS[S.ex], st = exState(e); if(exSecDone(st, +el.dataset.k.split('.')[0])) return;
   const v = el.value;
   if(v.trim()) st.a[el.dataset.k] = v; else delete st.a[el.dataset.k];
   clearTimeout(typeEx.h); typeEx.h = setTimeout(saveEX, 300);
@@ -2925,7 +2965,7 @@ function doSubmitExam(){
   const e = EXAMS[S.ex], st = exState(e);
   clearTimeout(typeEx.h);
   const sc = exScore(e);
-  st.sub = 1; st.hist.push({ts: Date.now(), ok: sc.ok, n: sc.n}); st.hist = st.hist.slice(-30);
+  st.sub = 1; st.ss = {}; e.sections.forEach((s, i) => st.ss[i] = 1); st.hist.push({ts: Date.now(), ok: sc.ok, n: sc.n}); st.hist = st.hist.slice(-30);
   saveEX();
   if(sc.pt >= 5) fanfare(); else beep(false);
   examPaper();
@@ -2954,7 +2994,7 @@ function exGoto(k){ const el = document.getElementById('q-' + k); if(el) el.scro
 function retryExam(){
   const e = EXAMS[S.ex];
   ask(bi('Xoá hết bài làm để làm lại từ đầu?', 'Clear all answers and start again?'), bi('Làm lại', 'Try again'), '', () => {
-    const st = exState(e); st.a = {}; st.sub = 0; saveEX(); examPaper(); window.scrollTo(0, 0);
+    const st = exState(e); st.a = {}; st.sub = 0; st.ss = {}; saveEX(); examPaper(); window.scrollTo(0, 0);
   });
 }
 
@@ -4115,7 +4155,7 @@ async function downloadVerbTemplate(){
 
 
 // Phiên bản app: phải trùng với CACHE trong sw.js (mochi-vNN). Tăng cả hai mỗi lần sửa app.
-const APP_VERSION = 'v57', APP_DATE = '19/12/2026';
+const APP_VERSION = 'v58', APP_DATE = '19/12/2026';
 // Kiểm tra bản mới: hỏi sw.js trên mạng; nếu có bản mới thì xóa bộ nhớ đệm cũ và tải lại trang.
 async function checkUpdate(btn){
   if(!navigator.onLine){ toast(bi('Đang không có mạng, chưa kiểm tra được.', 'You are offline.')); return; }
