@@ -1104,11 +1104,14 @@ function blank(text, w){ return esc(text).replace(reW(esc(w)), '<span class="bla
 function shuffle(a){ return a.map(x=>[Math.random(), x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]); }
 // Chọn giọng tiếng Anh tường minh: Safari trên iPad đôi khi không dùng giọng mặc định của hệ thống.
 const PREF_VOICE = /Samantha|Ava|Allison|Susan|Zoe|Nicky|Google US English|Alex/i;
-let VOICES = null;   // nhớ danh sách giọng: getVoices() trên iPad chậm khi máy có nhiều giọng
-function englishVoices(){
+let VOICES = null, VOICES_AT = 0;   // nhớ danh sách giọng: getVoices() trên iPad chậm khi máy có nhiều giọng
+// iPad trả danh sách giọng dần dần và thường không báo "voiceschanged", nên làm mới định kỳ
+// (nếu không, app kẹt mãi ở danh sách thiếu, không thấy giọng Premium/Enhanced vừa tải).
+function englishVoices(fresh){
   if(!('speechSynthesis' in window)) return [];
-  if(VOICES && VOICES.length) return VOICES;
-  return VOICES = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang) && !NOVELTY.test(v.name))
+  if(!fresh && VOICES && VOICES.length && Date.now() - VOICES_AT < 15000) return VOICES;
+  VOICES_AT = Date.now();
+  return VOICES = speechSynthesis.getVoices().filter(v => /^en/i.test((v.lang || '').replace('_', '-')) && !NOVELTY.test(v.name))
     .sort((a, b) => voiceScore(b) - voiceScore(a) || a.name.localeCompare(b.name));
 }
 // Giọng vui/giọng máy cũ của iOS – nghe khó, không dùng để học.
@@ -1123,10 +1126,18 @@ function voiceLabel(v){
   const n = v.name + ' ' + v.voiceURI, q = /premium|cao cấp/i.test(n) ? '⭐⭐ ' : /enhanced|nâng cao|neural|natural/i.test(n) ? '⭐ ' : '';
   return q + v.name.replace(/\s*\((Premium|Enhanced|Cao cấp|Nâng cao)\)/i, '') + ' · ' + v.lang.replace('_', '-');
 }
+// SET.voice: '' = theo giọng tiếng Anh đã chọn trong Cài đặt iPad (mặc định),
+// '*best' = app tự chọn giọng tốt nhất, còn lại = voiceURI của giọng cụ thể.
 function pickVoice(){
   const list = englishVoices();
-  if(SET.voice){ const v = list.find(x => x.voiceURI === SET.voice); if(v) return v; }
-  return list[0] || null;   // đã xếp theo chất lượng
+  if(SET.voice === '*best') return list[0] || null;   // đã xếp theo chất lượng
+  if(SET.voice){
+    const v = list.find(x => x.voiceURI === SET.voice) || englishVoices(true).find(x => x.voiceURI === SET.voice);
+    if(v) return v;
+  }
+  // Theo iPad: giọng tiếng Anh được đánh dấu mặc định (nếu có); nếu không thì để trống,
+  // speakNow chỉ đặt lang = en-US và iPad tự dùng giọng tiếng Anh trong Nội dung được đọc.
+  return list.find(x => x.default) || null;
 }
 let SPEAK_OK = false, SPEAK_T = 0;
 // iPad chỉ cho đọc khi người dùng chạm: lần chạm đầu tiên "mở khoá" giọng đọc bằng một câu rỗng.
@@ -1144,7 +1155,7 @@ function speakNow(txt, rate){
   if(speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(txt);
   const v = pickVoice();
-  if(v){ u.voice = v; u.lang = v.lang; } else { u.lang = 'en-US'; }
+  if(v){ u.voice = v; u.lang = v.lang.replace('_', '-'); } else { u.lang = 'en-US'; }
   u.rate = Math.min(1.6, rate * (SET.rate || 1)); u.volume = SET.vol / 100;
   speechSynthesis.speak(u);
 }
@@ -1156,7 +1167,7 @@ function audioButtons(wd){
 }
 // Danh sách giọng có thể đến muộn, nên vẽ lại Cài đặt khi đã có giọng.
 if('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {
-  VOICES = null;
+  VOICES = null; VOICES_AT = 0;
   if(document.getElementById('settings') && document.getElementById('settings').classList.contains('open')) renderSettings();
 };
 let AC = null;
@@ -3319,10 +3330,11 @@ function renderSettings(){
         <input type="range" min="0" max="100" value="${SET.vol}" oninput="SET.vol=+this.value;saveSet()" onchange="speak('Hello')"></div>
       <div class="card"><span class="ci">🗣️</span><div class="ct">${esc(t('voice'))}<small>${esc(t('voice_desc'))}</small></div>
         <select onchange="SET.voice=this.value;saveSet();speak('Hello, nice to meet you.')" style="font:inherit;border:none;border-radius:12px;padding:8px 10px;background:var(--chip);color:var(--ink);max-width:200px">
-          <option value="">${esc(t('auto'))}</option>
-          ${englishVoices().map(v => `<option value="${esc(v.voiceURI)}" ${SET.voice === v.voiceURI ? 'selected' : ''}>${esc(voiceLabel(v))}</option>`).join('')}
+          <option value="">${esc(bi('Theo cài đặt iPad (khuyến nghị)', 'Follow iPad setting (recommended)'))}</option>
+          <option value="*best" ${SET.voice === '*best' ? 'selected' : ''}>${esc(bi('App tự chọn giọng tốt nhất', 'Best voice (chosen by app)'))}</option>
+          ${englishVoices(true).map(v => `<option value="${esc(v.voiceURI)}" ${SET.voice === v.voiceURI ? 'selected' : ''}>${esc(voiceLabel(v))}</option>`).join('')}
         </select></div>
-      <div class="card"><span class="ci">🐢</span><div class="ct">${esc(bi('Tốc độ đọc','Speaking speed'))}<small>${esc(bi('Đang dùng: ','Now using: ') + (pickVoice() ? voiceLabel(pickVoice()) : '—'))}</small></div>
+      <div class="card"><span class="ci">🐢</span><div class="ct">${esc(bi('Tốc độ đọc','Speaking speed'))}<small>${esc(bi('Đang dùng: ','Now using: ') + (pickVoice() ? voiceLabel(pickVoice()) : bi('giọng tiếng Anh trong Cài đặt iPad', 'the English voice set on the iPad')))}</small></div>
         <div class="seg">${[[0.8, bi('Chậm','Slow')], [1, bi('Vừa','Normal')], [1.15, bi('Nhanh','Fast')]].map(([r, l]) =>
           `<button class="${(SET.rate || 1) === r ? 'on' : ''}" onclick="SET.rate=${r};saveSet();renderSettings();speak('My sister likes reading books.')">${esc(l)}</button>`).join('')}</div></div>
       <details class="card" style="display:block"><summary style="cursor:pointer;font-weight:700">💡 ${esc(bi('Thêm giọng đọc hay hơn trên iPad','Get a nicer voice on iPad'))}</summary>
@@ -3330,12 +3342,14 @@ function renderSettings(){
 `Giọng đọc lấy từ iPad. Tải giọng chất lượng cao (miễn phí, dùng offline):
 1. Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Anh.
 2. Chọn Ava, Zoe, Evan hoặc Nathan (Mỹ), Serena hoặc Daniel (Anh) → tải bản "Cao cấp" (Premium) hoặc "Nâng cao" (Enhanced).
-3. Tắt hẳn app rồi mở lại → app tự dùng giọng tốt nhất (⭐⭐). Có thể chọn lại ở mục Giọng đọc phía trên.
+3. Chạm vào giọng vừa tải để đánh dấu ✓ (đó là giọng tiếng Anh của iPad).
+4. Tắt hẳn app rồi mở lại. Mục Giọng đọc để "Theo cài đặt iPad" → app đọc bằng đúng giọng đó. Hoặc chọn thẳng giọng ⭐⭐ trong danh sách.
 Lưu ý: giọng Siri không cho app web dùng.`,
 `Voices come from the iPad. Download a high-quality voice (free, works offline):
 1. Settings → Accessibility → Spoken Content → Voices → English.
 2. Pick Ava, Zoe, Evan or Nathan (US), Serena or Daniel (UK) → download the Premium or Enhanced version.
-3. Close the app fully and reopen → the best voice (⭐⭐) is used automatically. You can change it in Voice above.
+3. Tap the downloaded voice so it gets the ✓ (it becomes the iPad's English voice).
+4. Close the app fully and reopen. With Voice set to "Follow iPad setting" the app reads with that voice. Or pick a ⭐⭐ voice directly in the list.
 Note: Siri voices are not available to web apps.`))}</p></details>
       <div class="card"><span class="ci">🌙</span><div class="ct">${esc(t('dark'))}</div>
         <button class="switch ${SET.dark?'on':''}" onclick="SET.dark=!SET.dark;saveSet();applyTheme();this.classList.toggle('on',SET.dark)" aria-label="dark mode"></button></div>
@@ -4029,7 +4043,7 @@ async function downloadVerbTemplate(){
 
 
 // Phiên bản app: phải trùng với CACHE trong sw.js (mochi-vNN). Tăng cả hai mỗi lần sửa app.
-const APP_VERSION = 'v53', APP_DATE = '18/12/2026';
+const APP_VERSION = 'v54', APP_DATE = '19/12/2026';
 // Kiểm tra bản mới: hỏi sw.js trên mạng; nếu có bản mới thì xóa bộ nhớ đệm cũ và tải lại trang.
 async function checkUpdate(btn){
   if(!navigator.onLine){ toast(bi('Đang không có mạng, chưa kiểm tra được.', 'You are offline.')); return; }
