@@ -1126,7 +1126,7 @@ function voiceLabel(v){
   const n = v.name + ' ' + v.voiceURI, q = /premium|cao cấp/i.test(n) ? '⭐⭐ ' : /enhanced|nâng cao|neural|natural/i.test(n) ? '⭐ ' : '';
   return q + v.name.replace(/\s*\((Premium|Enhanced|Cao cấp|Nâng cao)\)/i, '') + ' · ' + v.lang.replace('_', '-');
 }
-// SET.voice: '' = theo giọng tiếng Anh đã chọn trong Cài đặt iPad (mặc định),
+// SET.voice: '' = tự động (mặc định),
 // '*best' = app tự chọn giọng tốt nhất, còn lại = voiceURI của giọng cụ thể.
 function pickVoice(){
   const list = englishVoices();
@@ -1135,9 +1135,9 @@ function pickVoice(){
     const v = list.find(x => x.voiceURI === SET.voice) || englishVoices(true).find(x => x.voiceURI === SET.voice);
     if(v) return v;
   }
-  // Theo iPad: giọng tiếng Anh được đánh dấu mặc định (nếu có); nếu không thì để trống,
-  // speakNow chỉ đặt lang = en-US và iPad tự dùng giọng tiếng Anh trong Nội dung được đọc.
-  return list.find(x => x.default) || null;
+  // Tự động: Safari iOS đánh dấu mọi giọng là default và bỏ qua giọng chọn trong Nội dung được đọc
+  // (giọng tải thêm không có trong getVoices), nên dùng giọng tốt nhất trong danh sách.
+  return list[0] || null;
 }
 let SPEAK_OK = false, SPEAK_T = 0;
 // iPad chỉ cho đọc khi người dùng chạm: lần chạm đầu tiên "mở khoá" giọng đọc bằng một câu rỗng.
@@ -3330,27 +3330,20 @@ function renderSettings(){
         <input type="range" min="0" max="100" value="${SET.vol}" oninput="SET.vol=+this.value;saveSet()" onchange="speak('Hello')"></div>
       <div class="card"><span class="ci">🗣️</span><div class="ct">${esc(t('voice'))}<small>${esc(t('voice_desc'))}</small></div>
         <select onchange="SET.voice=this.value;saveSet();speak('Hello, nice to meet you.')" style="font:inherit;border:none;border-radius:12px;padding:8px 10px;background:var(--chip);color:var(--ink);max-width:200px">
-          <option value="">${esc(bi('Theo cài đặt iPad (khuyến nghị)', 'Follow iPad setting (recommended)'))}</option>
-          <option value="*best" ${SET.voice === '*best' ? 'selected' : ''}>${esc(bi('App tự chọn giọng tốt nhất', 'Best voice (chosen by app)'))}</option>
+          <option value="">${esc(bi('Tự động (khuyến nghị)', 'Automatic (recommended)'))}</option>
           ${englishVoices(true).map(v => `<option value="${esc(v.voiceURI)}" ${SET.voice === v.voiceURI ? 'selected' : ''}>${esc(voiceLabel(v))}</option>`).join('')}
         </select></div>
-      <div class="card"><span class="ci">🐢</span><div class="ct">${esc(bi('Tốc độ đọc','Speaking speed'))}<small>${esc(bi('Đang dùng: ','Now using: ') + (pickVoice() ? voiceLabel(pickVoice()) : bi('giọng tiếng Anh trong Cài đặt iPad', 'the English voice set on the iPad')))}</small></div>
+      <div class="card"><span class="ci">🐢</span><div class="ct">${esc(bi('Tốc độ đọc','Speaking speed'))}<small>${esc(bi('Đang dùng: ','Now using: ') + (pickVoice() ? voiceLabel(pickVoice()) : bi('giọng tiếng Anh mặc định', 'default English voice')))}</small></div>
         <div class="seg">${[[0.8, bi('Chậm','Slow')], [1, bi('Vừa','Normal')], [1.15, bi('Nhanh','Fast')]].map(([r, l]) =>
           `<button class="${(SET.rate || 1) === r ? 'on' : ''}" onclick="SET.rate=${r};saveSet();renderSettings();speak('My sister likes reading books.')">${esc(l)}</button>`).join('')}</div></div>
-      <details class="card" style="display:block"><summary style="cursor:pointer;font-weight:700">💡 ${esc(bi('Thêm giọng đọc hay hơn trên iPad','Get a nicer voice on iPad'))}</summary>
+      <details class="card" style="display:block"><summary style="cursor:pointer;font-weight:700">💡 ${esc(bi('Vì sao không dùng được giọng Ava Cao cấp?','Why can’t I use the Ava Premium voice?'))}</summary>
         <p class="tag" style="line-height:1.6;margin:10px 0 0;white-space:pre-line">${esc(bi(
-`Giọng đọc lấy từ iPad. Tải giọng chất lượng cao (miễn phí, dùng offline):
-1. Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Anh.
-2. Chọn Ava, Zoe, Evan hoặc Nathan (Mỹ), Serena hoặc Daniel (Anh) → tải bản "Cao cấp" (Premium) hoặc "Nâng cao" (Enhanced).
-3. Chạm vào giọng vừa tải để đánh dấu ✓ (đó là giọng tiếng Anh của iPad).
-4. Tắt hẳn app rồi mở lại. Mục Giọng đọc để "Theo cài đặt iPad" → app đọc bằng đúng giọng đó. Hoặc chọn thẳng giọng ⭐⭐ trong danh sách.
-Lưu ý: giọng Siri không cho app web dùng.`,
-`Voices come from the iPad. Download a high-quality voice (free, works offline):
-1. Settings → Accessibility → Spoken Content → Voices → English.
-2. Pick Ava, Zoe, Evan or Nathan (US), Serena or Daniel (UK) → download the Premium or Enhanced version.
-3. Tap the downloaded voice so it gets the ✓ (it becomes the iPad's English voice).
-4. Close the app fully and reopen. With Voice set to "Follow iPad setting" the app reads with that voice. Or pick a ⭐⭐ voice directly in the list.
-Note: Siri voices are not available to web apps.`))}</p></details>
+`Giọng đọc lấy từ iPad, nhưng Safari chỉ cho app web dùng các giọng có sẵn của iPad (như Samantha).
+Giọng tải thêm (Ava, Zoe… bản Cao cấp/Nâng cao) và giọng Siri không dùng được trong app web, kể cả khi đã chọn trong Cài đặt → Trợ năng → Nội dung được đọc. Đây là giới hạn của Apple.
+Nếu danh sách Giọng đọc ở trên có giọng ⭐ hoặc ⭐⭐ thì chọn giọng đó.`,
+`Voices come from the iPad, but Safari only lets web apps use the iPad's built-in voices (such as Samantha).
+Downloaded voices (Ava, Zoe… Premium/Enhanced) and Siri voices are not available to web apps, even when chosen in Settings → Accessibility → Spoken Content. This is an Apple limit.
+If the Voice list above shows a ⭐ or ⭐⭐ voice, pick it.`))}</p></details>
       <div class="card"><span class="ci">🌙</span><div class="ct">${esc(t('dark'))}</div>
         <button class="switch ${SET.dark?'on':''}" onclick="SET.dark=!SET.dark;saveSet();applyTheme();this.classList.toggle('on',SET.dark)" aria-label="dark mode"></button></div>
       <div class="card"><span class="ci">🌐</span><div class="ct">${esc(bi('Chạm vào từ: tự động tra thêm trên mạng (đủ từ loại)', 'Tap a word: auto look up online (all parts of speech)'))}</div>
@@ -4043,7 +4036,7 @@ async function downloadVerbTemplate(){
 
 
 // Phiên bản app: phải trùng với CACHE trong sw.js (mochi-vNN). Tăng cả hai mỗi lần sửa app.
-const APP_VERSION = 'v54', APP_DATE = '19/12/2026';
+const APP_VERSION = 'v55', APP_DATE = '19/12/2026';
 // Kiểm tra bản mới: hỏi sw.js trên mạng; nếu có bản mới thì xóa bộ nhớ đệm cũ và tải lại trang.
 async function checkUpdate(btn){
   if(!navigator.onLine){ toast(bi('Đang không có mạng, chưa kiểm tra được.', 'You are offline.')); return; }
