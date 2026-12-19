@@ -1139,19 +1139,71 @@ function pickVoice(){
   // (giọng tải thêm không có trong getVoices), nên dùng giọng tốt nhất trong danh sách.
   return list[0] || null;
 }
+/* ---------- Giọng đọc tự nhiên thu sẵn ----------
+   Safari trên iPad không cho app web dùng giọng tải thêm (Ava Cao cấp…), nên từ và câu ví dụ có sẵn được thu trước
+   bằng giọng AI tự nhiên (tools/make_voice.py) thành voice/<khoá>.mp3. Câu không có file → giọng của iPad. */
+const VOICE_SPEED = 0.9;   // tốc độ lúc thu
+let VKEYS = null;
+fetch('voice/keys.json').then(r => r.ok ? r.json() : []).then(a => { VKEYS = new Set(a); }).catch(() => { VKEYS = new Set(); });
+function voiceNorm(t){ return String(t).replace(/\s+/g, ' ').trim(); }
+function voiceKey(str){   // cyrb53, giống tools/make_voice.py
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for(let i = 0, ch; i < str.length; i++){ ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+function voiceUrl(txt){
+  if(SET.natural === false || !VKEYS) return null;
+  const k = voiceKey(voiceNorm(txt));
+  return VKEYS.has(k) ? 'voice/' + k + '.mp3' : null;
+}
+// Một trình phát dùng chung, được "mở khoá" ở lần chạm đầu (iPad chỉ cho phát tiếng khi người dùng chạm).
+const VAUD = new Audio(); VAUD.preload = 'auto';
+const SILENT = 'data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NYwAAAAAAAAAAAAEluZm8AAAAPAAAABAAAAUQAqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+P/////////////////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQDoAAAAAAAAAFEPMBI9gAAAAAAAAAAAAAA//MYxAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVV//MYxBcAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//MYxC4AAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//MYxEUAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
+function stopVoice(){
+  VTOK++;
+  try{ VAUD.pause(); }catch(e){}
+  if('speechSynthesis' in window && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
+}
+// Lấy file qua fetch (đi qua bộ nhớ đệm offline của sw.js) rồi phát từ blob: Safari trên iPad
+// không phát được tiếng do service worker trả về theo kiểu yêu cầu từng đoạn (Range).
+let VTOK = 0, VBLOB = '';
+async function playVoice(url, txt, rate){
+  const tok = ++VTOK;
+  let src;
+  try{ const r = await fetch(url); if(!r.ok) throw 0; src = URL.createObjectURL(await r.blob()); }
+  catch(e){ if(tok === VTOK) ttsNow(txt, rate); return; }   // thiếu file / mất mạng → giọng iPad
+  if(tok !== VTOK){ URL.revokeObjectURL(src); return; }
+  if(VBLOB) URL.revokeObjectURL(VBLOB); VBLOB = src;
+  VAUD.onerror = () => { VAUD.onerror = null; ttsNow(txt, rate); };
+  VAUD.src = src;
+  VAUD.playbackRate = Math.max(0.5, Math.min(2, rate * (SET.rate || 1) / VOICE_SPEED));
+  VAUD.preservesPitch = VAUD.webkitPreservesPitch = true;
+  VAUD.volume = SET.vol / 100;
+  const p = VAUD.play(); if(p) p.catch(err => { if(err && err.name !== 'AbortError'){ VAUD.onerror = null; ttsNow(txt, rate); } });
+}
 let SPEAK_OK = false, SPEAK_T = 0;
 // iPad chỉ cho đọc khi người dùng chạm: lần chạm đầu tiên "mở khoá" giọng đọc bằng một câu rỗng.
 function unlockSpeech(){
-  if(SPEAK_OK || !('speechSynthesis' in window)) return;
+  if(SPEAK_OK) return;
   SPEAK_OK = true;
+  try{ VAUD.src = SILENT; const p = VAUD.play(); if(p) p.catch(() => {}); }catch(e){}
+  if(!('speechSynthesis' in window)) return;
   try{ const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }catch(e){}
 }
 function speak(txt, rate = 0.9){
-  if(!('speechSynthesis' in window) || !SET.vol) return;
+  if(!SET.vol || !txt) return;
   // Đọc sau khi màn hình đã vẽ xong để nút bấm phản hồi tức thì.
   cancelAnimationFrame(SPEAK_T); SPEAK_T = requestAnimationFrame(() => setTimeout(() => speakNow(txt, rate), 0));
 }
 function speakNow(txt, rate){
+  stopVoice();
+  const url = voiceUrl(txt);
+  if(url) playVoice(url, txt, rate); else ttsNow(txt, rate);
+}
+function ttsNow(txt, rate){
+  if(!('speechSynthesis' in window)) return;
   if(speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(txt);
   const v = pickVoice();
@@ -2121,6 +2173,30 @@ async function wpWebSave(gis){
   if(!Q && S.tab === 'lookup' && document.getElementById('lres')) renderRes();
 }
 let AUD = null;
+// Tải hết file giọng đọc vào bộ nhớ đệm (cache 'mochi-voice', giữ qua các lần cập nhật app).
+let VDL = false;
+async function downloadVoices(btn){
+  if(VDL) return; VDL = true;
+  const el = () => document.getElementById('vdl');
+  try{
+    const keys = VKEYS ? [...VKEYS] : await (await fetch('voice/keys.json')).json();
+    const c = await caches.open('mochi-voice');
+    const have = new Set((await c.keys()).map(r => new URL(r.url).pathname.split('/').pop()));
+    const todo = keys.filter(k => !have.has(k + '.mp3'));
+    let done = keys.length - todo.length, fail = 0;
+    const next = async () => {
+      while(todo.length){
+        const k = todo.pop();
+        try{ const r = await fetch('voice/' + k + '.mp3', {cache: 'no-store'}); if(r.ok) await c.put('voice/' + k + '.mp3', r); else fail++; }catch(e){ fail++; }
+        done++;
+        if(done % 50 === 0 && el()) el().textContent = bi(`Đang tải ${Math.round(done * 100 / keys.length)}% (${done}/${keys.length})…`, `Downloading ${Math.round(done * 100 / keys.length)}% (${done}/${keys.length})…`);
+      }
+    };
+    await Promise.all(Array.from({length: 6}, next));
+    if(el()) el().textContent = fail ? bi(`Còn ${fail} file chưa tải được, bấm lại để tải tiếp.`, `${fail} files failed, tap again to retry.`) : bi('Đã tải xong, học không cần mạng được rồi ✓', 'Done, works offline now ✓');
+  }catch(e){ if(el()) el().textContent = bi('Không tải được, kiểm tra mạng rồi bấm lại.', 'Download failed, check the connection and tap again.'); }
+  VDL = false;
+}
 function playUrl(src){
   try{ if(AUD) AUD.pause(); AUD = new Audio(src); AUD.volume = (SET.vol ?? 80) / 100; AUD.play().catch(() => toast(bi('Không phát được âm thanh.', 'Could not play the audio.'))); }catch(e){}
 }
@@ -3328,7 +3404,10 @@ function renderSettings(){
         </div></div>
       <div class="card"><span class="ci">🔊</span><div class="ct">${esc(t('volume'))}<small>${esc(t('vol_desc'))}</small></div>
         <input type="range" min="0" max="100" value="${SET.vol}" oninput="SET.vol=+this.value;saveSet()" onchange="speak('Hello')"></div>
-      <div class="card"><span class="ci">🗣️</span><div class="ct">${esc(t('voice'))}<small>${esc(t('voice_desc'))}</small></div>
+      <div class="card"><span class="ci">🎙️</span><div class="ct">${esc(bi('Giọng đọc tự nhiên (thu sẵn)', 'Natural voice (pre-recorded)'))}<small>${esc(bi('Từ và câu ví dụ có sẵn đọc bằng giọng tự nhiên. Tắt để dùng giọng của iPad.', 'Built-in words and examples use a natural voice. Turn off to use the iPad voice.'))}</small></div>
+        <button class="switch ${SET.natural!==false?'on':''}" onclick="SET.natural=SET.natural===false;saveSet();this.classList.toggle('on',SET.natural!==false);speak('My sister likes reading books.')" aria-label="natural voice"></button></div>
+      ${SET.natural!==false ? `<button class="card click" onclick="downloadVoices(this)"><span class="ci">📥</span><div class="ct">${esc(bi('Tải giọng đọc để học không cần mạng', 'Download voices for offline use'))}<small id="vdl">${esc(bi('Khoảng 100 MB, tải một lần. Nếu không tải, mỗi câu được lưu lại sau lần nghe đầu tiên.', 'About 100 MB, once. Otherwise each clip is saved after it is first played.'))}</small></div></button>` : ''}
+      <div class="card"><span class="ci">🗣️</span><div class="ct">${esc(bi('Giọng của iPad (dự phòng)', 'iPad voice (fallback)'))}<small>${esc(t('voice_desc'))}</small></div>
         <select onchange="SET.voice=this.value;saveSet();speak('Hello, nice to meet you.')" style="font:inherit;border:none;border-radius:12px;padding:8px 10px;background:var(--chip);color:var(--ink);max-width:200px">
           <option value="">${esc(bi('Tự động (khuyến nghị)', 'Automatic (recommended)'))}</option>
           ${englishVoices(true).map(v => `<option value="${esc(v.voiceURI)}" ${SET.voice === v.voiceURI ? 'selected' : ''}>${esc(voiceLabel(v))}</option>`).join('')}
@@ -4036,7 +4115,7 @@ async function downloadVerbTemplate(){
 
 
 // Phiên bản app: phải trùng với CACHE trong sw.js (mochi-vNN). Tăng cả hai mỗi lần sửa app.
-const APP_VERSION = 'v55', APP_DATE = '19/12/2026';
+const APP_VERSION = 'v56', APP_DATE = '19/12/2026';
 // Kiểm tra bản mới: hỏi sw.js trên mạng; nếu có bản mới thì xóa bộ nhớ đệm cũ và tải lại trang.
 async function checkUpdate(btn){
   if(!navigator.onLine){ toast(bi('Đang không có mạng, chưa kiểm tra được.', 'You are offline.')); return; }
