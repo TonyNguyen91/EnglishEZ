@@ -712,6 +712,13 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 .exact .btn{margin:0}
 @media (max-width:440px){.seg2 button{font-size:14px;padding:10px 3px}}
 @media (max-width:620px){.expass{text-align:left}.exopts.c4,.exopts.c4:not(:has(.exn)){grid-template-columns:repeat(2,1fr)}.exn{grid-column:1/-1;padding:0}.exopts.c2{grid-template-columns:1fr}.paper{padding:16px 12px 8px}}
+#nightlock{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#141b3d,#2b2160);color:#fff}
+#nightlock.open{display:flex}
+#nightlock .box{max-width:400px;width:100%;text-align:center}
+#nightlock .moon{font-size:76px;line-height:1;margin-bottom:10px}
+#nightlock h2{color:#fff;margin:0 0 8px;font-size:26px}
+#nightlock p{color:#d8dcff;font-size:17px;line-height:1.5;margin:0 0 16px}
+#nightlock .perr{color:#ff9a9a}
 </style>
 </head>
 <body>
@@ -720,6 +727,14 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 <div id="settings"></div>
 <div id="modal"><div class="box"><p id="mtext"></p><div id="mbtns"></div></div></div>
 <div id="toast"></div>
+<div id="nightlock" role="dialog" aria-modal="true" aria-labelledby="nl-h"><div class="box">
+  <div class="moon">🌙</div>
+  <h2 id="nl-h"></h2>
+  <p id="nl-p"></p>
+  <input id="nl-pin" class="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
+  <div class="perr" id="nl-err" role="alert"></div>
+  <button class="btn" id="nl-ok"></button>
+</div></div>
 <div id="sheet" onclick="if(event.target===this)closeSheet()"><div class="sh" id="shbody"></div></div>
 <div id="ride" aria-live="assertive"></div>
 <div id="wpop" onclick="if(event.target===this)closeWP()"><div class="wp" id="wpbody" role="dialog" aria-modal="true"></div></div>
@@ -4155,7 +4170,7 @@ async function downloadVerbTemplate(){
 
 
 // Phiên bản app: phải trùng với CACHE trong sw.js (mochi-vNN). Tăng cả hai mỗi lần sửa app.
-const APP_VERSION = 'v58', APP_DATE = '19/12/2026';
+const APP_VERSION = 'v59', APP_DATE = '20/12/2026';
 // Kiểm tra bản mới: hỏi sw.js trên mạng; nếu có bản mới thì xóa bộ nhớ đệm cũ và tải lại trang.
 async function checkUpdate(btn){
   if(!navigator.onLine){ toast(bi('Đang không có mạng, chưa kiểm tra được.', 'You are offline.')); return; }
@@ -4183,6 +4198,44 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') r.update().catch(() => {}); });
   }).catch(() => {});
 }
+// Giờ đi ngủ (Tung 2026-12-20): từ 22:00 đến 6:00 sáng app bị khóa; nhập mật khẩu 191291 để mở cho hết đêm đó.
+const NIGHT_FROM = 22, NIGHT_TO = 6, NIGHT_PIN = '191291', NIGHT_KEY = 'mochi-night-ok';
+function nightId(d = new Date()){
+  const h = d.getHours();
+  if(h >= NIGHT_FROM || h < NIGHT_TO){ const x = new Date(d); if(h < NIGHT_TO) x.setDate(x.getDate() - 1); return x.getFullYear() + '-' + (x.getMonth() + 1) + '-' + x.getDate(); }
+  return null;   // ban ngày
+}
+function nightCheck(){
+  const id = nightId(), el = document.getElementById('nightlock');
+  let ok = null; try{ ok = localStorage.getItem(NIGHT_KEY); }catch(e){}
+  const lock = !!id && ok !== id;
+  if(lock && !el.classList.contains('open')){
+    document.getElementById('nl-h').textContent = bi('Đến giờ đi ngủ rồi!', 'Time for bed!');
+    document.getElementById('nl-p').textContent = bi('Sau 10 giờ tối app tạm khóa để bé nghỉ ngơi. Mai mình học tiếp nhé! Bố mẹ nhập mật khẩu để mở.', 'The app is locked after 10 pm so you can rest. See you tomorrow! Parents: enter the password to unlock.');
+    document.getElementById('nl-ok').textContent = bi('Mở khóa', 'Unlock');
+    const pin = document.getElementById('nl-pin'); pin.placeholder = bi('Mật khẩu', 'Password'); pin.value = '';
+    document.getElementById('nl-err').textContent = '';
+    if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    if(typeof speechSynthesis !== 'undefined') try{ speechSynthesis.cancel(); }catch(e){}
+    el.classList.add('open');
+  } else if(!lock && el.classList.contains('open')) el.classList.remove('open');
+}
+function nightUnlock(){
+  const pin = document.getElementById('nl-pin'), err = document.getElementById('nl-err');
+  if(pin.value === NIGHT_PIN){
+    try{ localStorage.setItem(NIGHT_KEY, nightId() || ''); }catch(e){}
+    document.getElementById('nightlock').classList.remove('open');
+    toast(bi('🌙 Đã mở khóa cho tối nay.', '🌙 Unlocked for tonight.'));
+  } else {
+    err.textContent = bi('Sai mật khẩu.', 'Wrong password.');
+    pin.value = ''; pin.classList.remove('bad'); void pin.offsetWidth; pin.classList.add('bad'); pin.focus();
+  }
+}
+document.getElementById('nl-ok').onclick = nightUnlock;
+document.getElementById('nl-pin').onkeydown = e => { if(e.key === 'Enter') nightUnlock(); };
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') nightCheck(); });
+setInterval(nightCheck, 30000);
+nightCheck();
 applyTheme();
 loadBackground();
 document.documentElement.lang = SET.lang;
