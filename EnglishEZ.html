@@ -678,14 +678,22 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 #fg .fghill.h1{left:-12%;width:70%;height:34%;background:#8fd46a}
 #fg .fghill.h2{right:-14%;width:75%;height:28%;background:#7cc75a}
 #fg .fggrd{position:absolute;left:0;right:0;bottom:0;height:12%;background:linear-gradient(#69c043 0 22%,#9b6a3c 22%)}
-#fg .fgq{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:min(640px,94%);background:#fff;color:#21324a;border-radius:20px;border:3px solid #b5ec7c;box-shadow:0 6px 0 #7ccf3f;padding:10px 14px 14px;text-align:center;z-index:3}
+#fg .fgq{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:min(640px,94%);background:#fff;color:#21324a;border-radius:20px;border:3px solid #b5ec7c;box-shadow:0 6px 0 #7ccf3f;padding:10px 14px 14px;text-align:center;z-index:6}
 #fg .fgq .lb{font-size:12px;font-weight:800;color:#3e8e1f;letter-spacing:.5px;text-transform:uppercase}
 #fg .fgq .vi{font-size:22px;font-weight:800;margin:2px 0 8px;display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.25}
 #fg .fgq .vi img{width:40px;height:40px;object-fit:cover;border-radius:10px}
 #fg .fgq .vi .ic{font-size:28px}
 #fg .bxs{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
 #fg .bx{width:36px;height:42px;border-radius:10px;border:2px dashed #c9d6e2;background:#f6f9fc;font-size:22px;font-weight:800;line-height:38px;text-align:center;text-transform:lowercase;color:#2a7a12}
-#fg .bx.cur{border:3px solid #ffb800;background:#fffbe8}
+#fg .bxs{padding-top:14px}
+#fg .bx{position:relative}
+#fg .bx.cur,#fg .bx.peek.cur{border:4px solid #ff7a00;background:#fff3b0;transform:scale(1.18);margin:0 5px;z-index:1;box-shadow:0 0 0 4px rgba(255,122,0,.28);animation:fgcur 1s ease-in-out infinite}
+#fg .bx.cur::before{content:"▼";position:absolute;left:50%;top:-21px;transform:translateX(-50%);font-size:13px;line-height:1;color:#ff7a00}
+#fg .bx.cur::after{content:"";position:absolute;left:22%;right:22%;bottom:4px;height:4px;border-radius:2px;background:#ff7a00;animation:fgcaret 1s steps(1) infinite}
+#fg .bx.peek.cur::after{display:none}
+#fg .bx.cur.bad{border-color:#ff3b3b;background:#ffd6d6;animation:fgshake .3s}
+@keyframes fgcur{50%{box-shadow:0 0 0 8px rgba(255,122,0,.12)}}
+@keyframes fgcaret{50%{opacity:0}}
 #fg .bx.ok{border-style:solid;border-color:#7ed957;background:#effbe6}
 #fg .bx.hint{border-style:solid;border-color:#ffcf4a;color:#c77d00;background:#fff6d6}
 #fg .bx.fix{border-color:transparent;background:transparent;color:#555}
@@ -703,8 +711,8 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 @keyframes fgwalk{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7px) rotate(3deg)}}
 #fg .fgmon.hit .fgmb{animation:fghit .45s ease-out}
 @keyframes fghit{0%{transform:scale(1);filter:brightness(1)}30%{transform:scale(1.15,.85) rotate(8deg);filter:brightness(1.8)}100%{transform:scale(1);filter:brightness(1)}}
-#fg .fgmon.bite .fgmb{animation:fgbite .5s ease-out}
-@keyframes fgbite{40%{transform:translateX(-18px) scale(1.12)}}
+#fg .fgmon.bite .fgmb{animation:fgbite .8s ease-out}
+@keyframes fgbite{0%{transform:none}25%{transform:translateX(-34px) scale(1.25,1.1) rotate(-10deg)}45%{transform:translateX(-24px) scale(1.1) rotate(4deg)}60%{transform:translateX(-30px) scale(1.2) rotate(-6deg)}100%{transform:none}}
 #fg .fgme .arm{transform-box:fill-box;transform-origin:15% 15%;transition:transform .15s}
 #fg .fgme.throw .arm{transform:rotate(-120deg)}
 #fg .fgme.ouch{animation:fgshake .4s 2}
@@ -726,12 +734,53 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 #fg .kr{display:flex;gap:6px;justify-content:center;width:100%;max-width:820px}
 #fg .k{flex:1;max-width:74px;height:54px;border-radius:12px;background:#f4f7fb;color:#1b2a40;font-size:24px;font-weight:800;line-height:54px;text-align:center;text-transform:lowercase;box-shadow:0 4px 0 #9aa8bb;cursor:pointer}
 #fg .k.down{transform:translateY(3px);box-shadow:0 1px 0 #9aa8bb;background:#dff3ff}
-#fg .k.wide{flex:none;max-width:none;width:auto;padding:0 18px;font-size:17px;text-transform:none}
-#fg .k.hintk{background:#fff2c2;box-shadow:0 4px 0 #e0b23a}
-#fg .k.skipk{background:#ffe1e1;box-shadow:0 4px 0 #e09a9a}
 #fg.off .fgkb{opacity:.45;pointer-events:none}
 @media (max-height:700px){#fg .k{height:44px;line-height:44px;font-size:20px}#fg .fgq .vi{font-size:19px}#fg .bx{width:30px;height:36px;line-height:32px;font-size:19px}#fg .fgsun{width:60px;height:60px}}
 @media (max-width:600px){#fg .k{font-size:19px;border-radius:9px}#fg .kr{gap:4px}#fg .fgtt small{display:none}}
+#fg .fgms{transform-origin:50% 100%;will-change:transform}
+#fg .fgf,#fg .fgfield{--dg:0}
+#fg .fgfield[data-lv="1"] .fgmb{animation-duration:.33s}
+#fg .fgfield[data-lv="2"] .fgmb{animation-duration:.22s}
+#fg .mm2{display:none}
+#fg .fgfield[data-lv="2"] .mm1,#fg .fgmon.bite .mm1{display:none}
+#fg .fgfield[data-lv="2"] .mm2,#fg .fgmon.bite .mm2{display:inline}
+#fg .fgfield[data-lv="2"] .mpup{animation:fgroll .5s ease-in-out infinite alternate}
+@keyframes fgroll{to{transform:translate(-3px,2px)}}
+#fg .fgdanger{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 52%,rgba(255,30,30,.6));opacity:var(--dg)}
+#fg .fgfield[data-lv="2"] .fgdanger{animation:fgpulse .5s ease-in-out infinite alternate}
+@keyframes fgpulse{to{opacity:calc(var(--dg) * .45)}}
+#fg .fgflash{position:absolute;inset:0;z-index:5;pointer-events:none;background:rgba(255,40,40,.55);opacity:0}
+#fg .fgflash.on{animation:fgflash .7s ease-out}
+@keyframes fgflash{0%{opacity:1}100%{opacity:0}}
+#fg .fgfield.quake{animation:fgquake .55s}
+@keyframes fgquake{10%,50%,90%{transform:translate(-8px,4px)}30%,70%{transform:translate(8px,-4px)}100%{transform:none}}
+#fg .dust{position:absolute;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:rgba(150,110,70,.55);pointer-events:none;z-index:1;animation:fgdust .7s ease-out forwards}
+@keyframes fgdust{from{transform:scale(.4);opacity:.9}to{transform:translate(30px,-16px) scale(1.8);opacity:0}}
+#fg .splat{position:absolute;z-index:4;font-size:54px;line-height:1;pointer-events:none;transform:translate(-50%,-50%);animation:fgsplat .5s ease-out forwards}
+@keyframes fgsplat{from{transform:translate(-50%,-50%) scale(.3);opacity:1}to{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
+#fg .hearts .broke{display:inline-block;animation:fgbroke 1.2s ease-in forwards}
+@keyframes fgbroke{0%{transform:scale(1.6)}30%{transform:scale(1.2) rotate(-15deg)}100%{transform:translateY(16px) rotate(20deg);opacity:.2}}
+#fg .bx.peek{color:#c9a46a;border-style:solid;border-color:#ffd98a;background:#fffaf0;animation:fgpeek .4s ease-out}
+@keyframes fgpeek{from{transform:scale(1.3);background:#fff0b3}}
+#fg .fgme .face{display:none}
+#fg .fgme[data-m="happy"] .f-happy,#fg .fgme[data-m="worry"] .f-worry,#fg .fgme[data-m="scared"] .f-scared,#fg .fgme[data-m="hurt"] .f-hurt,#fg .fgme[data-m="cheer"] .f-cheer{display:inline}
+#fg .fgme svg{transform-origin:50% 100%;transition:transform .25s}
+#fg .fgme[data-m="worry"] svg{transform:translateX(-3px)}
+#fg .fgme[data-m="scared"] svg{animation:fgtremble .12s linear infinite}
+@keyframes fgtremble{0%{transform:translateX(-6px)}50%{transform:translateX(-3px)}100%{transform:translateX(-6px)}}
+#fg .fgme[data-m="hurt"] svg{transform:translateX(-10px) rotate(-14deg)}
+#fg .fgme[data-m="cheer"] svg{animation:fgjump .45s ease-out 2}
+@keyframes fgjump{50%{transform:translateY(-22px)}}
+#fg .fgme[data-m="cheer"] .arml{transform:rotate(150deg)}
+#fg .fgme .arml{transform-box:fill-box;transform-origin:50% 10%;transition:transform .2s}
+#fg .fgme .sweat{animation:fgsweat .9s ease-in infinite}
+@keyframes fgsweat{from{transform:translateY(-4px);opacity:1}to{transform:translateY(14px);opacity:0}}
+#fg .fgme .stars{transform-box:fill-box;transform-origin:50% 50%;animation:fgspin 1s linear infinite}
+@keyframes fgspin{to{transform:rotate(360deg)}}
+#fg .fgme .alarm{position:absolute;left:50%;top:-34px;font-size:30px;display:none;transform:translateX(-50%);animation:fgalarm .4s ease-in-out infinite alternate}
+#fg .fgme[data-m="scared"] .alarm{display:block}
+@keyframes fgalarm{to{transform:translateX(-50%) translateY(-6px) scale(1.15)}}
+
 /* ---------- Trò chơi Đào vàng ---------- */
 .fgcard.gmcard{border-color:#e0a82e;background:linear-gradient(120deg,#fff3c4,#f3e2c8);box-shadow:0 6px 0 #c98a12}
 .fgcard.gmcard .fgt b{color:#9a5a00}
@@ -3508,13 +3557,16 @@ function endRide(){
 /* ================= TRÒ CHƠI NÉM HOA QUẢ =================
    Ôn lại từ đã học (có trong Sổ tay): hiện nghĩa tiếng Việt, bé gõ từ tiếng Anh bằng bàn phím trên màn hình
    (hoặc bàn phím rời). Gõ đúng hết từ → nhân vật ném hoa quả đẩy lùi quái vật. Gõ sai một chữ → quái vật tiến thêm.
-   Quái vật chạm tới nhân vật → mất 1 tim, hết tim là thua.
-   Mỗi từ chơi xong đều tính là đã ôn: quên (bỏ qua / quái vật chạm / sai nhiều) → về cấp 1, nhớ và đến hạn → lên 1 cấp.
+   Không có nút gợi ý: quái vật càng tiến gần, các chữ cái càng hiện mờ dần trong ô (vẫn phải tự gõ),
+   sát người thì chỉ còn giấu 1 chữ. Không nhớ → quái vật chạm người → mất 1 tim, hết tim là thua.
+   Nhân vật đổi nét mặt theo khoảng cách (vui → lo → sợ → đau khi bị chạm, reo khi ném trúng).
+   Mỗi từ chơi xong đều tính là đã ôn: quên (quái vật chạm / sai nhiều / phải nhìn nhiều chữ hiện mờ) → về cấp 1,
+   nhớ và đến hạn → lên 1 cấp.
    Chỉ FRUIT_QUEST (20) từ đầu tiên mỗi ngày được cộng vào nhiệm vụ "ôn 40 từ vựng"; chơi tiếp vẫn tính là đã ôn.
    Không cộng vào giới hạn 100 từ/ngày của phần Ôn tập, để trò chơi không làm khoá phần ôn chính.
    DAY[ngày]: fgame = số từ đã ôn bằng trò chơi, fquest = số từ đã cộng vào nhiệm vụ (≤ 20).
    localStorage "mochi-vi-fruit": { best, mute } */
-const FKEY = 'mochi-vi-fruit', FRUIT_QUEST = 20, FG_HEARTS = 3;
+const FKEY = 'mochi-vi-fruit', FRUIT_QUEST = 20, FG_HEARTS = 3, FG_START = .88;
 const FRUITS = ['🍎','🍊','🍌','🍉','🍓','🍇','🍐','🍑','🥭','🍍','🍒','🥝'];
 let FG = null, FGS = fixObj(load(FKEY, {}));
 function saveFGS(){ store(FKEY, FGS); }
@@ -3535,23 +3587,47 @@ function fruitCard(){
     <span class="fgp">${esc(bi('Chơi', 'Play'))} ›</span></button>`;
 }
 
-// Nhân vật và quái vật tự vẽ (SVG).
+// Nhân vật (5 nét mặt: vui, lo, sợ, đau, reo) và quái vật tự vẽ (SVG).
 const FG_KID = `<svg viewBox="0 0 120 160" aria-hidden="true">
   <ellipse cx="60" cy="156" rx="34" ry="5" fill="rgba(0,0,0,.18)"/>
+  <g class="kbody">
   <rect x="40" y="118" width="14" height="34" rx="6" fill="#2f4a8a"/><rect x="66" y="118" width="14" height="34" rx="6" fill="#2f4a8a"/>
   <ellipse cx="46" cy="153" rx="11" ry="6" fill="#ff5a5f"/><ellipse cx="74" cy="153" rx="11" ry="6" fill="#ff5a5f"/>
   <path d="M30 88c0-12 12-20 30-20s30 8 30 20v34c0 4-3 6-6 6H36c-3 0-6-2-6-6z" fill="#2fb7a4"/>
   <path d="M48 70l12 14 12-14" fill="#fff"/><circle cx="60" cy="100" r="7" fill="#ffd84a"/><path d="M57 100l2 2 4-4" stroke="#2fb7a4" stroke-width="2" fill="none"/>
-  <rect x="22" y="80" width="12" height="34" rx="6" fill="#2fb7a4"/><circle cx="28" cy="116" r="7" fill="#ffd2a6"/>
+  <g class="arml"><rect x="22" y="80" width="12" height="34" rx="6" fill="#2fb7a4"/><circle cx="28" cy="116" r="7" fill="#ffd2a6"/></g>
   <g class="arm"><rect x="86" y="80" width="12" height="32" rx="6" fill="#2fb7a4"/><circle cx="92" cy="114" r="7" fill="#ffd2a6"/><circle cx="96" cy="122" r="9" fill="#ff4d4f"/><path d="M96 113q2-5 6-6" stroke="#2e7d32" stroke-width="2.5" fill="none"/></g>
+  <g class="khead">
   <circle cx="60" cy="44" r="30" fill="#ffd2a6"/>
   <path d="M30 40c0-20 14-30 30-30s30 10 30 30c-6-3-14-5-30-5s-24 2-30 5z" fill="#ff8a00"/>
   <path d="M84 34c10 0 20 3 24 8-8 2-16 1-26-2z" fill="#ff8a00"/><circle cx="60" cy="12" r="5" fill="#ffd84a"/>
-  <ellipse cx="50" cy="48" rx="4" ry="5" fill="#2b2b2b"/><ellipse cx="72" cy="48" rx="4" ry="5" fill="#2b2b2b"/>
-  <circle cx="51.5" cy="46" r="1.5" fill="#fff"/><circle cx="73.5" cy="46" r="1.5" fill="#fff"/>
-  <ellipse cx="42" cy="58" rx="6" ry="3.5" fill="#ff9e9e" opacity=".7"/><ellipse cx="80" cy="58" rx="6" ry="3.5" fill="#ff9e9e" opacity=".7"/>
-  <path d="M53 60q8 8 16 0" stroke="#7a3b2b" stroke-width="3" fill="none" stroke-linecap="round"/>
-</svg>`;
+  <g class="face f-happy">
+    <ellipse cx="50" cy="48" rx="4" ry="5" fill="#2b2b2b"/><ellipse cx="72" cy="48" rx="4" ry="5" fill="#2b2b2b"/>
+    <circle cx="51.5" cy="46" r="1.5" fill="#fff"/><circle cx="73.5" cy="46" r="1.5" fill="#fff"/>
+    <ellipse cx="42" cy="58" rx="6" ry="3.5" fill="#ff9e9e" opacity=".7"/><ellipse cx="80" cy="58" rx="6" ry="3.5" fill="#ff9e9e" opacity=".7"/>
+    <path d="M53 60q8 8 16 0" stroke="#7a3b2b" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+  <g class="face f-worry">
+    <path d="M43 40l10-3M79 40l-10-3" stroke="#7a3b2b" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="51" cy="48" rx="4" ry="4.5" fill="#2b2b2b"/><ellipse cx="73" cy="48" rx="4" ry="4.5" fill="#2b2b2b"/>
+    <circle cx="52.5" cy="46.5" r="1.3" fill="#fff"/><circle cx="74.5" cy="46.5" r="1.3" fill="#fff"/>
+    <path d="M51 63q3-3 6 0t6 0t6 0" stroke="#7a3b2b" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+  <g class="face f-scared">
+    <path d="M42 36q6-5 12-2M80 36q-6-5-12-2" stroke="#7a3b2b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <circle cx="50" cy="47" r="7" fill="#fff" stroke="#2b2b2b" stroke-width="1.5"/><circle cx="72" cy="47" r="7" fill="#fff" stroke="#2b2b2b" stroke-width="1.5"/>
+    <circle cx="53" cy="47" r="2.6" fill="#2b2b2b"/><circle cx="75" cy="47" r="2.6" fill="#2b2b2b"/>
+    <ellipse cx="61" cy="63" rx="6" ry="7" fill="#7a2b2b"/><ellipse cx="61" cy="66" rx="3.5" ry="2.5" fill="#ff7a8a"/>
+    <path class="sweat" d="M88 30q5 8 0 11q-5-3 0-11z" fill="#6cc7ff"/></g>
+  <g class="face f-hurt">
+    <path d="M45 43l9 9M54 43l-9 9M67 43l9 9M76 43l-9 9" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/>
+    <path d="M50 66q3-5 6 0t6 0t6 0" stroke="#7a3b2b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M46 54q-2 6 1 8" stroke="#6cc7ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <g class="stars"><text x="30" y="14" font-size="14">⭐</text><text x="74" y="8" font-size="12">💫</text><text x="52" y="2" font-size="11">⭐</text></g></g>
+  <g class="face f-cheer">
+    <path d="M44 49q6-7 12 0M66 49q6-7 12 0" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <ellipse cx="42" cy="58" rx="6" ry="3.5" fill="#ff7a8a" opacity=".8"/><ellipse cx="80" cy="58" rx="6" ry="3.5" fill="#ff7a8a" opacity=".8"/>
+    <path d="M50 58h22q0 13-11 13t-11-13z" fill="#7a2b2b"/><path d="M54 66q7-4 14 0q-3 5-7 5t-7-5z" fill="#ff7a8a"/></g>
+  </g></g>
+</svg><span class="alarm" aria-hidden="true">❗</span>`;
 const FG_MON = `<svg viewBox="0 0 140 150" aria-hidden="true">
   <ellipse cx="70" cy="146" rx="46" ry="6" fill="rgba(0,0,0,.2)"/>
   <path d="M38 34l-6-26 22 18zM102 34l6-26-22 18z" fill="#ffb347" stroke="#e08a1e" stroke-width="2"/>
@@ -3559,9 +3635,10 @@ const FG_MON = `<svg viewBox="0 0 140 150" aria-hidden="true">
   <path d="M70 18c34 0 56 28 56 66 0 34-20 56-56 56" fill="none" stroke="#3fa94a" stroke-width="4"/>
   <circle cx="36" cy="96" r="7" fill="#46b552"/><circle cx="108" cy="104" r="9" fill="#46b552"/><circle cx="96" cy="44" r="5" fill="#46b552"/>
   <ellipse cx="34" cy="140" rx="16" ry="8" fill="#3fa94a"/><ellipse cx="106" cy="140" rx="16" ry="8" fill="#3fa94a"/>
-  <circle cx="70" cy="66" r="24" fill="#fff" stroke="#2c6b33" stroke-width="3"/><circle cx="64" cy="68" r="11" fill="#3b2a6b"/><circle cx="60" cy="64" r="4" fill="#fff"/>
-  <path d="M46 40l18 10M94 40l-18 10" stroke="#2c6b33" stroke-width="5" stroke-linecap="round"/>
-  <path d="M40 104q30 22 60 0q-30 10-60 0z" fill="#8a2c3c"/><path d="M48 106l5 8 5-7 6 8 6-8 6 8 6-8 5 7 5-8" fill="#fff"/>
+  <circle cx="70" cy="66" r="24" fill="#fff" stroke="#2c6b33" stroke-width="3"/><circle class="mpup" cx="64" cy="68" r="11" fill="#3b2a6b"/><circle cx="60" cy="64" r="4" fill="#fff"/>
+  <path class="mbrow" d="M46 40l18 10M94 40l-18 10" stroke="#2c6b33" stroke-width="5" stroke-linecap="round"/>
+  <g class="mm1"><path d="M40 104q30 22 60 0q-30 10-60 0z" fill="#8a2c3c"/><path d="M48 106l5 8 5-7 6 8 6-8 6 8 6-8 5 7 5-8" fill="#fff"/></g>
+  <g class="mm2"><path d="M36 98q34 44 68 0q-34 8-68 0z" fill="#6b1f2c"/><path d="M42 101l5 9 5-8 6 9 6-9 6 9 6-9 6 9 5-8 5 8" fill="#fff"/><path d="M56 126q14 8 28 0" stroke="#ff7a8a" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M92 112q3 10 0 16" stroke="#bfe9ff" stroke-width="4" stroke-linecap="round" fill="none"/></g>
   <path d="M10 82q-8 10 2 18M130 82q8 10-2 18" stroke="#5fd068" stroke-width="9" stroke-linecap="round" fill="none"/>
 </svg>`;
 
@@ -3569,7 +3646,8 @@ function openFruit(started){
   if(!fgPool().length){ toast(bi('Học vài từ mới rồi vào chơi nhé! Trò chơi dùng các từ đã học.', 'Learn some words first! The game uses words you have learned.')); return; }
   if(FG) fgClose();
   const el = document.getElementById('fg');
-  FG = {st:'intro', hearts:FG_HEARTS, score:0, n:0, nq:0, combo:0, mon:.88, tgt:.88, q:[], miss:[], last:0, fr:[], W:0, H:0};
+  FG = {st:'intro', hearts:FG_HEARTS, score:0, n:0, nq:0, combo:0, mon:FG_START, tgt:FG_START, q:[], miss:[], last:0, fr:[], W:0, H:0,
+        d:0, lv:-1, mood:'', moodUntil:0, stepT:0, mi:0, mt:0};
   el.innerHTML = `
     <div class="fgtop">
       <button class="fgback" onclick="fgAskExit()" aria-label="${esc(bi('Thoát', 'Exit'))}">‹</button>
@@ -3583,19 +3661,19 @@ function openFruit(started){
       <div class="fghill h1"></div><div class="fghill h2"></div><div class="fggrd"></div>
       <div class="fgq" id="fgq" aria-live="polite"></div>
       <div class="fgme" id="fgme">${FG_KID}</div>
-      <div class="fgmon" id="fgmon"><div class="fgmb">${FG_MON}</div></div>
-      <div class="fgover" id="fgov" hidden></div>
+      <div class="fgmon" id="fgmon"><div class="fgms" id="fgms"><div class="fgmb">${FG_MON}</div></div></div>
+      <div class="fgdanger"></div><div class="fgflash" id="fgflash"></div>
     </div>
+    <div class="fgover" id="fgov" hidden></div>
     <div class="fgkb" id="fgkb">
       ${['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map(r => `<div class="kr">${[...r].map(c => `<div class="k" data-k="${c}">${c}</div>`).join('')}</div>`).join('')}
-      <div class="kr"><div class="k wide hintk" data-k="hint">💡 ${esc(bi('Gợi ý 1 chữ', 'Hint'))}</div><div class="k wide skipk" data-k="skip">⏭ ${esc(bi('Không nhớ', 'Show answer'))}</div></div>
     </div>`;
   el.classList.add('open');
   focusMode(true);
   document.getElementById('fgkb').addEventListener('pointerdown', fgPress);
   document.addEventListener('keydown', fgKey);
   window.addEventListener('resize', fgMeasure);
-  fgMeasure(); fgTop(); fgMuteIcon();
+  fgMeasure(); fgTop(); fgMuteIcon(); fgMood('happy');
   if(started) fgStart(); else fgIntro();
   FG.raf = requestAnimationFrame(fgLoop);
 }
@@ -3605,8 +3683,9 @@ function fgIntro(){
   fgBox(`<div class="big">🍎🍌🍉</div><h2>${esc(bi('Ném hoa quả', 'Fruit Toss'))}</h2>
     <p>${esc(bi('Quái vật đang tiến lại gần! Đọc nghĩa tiếng Việt rồi gõ đúng từ tiếng Anh để ném hoa quả đẩy lùi nó.', 'A monster is coming! Read the Vietnamese meaning and type the English word to throw fruit and push it back.'))}</p>
     <ul><li>${esc(bi('Gõ sai một chữ: quái vật tiến thêm một bước.', 'Wrong letter: the monster steps closer.'))}</li>
-      <li>${esc(bi('💡 Gợi ý mở giúp 1 chữ cái.', '💡 Hint reveals one letter.'))}</li>
-      <li>${esc(bi(`Quái vật chạm tới bạn: mất 1 tim. Hết ${FG_HEARTS} tim là thua.`, `If the monster reaches you, you lose a heart. Lose all ${FG_HEARTS} and the game ends.`))}</li></ul>
+      <li>${esc(bi('Gõ đúng thật nhanh và đúng liên tiếp nhiều từ: ném nhiều quả hơn, quái vật bị đẩy xa hơn.', 'Type fast and get several in a row: more fruit, and the monster is pushed further back.'))}</li>
+      <li>${esc(bi('Quái vật càng tới gần, các chữ cái càng hiện mờ ra để giúp bạn, sát người thì chỉ còn giấu 1 chữ.', 'The closer the monster gets, the more letters fade in to help you, until only one is hidden.'))}</li>
+      <li>${esc(bi(`Không nhớ thì quái vật chạm vào bạn: mất 1 tim. Hết ${FG_HEARTS} tim là thua.`, `If you can't remember, the monster reaches you and you lose a heart. Lose all ${FG_HEARTS} and the game ends.`))}</li></ul>
     <p><b>${esc(left ? bi(`Hôm nay còn ${left} từ được tính vào nhiệm vụ ôn tập (tối đa ${FRUIT_QUEST} từ/ngày). Chơi tiếp sau đó vẫn được tính là đã ôn.`, `${left} more words today count toward the review quest (max ${FRUIT_QUEST}/day). After that, playing still counts as review.`)
       : bi(`Đã tính đủ ${FRUIT_QUEST} từ vào nhiệm vụ hôm nay. Chơi tiếp vẫn được tính là đã ôn tập nhé!`, `${FRUIT_QUEST} words already counted toward today's quest. Playing still counts as review!`))}</b></p>
     <div class="fgbtns"><button class="fgbtn" onclick="fgStart()">▶ ${esc(bi('Bắt đầu', 'Start'))}</button></div>`);
@@ -3617,31 +3696,67 @@ function fgBox(html){
   if(!html){ ov.hidden = true; ov.innerHTML = ''; return; }
   ov.innerHTML = `<div class="fgbox">${html}</div>`; ov.hidden = false;
 }
-function fgStart(){ fgBox(''); fgNext(); }
-function fgTop(){
+function fgStart(){ fgBox(''); fgSnd('start'); fgNext(); }
+function fgTop(lost){
   if(!FG) return;
   const q = fgQuestDone();
   document.getElementById('fgstat').innerHTML =
-    `<span class="hearts" aria-label="${FG.hearts} ${esc(bi('tim', 'hearts'))}">${'❤️'.repeat(FG.hearts)}${'🤍'.repeat(FG_HEARTS - FG.hearts)}</span>
+    `<span class="hearts" aria-label="${FG.hearts} ${esc(bi('tim', 'hearts'))}">${'❤️'.repeat(FG.hearts)}${lost ? '<span class="broke">💔</span>' : ''}${'🤍'.repeat(FG_HEARTS - FG.hearts - (lost ? 1 : 0))}</span>
      <span class="chip ${q >= FRUIT_QUEST ? 'full' : ''}" title="${esc(bi('Tính vào nhiệm vụ hôm nay', 'Counted toward today\'s quest'))}">🎯 ${q}/${FRUIT_QUEST}</span>
      <span class="chip">📚 ${esc(bi('Đã ôn', 'Reviewed'))} ${FG.n}</span>
      <span class="chip full">🏆 ${FG.score}</span>`;
 }
 function fgMuteIcon(){ const b = document.getElementById('fgmute'); if(b) b.textContent = FGS.mute ? '🔇' : '🔊'; }
-function fgMute(){ FGS.mute = !FGS.mute; saveFGS(); fgMuteIcon(); }
+function fgMute(){ FGS.mute = !FGS.mute; saveFGS(); fgMuteIcon(); if(FG && FG.out && FGS.mute) FG.out.gain.value = 0.0001; if(FG && FG.out && !FGS.mute) FG.out.gain.value = 0.11 * SET.vol / 100; }
 function fgSay(w){ if(!FGS.mute) speak(w); }
-function fgSnd(kind){
+
+/* ---------- Âm thanh (Web Audio, tự tạo, chạy offline) ---------- */
+let FG_NOISE = null;
+function fgNoise(ac, out, t, dur, vol, freq){
+  if(!FG_NOISE){ FG_NOISE = ac.createBuffer(1, ac.sampleRate * 0.5, ac.sampleRate); const d = FG_NOISE.getChannelData(0); for(let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = FG_NOISE; f.type = 'lowpass'; f.frequency.value = freq || 1200;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  s.connect(f).connect(g).connect(out); s.start(t); s.stop(t + dur + 0.02);
+}
+const FG_SCALE = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
+function fgSnd(kind, x){
   if(!SET.vol || FGS.mute) return;
   const ac = audioCtx(); if(!ac) return;
   try{
     const v = 0.3 * SET.vol / 100 + 0.0001, t = ac.currentTime + 0.01, o = ac.destination;
-    if(kind === 'key') tone(ac, o, 880, t, 0.06, 'triangle', v * 0.5, 1320);
-    else if(kind === 'bad') tone(ac, o, 220, t, 0.16, 'square', v * 0.3, 140);
-    else if(kind === 'throw') tone(ac, o, 260, t, 0.3, 'sine', v * 0.6, 900);
-    else if(kind === 'hit'){ tone(ac, o, 190, t, 0.22, 'sine', v, 60); tone(ac, o, 1500, t, 0.05, 'square', v * 0.15); [[79, .08], [84, .16]].forEach(([n, d]) => tone(ac, o, midi(n), t + d, 0.14, 'triangle', v * 0.5)); }
-    else if(kind === 'hurt'){ tone(ac, o, 420, t, 0.4, 'sawtooth', v * 0.25, 130); }
-    else if(kind === 'over') [[72, 0], [67, .18], [64, .36], [60, .54]].forEach(([n, d]) => tone(ac, o, midi(n), t + d, 0.3, 'triangle', v * 0.6));
+    if(kind === 'key'){ const n = 72 + FG_SCALE[Math.min(FG_SCALE.length - 1, x || 0)]; tone(ac, o, midi(n), t, 0.12, 'triangle', v * 0.55); tone(ac, o, midi(n + 12), t + 0.02, 0.06, 'sine', v * 0.2); }
+    else if(kind === 'bad'){ tone(ac, o, 300, t, 0.22, 'square', v * 0.25, 110); tone(ac, o, 160, t + 0.1, 0.2, 'triangle', v * 0.4, 90); }
+    else if(kind === 'peek'){ tone(ac, o, midi(91), t, 0.12, 'sine', v * 0.3); tone(ac, o, midi(98), t + 0.07, 0.14, 'sine', v * 0.22); }
+    else if(kind === 'throw'){ tone(ac, o, 240, t, 0.3, 'sine', v * 0.6, 1000); fgNoise(ac, o, t, 0.25, v * 0.25, 3000); }
+    else if(kind === 'hit'){ fgNoise(ac, o, t, 0.18, v * 0.9, 900); tone(ac, o, 200, t, 0.22, 'sine', v, 60); tone(ac, o, 620, t + 0.05, 0.25, 'square', v * 0.15, 980); }
+    else if(kind === 'yay') [[72, 0], [76, .07], [79, .14], [84, .21], [88, .3]].forEach(([n, d]) => tone(ac, o, midi(n), t + d, 0.16, 'square', v * 0.3));
+    else if(kind === 'step'){ tone(ac, o, 95 + (x || 0) * 30, t, 0.12, 'sine', v * (0.35 + (x || 0) * 0.6), 45); fgNoise(ac, o, t, 0.07, v * (0.1 + (x || 0) * 0.25), 400); }
+    else if(kind === 'growl'){ tone(ac, o, 120, t, 0.6, 'sawtooth', v * 0.22, 70); tone(ac, o, 90, t + 0.05, 0.6, 'square', v * 0.12, 60); }
+    else if(kind === 'chomp'){ fgNoise(ac, o, t, 0.12, v, 1500); fgNoise(ac, o, t + 0.16, 0.12, v, 1500); tone(ac, o, 140, t, 0.3, 'square', v * 0.3, 60);
+      [[67, .35], [66, .6], [65, .85]].forEach(([n, d]) => tone(ac, o, midi(n), t + d, 0.24, 'sawtooth', v * 0.22, midi(n) * 0.97));
+      tone(ac, o, midi(64), t + 1.1, 0.6, 'sawtooth', v * 0.22, midi(58)); }
+    else if(kind === 'start') [[60, 0], [64, .1], [67, .2], [72, .3]].forEach(([n, d]) => tone(ac, o, midi(n), t + d, 0.18, 'triangle', v * 0.6));
+    else if(kind === 'over') [[72, 0], [67, .2], [64, .4], [60, .6]].forEach(([n, d]) => tone(ac, o, midi(n), t + d, 0.34, 'triangle', v * 0.6));
   }catch(e){}
+}
+// Nhạc nền vui nhộn, chơi lặp lại; quái vật càng gần nhạc càng nhanh và thêm tiếng trống dồn.
+const FG_MEL = [76,79,84,79,81,79,76,72, 74,76,79,76,74,72,74,0, 76,79,84,86,84,81,79,76, 74,72,74,76,72,0,72,0];
+const FG_BASS = [48,55,53,55,48,55,43,50];
+function fgMusic(){
+  if(!FG || FG.st === 'intro' || FG.st === 'pause' || FG.st === 'over' || FGS.mute || !SET.vol) return;
+  const ac = audioCtx(); if(!ac || ac.state !== 'running') return;
+  if(!FG.out){ FG.out = ac.createGain(); FG.out.gain.value = 0.11 * SET.vol / 100; FG.out.connect(ac.destination); }
+  const step = 60 / (128 + FG.d * 40) / 2;
+  if(FG.mt < ac.currentTime) FG.mt = ac.currentTime + 0.05;
+  while(FG.mt < ac.currentTime + 0.3){
+    const i = FG.mi++, t = FG.mt, n = FG_MEL[i % FG_MEL.length];
+    if(n) tone(ac, FG.out, midi(n), t, step * 0.8, 'square', 0.22);
+    if(i % 2 === 0) tone(ac, FG.out, midi(FG_BASS[(i >> 1) % FG_BASS.length]), t, step * 1.7, 'triangle', 0.55);
+    if(i % 4 === 0) tone(ac, FG.out, 140, t, 0.14, 'sine', 0.7, 45);
+    if(i % 2 === 1 || FG.d > 0.65) fgNoise(ac, FG.out, t, 0.04, FG.d > 0.65 ? 0.25 : 0.15, 7000);
+    FG.mt += step;
+  }
 }
 
 // Chọn từ: ưu tiên từ đến hạn ôn, rồi từ ở cấp thấp; không lặp lại cho tới khi hết lượt.
@@ -3654,18 +3769,25 @@ function fgNext(){
   }
   let wd = FG.q.shift();
   if(wd === FG.wd && FG.q.length){ FG.q.push(wd); wd = FG.q.shift(); }
-  const chars = [...wd.w];
-  Object.assign(FG, {wd, chars, need: chars.map((c, j) => fgNeed(c) ? j : -1).filter(j => j >= 0), i: 0, err: 0, hints: new Set(), st: 'play', msg: ''});
-  fgQ();
+  const chars = [...wd.w], need = chars.map((c, j) => fgNeed(c) ? j : -1).filter(j => j >= 0);
+  // Thứ tự hiện mờ các chữ: ngẫu nhiên, chữ cuối trong danh sách luôn được giấu.
+  Object.assign(FG, {wd, chars, need, perm: shuffle(need), shown: 0, wt: 0, i: 0, err: 0, helped: 0, st: 'play', msg: ''});
+  FG.shown = fgShowN(); fgQ();
 }
+// Số chữ được hiện mờ theo khoảng cách quái vật (0 → tối đa số chữ − 1).
+function fgShowN(){
+  const n = FG.need.length; if(n < 2) return 0;
+  return Math.max(0, Math.min(n - 1, Math.floor((FG.d - 0.12) / 0.8 * n)));
+}
+function fgPeek(j){ return FG.perm.indexOf(j) < FG.shown; }
 function fgQ(bad){
   const el = document.getElementById('fgq'); if(!el || !FG.wd) return;
   const wd = FG.wd, cur = FG.need[FG.i], end = FG.st === 'reveal' || FG.st === 'throw';
   const boxes = FG.chars.map((c, j) => {
     if(!fgNeed(c)) return c === ' ' ? '<span class="sp"></span>' : `<span class="bx fix">${esc(c)}</span>`;
-    const typed = FG.need.indexOf(j) < FG.i;
-    const cls = typed ? (FG.hints.has(j) ? 'hint' : 'ok') : end ? 'show' : j === cur ? 'cur' + (bad ? ' bad' : '') : '';
-    return `<span class="bx ${cls}">${typed || end ? esc(c) : ''}</span>`;
+    const typed = FG.need.indexOf(j) < FG.i, peek = !typed && !end && fgPeek(j);
+    const cls = typed ? (FG.helpSet && FG.helpSet.has(j) ? 'hint' : 'ok') : end ? 'show' : (j === cur ? 'cur' + (bad ? ' bad' : '') : '') + (peek ? ' peek' : '');
+    return `<span class="bx ${cls}" data-j="${j}">${typed || end || peek ? esc(c) : ''}</span>`;
   }).join('');
   const vi = wd.vi.length > 70 ? wd.vi.slice(0, 68) + '…' : wd.vi;
   el.innerHTML = `<div class="lb">${esc(bi('Gõ từ mang nghĩa', 'Type the word that means'))}</div>
@@ -3677,8 +3799,7 @@ function fgPress(e){
   e.preventDefault();
   audioCtx();
   k.classList.add('down'); setTimeout(() => k.classList.remove('down'), 120);
-  const v = k.dataset.k;
-  if(v === 'hint') fgHint(); else if(v === 'skip') fgGiveUp(); else fgType(v);
+  fgType(k.dataset.k);
 }
 function fgKey(e){
   if(!FG || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -3691,18 +3812,14 @@ function fgType(ch){
   if(!FG || FG.st !== 'play') return;
   const j = FG.need[FG.i];
   if(ch === fgFold(FG.chars[j])){
-    FG.i++; fgSnd('key');
+    if(fgPeek(j)){ FG.helped++; (FG.helpSet = FG.helpSet || new Set()).add(j); }
+    fgSnd('key', FG.i); FG.i++;
     if(FG.i >= FG.need.length) fgSolved(); else fgQ();
   } else {
     FG.err++; FG.combo = 0; fgSnd('bad');
     FG.mon = Math.max(0, FG.mon - 0.025); FG.tgt = FG.mon;
     fgQ(true);
   }
-}
-function fgHint(){
-  if(!FG || FG.st !== 'play') return;
-  FG.hints.add(FG.need[FG.i]); FG.i++; FG.combo = 0; fgSnd('key');
-  if(FG.i >= FG.need.length) fgSolved(); else fgQ();
 }
 // Ghi nhận một từ đã ôn trong trò chơi (cập nhật cấp nhớ + nhiệm vụ ngày).
 function fgRecord(ok){
@@ -3718,39 +3835,50 @@ function fgRecord(ok){
   renderNav();
 }
 function fgSolved(){
-  // Nhớ từ: sai tối đa 1 chữ (lỡ tay) và không dùng gợi ý.
-  const ok = FG.err <= 1 && !FG.hints.size, perfect = !FG.err && !FG.hints.size;
+  // Nhớ từ: sai tối đa 1 chữ (lỡ tay) và tự gõ được phần lớn chữ chưa hiện mờ.
+  const ok = FG.err <= 1 && FG.helped <= Math.floor(FG.need.length / 3), perfect = !FG.err && !FG.helped;
   fgRecord(ok);
   FG.combo = ok ? FG.combo + 1 : 0;
-  const pts = perfect ? 10 + Math.min(10, (FG.combo - 1) * 2) : ok ? 8 : 3;
+  // Gõ nhanh (tính trên mỗi chữ, không tính lúc tạm dừng) và đúng liên tiếp → ném nhiều quả hơn, quái vật bị đẩy xa hơn.
+  const spl = FG.wt / FG.need.length, fast = !ok ? 0 : spl <= 0.9 ? 2 : spl <= 1.6 ? 1 : 0;
+  const push = Math.min(0.6, (ok ? 0.18 : 0.12) + fast * 0.08 + (ok ? Math.min(4, FG.combo - 1) * 0.05 : 0));
+  const pts = (perfect ? 10 + Math.min(10, (FG.combo - 1) * 2) : ok ? 7 : 3) + fast * 3;
   FG.score += pts;
-  FG.st = 'throw';
-  FG.msg = perfect ? (FG.combo >= 3 ? bi(`Tuyệt vời! Chuỗi ${FG.combo} từ 🔥`, `Awesome! ${FG.combo} in a row 🔥`) : bi('Chính xác! 🎉', 'Correct! 🎉')) : ok ? bi('Đúng rồi! 👍', 'Right! 👍') : bi('Làm được rồi! Ôn thêm từ này nhé 💪', 'You got it! Keep practising this one 💪');
-  fgQ(); fgTop(); fgSay(FG.wd.w);
-  const shots = FG.combo >= 3 ? 2 : 1;
-  for(let s = 0; s < shots; s++) fgLater(() => fgThrow(s === shots - 1 ? pts : 0), s * 220);
-  fgLater(fgNext, 1500 + shots * 220);
-}
-function fgGiveUp(){
-  if(!FG || FG.st !== 'play') return;
-  fgRecord(false); FG.combo = 0;
-  FG.st = 'reveal'; FG.msg = bi('Đáp án: ', 'Answer: ') + FG.wd.w;
-  fgQ(); fgTop(); fgSay(FG.wd.w);
-  fgLater(fgNext, 2200);
+  FG.st = 'throw'; FG.helpSet = null;
+  FG.msg = perfect ? (FG.combo >= 3 ? bi(`Tuyệt vời! Chuỗi ${FG.combo} từ 🔥`, `Awesome! ${FG.combo} in a row 🔥`) : bi('Chính xác! 🎉', 'Correct! 🎉'))
+    : ok ? bi('Đúng rồi! 👍', 'Right! 👍') : bi('Làm được rồi! Ôn thêm từ này nhé 💪', 'You got it! Keep practising this one 💪');
+  if(fast) FG.msg = (fast === 2 ? bi('🚀 Siêu nhanh! ', '🚀 Super fast! ') : bi('⚡ Nhanh! ', '⚡ Fast! ')) + FG.msg;
+  fgQ(); fgTop(); fgSay(FG.wd.w); fgSnd('yay');
+  fgMood('cheer', 1400);
+  const shots = Math.min(3, 1 + (FG.combo >= 3 ? 1 : 0) + (fast ? 1 : 0));
+  for(let s = 0; s < shots; s++) fgLater(() => fgThrow(s === shots - 1 ? pts : 0, push / shots), 250 + s * 200);
+  fgLater(fgNext, 1700 + shots * 220);
 }
 function fgReached(){
-  fgRecord(false); FG.combo = 0;
-  FG.hearts--; FG.st = 'reveal'; FG.msg = bi('Quái vật tới rồi! Đáp án: ', 'The monster got you! Answer: ') + FG.wd.w;
-  fgSnd('hurt');
-  const me = document.getElementById('fgme'), mon = document.getElementById('fgmon');
-  me.classList.add('ouch'); mon.classList.add('bite');
-  setTimeout(() => { me.classList.remove('ouch'); mon.classList.remove('bite'); }, 800);
-  fgQ(); fgTop(); fgSay(FG.wd.w);
-  fgLater(() => { FG.tgt = .88; }, 700);
-  fgLater(FG.hearts > 0 ? fgNext : fgOver, 2400);
+  fgRecord(false); FG.combo = 0; FG.helpSet = null;
+  FG.hearts--; FG.st = 'reveal'; FG.msg = bi('Quái vật chạm vào bạn rồi! Đáp án: ', 'The monster got you! Answer: ') + FG.wd.w;
+  fgSnd('chomp');
+  const f = document.getElementById('fgf'), mon = document.getElementById('fgmon'), fl = document.getElementById('fgflash');
+  fgMood('hurt', 2200);
+  mon.classList.remove('bite'); void mon.offsetWidth; mon.classList.add('bite');
+  f.classList.remove('quake'); void f.offsetWidth; f.classList.add('quake');
+  fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on');
+  setTimeout(() => { mon.classList.remove('bite'); f.classList.remove('quake'); }, 900);
+  fgQ(); fgTop(true);
+  fgLater(() => { fgTop(); fgSay(FG.wd.w); }, 1200);
+  fgLater(() => { FG.tgt = FG_START; }, 900);
+  fgLater(FG.hearts > 0 ? fgNext : fgOver, 2600);
+}
+// Nét mặt nhân vật: happy / worry / scared / hurt / cheer. Có thời hạn thì giữ nguyên tới lúc đó.
+function fgMood(m, ms){
+  if(!FG) return;
+  if(ms) FG.moodUntil = performance.now() + ms;
+  if(FG.mood === m) return;
+  FG.mood = m;
+  const me = document.getElementById('fgme'); if(me) me.dataset.m = m;
 }
 // Ném một quả: bay theo đường vòng cung từ tay nhân vật tới quái vật.
-function fgThrow(pts){
+function fgThrow(pts, push){
   const f = document.getElementById('fgf'), me = document.getElementById('fgme'), mon = document.getElementById('fgmon');
   if(!f) return;
   me.classList.add('throw'); setTimeout(() => me.classList.remove('throw'), 260);
@@ -3760,19 +3888,29 @@ function fgThrow(pts){
   f.appendChild(el);
   const mw = mon.offsetWidth, mh = mon.offsetHeight, gy = FG.H - FG.H * 0.1;
   FG.fr.push({el, t: 0, dur: 0.6, x0: me.offsetLeft + me.offsetWidth * 0.7, y0: gy - me.offsetHeight * 0.75,
-    y1: gy - mh * 0.6, mw, arc: Math.min(160, FG.H * 0.3), hit: () => fgHit(pts, mw, mh, gy)});
+    y1: gy - mh * 0.6, arc: Math.min(160, FG.H * 0.3), hit: () => fgHit(pts, mh, gy, push)});
 }
-function fgHit(pts, mw, mh, gy){
+function fgHit(pts, mh, gy, push){
   const f = document.getElementById('fgf'), mon = document.getElementById('fgmon');
   if(!f) return;
   fgSnd('hit');
   mon.classList.remove('hit'); void mon.offsetWidth; mon.classList.add('hit');
-  FG.tgt = Math.min(.9, Math.max(FG.tgt, FG.mon) + 0.28);
+  FG.tgt = Math.min(.92, Math.max(FG.tgt, FG.mon) + push);
   const x = FG.mon * FG.W;
   const pop = document.createElement('div');
   pop.className = 'pop'; pop.textContent = pts ? `+${pts}` : '💥';
   pop.style.left = x + 'px'; pop.style.top = (gy - mh - 10) + 'px';
   f.appendChild(pop); setTimeout(() => pop.remove(), 950);
+  const sp = document.createElement('div');
+  sp.className = 'splat'; sp.textContent = '💥'; sp.style.left = x + 'px'; sp.style.top = (gy - mh * 0.65) + 'px';
+  f.appendChild(sp); setTimeout(() => sp.remove(), 500);
+}
+// Bụi tung lên sau chân quái vật mỗi bước đi.
+function fgDust(x, gy){
+  const f = document.getElementById('fgf'); if(!f) return;
+  const p = document.createElement('div');
+  p.className = 'dust'; p.style.left = x + 'px'; p.style.top = (gy - 14) + 'px';
+  f.appendChild(p); setTimeout(() => p.remove(), 700);
 }
 function fgSpeed(){
   // Phần sân quái vật đi được mỗi giây: chậm lúc đầu, nhanh dần; từ dài thì chậm lại cho kịp gõ.
@@ -3783,15 +3921,37 @@ function fgLoop(ts){
   if(!FG) return;
   const dt = FG.last ? Math.min(0.05, (ts - FG.last) / 1000) : 0;
   FG.last = ts;
-  const mon = document.getElementById('fgmon'), me = document.getElementById('fgme');
+  const mon = document.getElementById('fgmon'), me = document.getElementById('fgme'), ms = document.getElementById('fgms'), f = document.getElementById('fgf');
   if(!mon || !FG.W) fgMeasure();
   if(mon && FG.W){
-    const mw = mon.offsetWidth;
+    const mw = mon.offsetWidth, meR = me.offsetLeft + me.offsetWidth * 0.8, gy = FG.H * 0.9;
     if(FG.tgt > FG.mon + 0.001) FG.mon += (FG.tgt - FG.mon) * Math.min(1, dt * 6);
     else if(FG.st === 'play'){
-      FG.mon -= dt * fgSpeed(); FG.tgt = FG.mon;
-      if(FG.mon * FG.W - mw / 2 <= me.offsetLeft + me.offsetWidth * 0.8) fgReached();
+      FG.mon -= dt * fgSpeed(); FG.tgt = FG.mon; FG.wt += dt;
+      if(FG.mon * FG.W - mw / 2 <= meR) fgReached();
     }
+    // Độ nguy hiểm 0 (xa) → 1 (sát người): quái vật to dần, đỏ dần, bước nhanh hơn; nhân vật đổi nét mặt.
+    const gap0 = FG_START * FG.W - mw / 2 - meR, gap = FG.mon * FG.W - mw / 2 - meR;
+    const d = Math.max(0, Math.min(1, 1 - gap / Math.max(1, gap0)));
+    if(Math.abs(d - FG.d) > 0.01 || d === 0 || d === 1){
+      FG.d = d;
+      ms.style.transform = `scale(${(1 + d * 0.3).toFixed(3)})`;
+      ms.style.filter = d > 0.05 ? `hue-rotate(${Math.round(-d * 115)}deg) saturate(${(1 + d * 0.5).toFixed(2)})` : '';
+      f.style.setProperty('--dg', (d * d).toFixed(3));
+    }
+    const lv = d < 0.4 ? 0 : d < 0.7 ? 1 : 2;
+    if(lv !== FG.lv){
+      if(lv === 2 && FG.lv < 2 && FG.st === 'play') fgSnd('growl');
+      FG.lv = lv; f.dataset.lv = lv;
+    }
+    if(performance.now() > FG.moodUntil) fgMood(lv === 0 ? 'happy' : lv === 1 ? 'worry' : 'scared');
+    if(FG.st === 'play'){
+      const n = fgShowN();
+      if(n > FG.shown){ FG.shown = n; fgSnd('peek'); fgQ(); }
+      FG.stepT -= dt;
+      if(FG.stepT <= 0){ FG.stepT = 0.45 - d * 0.2; fgSnd('step', d); fgDust(FG.mon * FG.W + mw * 0.3, gy); }
+    }
+    fgMusic();
     mon.style.transform = `translateX(${Math.round(FG.mon * FG.W - mw / 2)}px)`;
     FG.fr = FG.fr.filter(p => {
       p.t += dt;
@@ -3829,6 +3989,7 @@ function fgOver(){
 }
 function fgClose(){
   if(FG && FG.raf) cancelAnimationFrame(FG.raf);
+  if(FG && FG.out){ const o = FG.out; try{ o.gain.setTargetAtTime(0.0001, o.context.currentTime, 0.05); }catch(e){} setTimeout(() => { try{ o.disconnect(); }catch(e){} }, 400); }
   FG = null;
   document.removeEventListener('keydown', fgKey);
   window.removeEventListener('resize', fgMeasure);
@@ -5004,7 +5165,7 @@ async function downloadVerbTemplate(){
 
 
 // Phiên bản app: phải trùng với CACHE trong sw.js (mochi-vNN). Tăng cả hai mỗi lần sửa app.
-const APP_VERSION = 'v61', APP_DATE = '21/12/2026';
+const APP_VERSION = 'v64', APP_DATE = '21/12/2026';
 // Kiểm tra bản mới: hỏi sw.js trên mạng; nếu có bản mới thì xóa bộ nhớ đệm cũ và tải lại trang.
 async function checkUpdate(btn){
   if(!navigator.onLine){ toast(bi('Đang không có mạng, chưa kiểm tra được.', 'You are offline.')); return; }
