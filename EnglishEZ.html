@@ -3640,6 +3640,7 @@ function fgIntro(){
   fgBox(`<div class="big">🍎🍌🍉</div><h2>${esc(bi('Ném hoa quả', 'Fruit Toss'))}</h2>
     <p>${esc(bi('Quái vật đang tiến lại gần! Đọc nghĩa tiếng Việt rồi gõ đúng từ tiếng Anh để ném hoa quả đẩy lùi nó.', 'A monster is coming! Read the Vietnamese meaning and type the English word to throw fruit and push it back.'))}</p>
     <ul><li>${esc(bi('Gõ sai một chữ: quái vật tiến thêm một bước.', 'Wrong letter: the monster steps closer.'))}</li>
+      <li>${esc(bi('Gõ đúng thật nhanh và đúng liên tiếp nhiều từ: ném nhiều quả hơn, quái vật bị đẩy xa hơn.', 'Type fast and get several in a row: more fruit, and the monster is pushed further back.'))}</li>
       <li>${esc(bi('Quái vật càng tới gần, các chữ cái càng hiện mờ ra để giúp bạn, sát người thì chỉ còn giấu 1 chữ.', 'The closer the monster gets, the more letters fade in to help you, until only one is hidden.'))}</li>
       <li>${esc(bi(`Không nhớ thì quái vật chạm vào bạn: mất 1 tim. Hết ${FG_HEARTS} tim là thua.`, `If you can't remember, the monster reaches you and you lose a heart. Lose all ${FG_HEARTS} and the game ends.`))}</li></ul>
     <p><b>${esc(left ? bi(`Hôm nay còn ${left} từ được tính vào nhiệm vụ ôn tập (tối đa ${FRUIT_QUEST} từ/ngày). Chơi tiếp sau đó vẫn được tính là đã ôn.`, `${left} more words today count toward the review quest (max ${FRUIT_QUEST}/day). After that, playing still counts as review.`)
@@ -3727,7 +3728,7 @@ function fgNext(){
   if(wd === FG.wd && FG.q.length){ FG.q.push(wd); wd = FG.q.shift(); }
   const chars = [...wd.w], need = chars.map((c, j) => fgNeed(c) ? j : -1).filter(j => j >= 0);
   // Thứ tự hiện mờ các chữ: ngẫu nhiên, chữ cuối trong danh sách luôn được giấu.
-  Object.assign(FG, {wd, chars, need, perm: shuffle(need), shown: 0, i: 0, err: 0, helped: 0, st: 'play', msg: ''});
+  Object.assign(FG, {wd, chars, need, perm: shuffle(need), shown: 0, wt: 0, i: 0, err: 0, helped: 0, st: 'play', msg: ''});
   FG.shown = fgShowN(); fgQ();
 }
 // Số chữ được hiện mờ theo khoảng cách quái vật (0 → tối đa số chữ − 1).
@@ -3795,15 +3796,19 @@ function fgSolved(){
   const ok = FG.err <= 1 && FG.helped <= Math.floor(FG.need.length / 3), perfect = !FG.err && !FG.helped;
   fgRecord(ok);
   FG.combo = ok ? FG.combo + 1 : 0;
-  const pts = perfect ? 10 + Math.min(10, (FG.combo - 1) * 2) : ok ? 7 : 3;
+  // Gõ nhanh (tính trên mỗi chữ, không tính lúc tạm dừng) và đúng liên tiếp → ném nhiều quả hơn, quái vật bị đẩy xa hơn.
+  const spl = FG.wt / FG.need.length, fast = !ok ? 0 : spl <= 0.9 ? 2 : spl <= 1.6 ? 1 : 0;
+  const push = Math.min(0.6, (ok ? 0.18 : 0.12) + fast * 0.08 + (ok ? Math.min(4, FG.combo - 1) * 0.05 : 0));
+  const pts = (perfect ? 10 + Math.min(10, (FG.combo - 1) * 2) : ok ? 7 : 3) + fast * 3;
   FG.score += pts;
   FG.st = 'throw'; FG.helpSet = null;
   FG.msg = perfect ? (FG.combo >= 3 ? bi(`Tuyệt vời! Chuỗi ${FG.combo} từ 🔥`, `Awesome! ${FG.combo} in a row 🔥`) : bi('Chính xác! 🎉', 'Correct! 🎉'))
     : ok ? bi('Đúng rồi! 👍', 'Right! 👍') : bi('Làm được rồi! Ôn thêm từ này nhé 💪', 'You got it! Keep practising this one 💪');
+  if(fast) FG.msg = (fast === 2 ? bi('🚀 Siêu nhanh! ', '🚀 Super fast! ') : bi('⚡ Nhanh! ', '⚡ Fast! ')) + FG.msg;
   fgQ(); fgTop(); fgSay(FG.wd.w); fgSnd('yay');
   fgMood('cheer', 1400);
-  const shots = FG.combo >= 3 ? 2 : 1;
-  for(let s = 0; s < shots; s++) fgLater(() => fgThrow(s === shots - 1 ? pts : 0), 250 + s * 220);
+  const shots = Math.min(3, 1 + (FG.combo >= 3 ? 1 : 0) + (fast ? 1 : 0));
+  for(let s = 0; s < shots; s++) fgLater(() => fgThrow(s === shots - 1 ? pts : 0, push / shots), 250 + s * 200);
   fgLater(fgNext, 1700 + shots * 220);
 }
 function fgReached(){
@@ -3830,7 +3835,7 @@ function fgMood(m, ms){
   const me = document.getElementById('fgme'); if(me) me.dataset.m = m;
 }
 // Ném một quả: bay theo đường vòng cung từ tay nhân vật tới quái vật.
-function fgThrow(pts){
+function fgThrow(pts, push){
   const f = document.getElementById('fgf'), me = document.getElementById('fgme'), mon = document.getElementById('fgmon');
   if(!f) return;
   me.classList.add('throw'); setTimeout(() => me.classList.remove('throw'), 260);
@@ -3840,14 +3845,14 @@ function fgThrow(pts){
   f.appendChild(el);
   const mw = mon.offsetWidth, mh = mon.offsetHeight, gy = FG.H - FG.H * 0.1;
   FG.fr.push({el, t: 0, dur: 0.6, x0: me.offsetLeft + me.offsetWidth * 0.7, y0: gy - me.offsetHeight * 0.75,
-    y1: gy - mh * 0.6, arc: Math.min(160, FG.H * 0.3), hit: () => fgHit(pts, mh, gy)});
+    y1: gy - mh * 0.6, arc: Math.min(160, FG.H * 0.3), hit: () => fgHit(pts, mh, gy, push)});
 }
-function fgHit(pts, mh, gy){
+function fgHit(pts, mh, gy, push){
   const f = document.getElementById('fgf'), mon = document.getElementById('fgmon');
   if(!f) return;
   fgSnd('hit');
   mon.classList.remove('hit'); void mon.offsetWidth; mon.classList.add('hit');
-  FG.tgt = Math.min(.9, Math.max(FG.tgt, FG.mon) + 0.28);
+  FG.tgt = Math.min(.92, Math.max(FG.tgt, FG.mon) + push);
   const x = FG.mon * FG.W;
   const pop = document.createElement('div');
   pop.className = 'pop'; pop.textContent = pts ? `+${pts}` : '💥';
@@ -3879,7 +3884,7 @@ function fgLoop(ts){
     const mw = mon.offsetWidth, meR = me.offsetLeft + me.offsetWidth * 0.8, gy = FG.H * 0.9;
     if(FG.tgt > FG.mon + 0.001) FG.mon += (FG.tgt - FG.mon) * Math.min(1, dt * 6);
     else if(FG.st === 'play'){
-      FG.mon -= dt * fgSpeed(); FG.tgt = FG.mon;
+      FG.mon -= dt * fgSpeed(); FG.tgt = FG.mon; FG.wt += dt;
       if(FG.mon * FG.W - mw / 2 <= meR) fgReached();
     }
     // Độ nguy hiểm 0 (xa) → 1 (sát người): quái vật to dần, đỏ dần, bước nhanh hơn; nhân vật đổi nét mặt.
@@ -4747,7 +4752,7 @@ async function downloadVerbTemplate(){
 
 
 // Phiên bản app: phải trùng với CACHE trong sw.js (mochi-vNN). Tăng cả hai mỗi lần sửa app.
-const APP_VERSION = 'v62', APP_DATE = '21/12/2026';
+const APP_VERSION = 'v63', APP_DATE = '21/12/2026';
 // Kiểm tra bản mới: hỏi sw.js trên mạng; nếu có bản mới thì xóa bộ nhớ đệm cũ và tải lại trang.
 async function checkUpdate(btn){
   if(!navigator.onLine){ toast(bi('Đang không có mạng, chưa kiểm tra được.', 'You are offline.')); return; }
