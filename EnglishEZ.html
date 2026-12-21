@@ -655,18 +655,18 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 .fgcard .fgt b{font-size:19px;font-weight:800;color:#d45a00}
 .fgcard .fgt small{font-size:13.5px;color:#6b5a3a}
 .fgcard .fgp{flex:none;background:#ff7a00;color:#fff;font-weight:800;padding:8px 16px;border-radius:99px}
-#fg{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:#1b1f3a;color:#fff;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
-#fg.open{display:flex}
-#fg button{margin:0;width:auto;font:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-#fg .fgtop{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;flex-wrap:wrap}
-#fg .fgback,#fg .fgic{width:42px;height:42px;padding:0;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font-size:20px;line-height:42px;text-align:center}
-#fg .fgtt{flex:1;min-width:150px;display:flex;flex-direction:column;line-height:1.2}
-#fg .fgtt b{font-size:19px;font-weight:800}
-#fg .fgtt small{font-size:12.5px;color:#9fd7ff}
-#fg .fgstat{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#fg .chip{border:2px solid #7ed957;color:#c8f7a8;border-radius:99px;padding:3px 11px;font-weight:800;font-size:14px;white-space:nowrap}
-#fg .chip.full{border-color:#ffcf4a;color:#ffe07a}
-#fg .hearts{font-size:20px;letter-spacing:2px;white-space:nowrap}
+#fg,#gm{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:#1b1f3a;color:#fff;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#fg.open,#gm.open{display:flex}
+:is(#fg,#gm) button{margin:0;width:auto;font:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:is(#fg,#gm) .fgtop{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;flex-wrap:wrap}
+:is(#fg,#gm) .fgback,:is(#fg,#gm) .fgic{width:42px;height:42px;padding:0;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font-size:20px;line-height:42px;text-align:center}
+:is(#fg,#gm) .fgtt{flex:1;min-width:150px;display:flex;flex-direction:column;line-height:1.2}
+:is(#fg,#gm) .fgtt b{font-size:19px;font-weight:800}
+:is(#fg,#gm) .fgtt small{font-size:12.5px;color:#9fd7ff}
+:is(#fg,#gm) .fgstat{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+:is(#fg,#gm) .chip{border:2px solid #7ed957;color:#c8f7a8;border-radius:99px;padding:3px 11px;font-weight:800;font-size:14px;white-space:nowrap}
+:is(#fg,#gm) .chip.full{border-color:#ffcf4a;color:#ffe07a}
+:is(#fg,#gm) .hearts{font-size:20px;letter-spacing:2px;white-space:nowrap}
 #fg .fgfield{position:relative;flex:1;min-height:250px;margin:0 10px;border-radius:22px;overflow:hidden;border:3px solid #a6e36e;background:linear-gradient(180deg,#5cc3f2 0%,#a8e2f7 55%,#d6f3e6 75%)}
 #fg .fgsun{position:absolute;top:18px;right:6%;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,#fff6a8,#ffd84a 62%,#ffc21a);box-shadow:0 0 40px #ffe15a}
 #fg .fgcl{position:absolute;width:120px;height:36px;background:#fff;border-radius:40px;opacity:.9;animation:fgdrift linear infinite}
@@ -720,16 +720,16 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 #fg .fruit{position:absolute;left:0;top:0;font-size:40px;line-height:1;z-index:4;pointer-events:none;will-change:transform}
 #fg .pop{position:absolute;z-index:4;font-weight:900;font-size:26px;color:#fff;-webkit-text-stroke:2px #ff7a00;paint-order:stroke fill;pointer-events:none;animation:fgpop .9s ease-out forwards}
 @keyframes fgpop{from{transform:translate(-50%,0) scale(.6);opacity:1}to{transform:translate(-50%,-70px) scale(1.2);opacity:0}}
-#fg .fgover{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;background:rgba(20,30,60,.55);padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
-#fg .fgover[hidden]{display:none}
-#fg .fgbox{background:#fff;color:#21324a;border-radius:24px;padding:20px 22px;max-width:480px;width:100%;max-height:100%;overflow:auto;text-align:center;box-shadow:0 10px 0 #ffb800,0 20px 40px rgba(0,0,0,.3);border:4px solid #ffcf4a}
-#fg .fgbox h2{margin:0 0 6px;font-size:28px;color:#d45a00}
-#fg .fgbox p{margin:6px 0;font-size:16px;line-height:1.45}
-#fg .fgbox ul{text-align:left;margin:6px 0 0;padding-left:20px;font-size:15px}
-#fg .fgbox .big{font-size:56px;line-height:1.1}
-#fg .fgbtns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
-#fg .fgbtn{padding:12px 24px;border-radius:99px;background:#ff7a00;color:#fff;font-weight:800;font-size:18px;box-shadow:0 5px 0 #c95f00}
-#fg .fgbtn.ghost{background:#e8eef5;color:#33506e;box-shadow:0 5px 0 #c3cfdb}
+:is(#fg,#gm) .fgover{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;background:rgba(20,30,60,.55);padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
+:is(#fg,#gm) .fgover[hidden]{display:none}
+:is(#fg,#gm) .fgbox{background:#fff;color:#21324a;border-radius:24px;padding:20px 22px;max-width:480px;width:100%;max-height:100%;overflow:auto;text-align:center;box-shadow:0 10px 0 #ffb800,0 20px 40px rgba(0,0,0,.3);border:4px solid #ffcf4a}
+:is(#fg,#gm) .fgbox h2{margin:0 0 6px;font-size:28px;color:#d45a00}
+:is(#fg,#gm) .fgbox p{margin:6px 0;font-size:16px;line-height:1.45}
+:is(#fg,#gm) .fgbox ul{text-align:left;margin:6px 0 0;padding-left:20px;font-size:15px}
+:is(#fg,#gm) .fgbox .big{font-size:56px;line-height:1.1}
+:is(#fg,#gm) .fgbtns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+:is(#fg,#gm) .fgbtn{padding:12px 24px;border-radius:99px;background:#ff7a00;color:#fff;font-weight:800;font-size:18px;box-shadow:0 5px 0 #c95f00}
+:is(#fg,#gm) .fgbtn.ghost{background:#e8eef5;color:#33506e;box-shadow:0 5px 0 #c3cfdb}
 #fg .fgkb{padding:8px 6px calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px;align-items:center}
 #fg .kr{display:flex;gap:6px;justify-content:center;width:100%;max-width:820px}
 #fg .k{flex:1;max-width:74px;height:54px;border-radius:12px;background:#f4f7fb;color:#1b2a40;font-size:24px;font-weight:800;line-height:54px;text-align:center;text-transform:lowercase;box-shadow:0 4px 0 #9aa8bb;cursor:pointer}
@@ -780,6 +780,48 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 #fg .fgme .alarm{position:absolute;left:50%;top:-34px;font-size:30px;display:none;transform:translateX(-50%);animation:fgalarm .4s ease-in-out infinite alternate}
 #fg .fgme[data-m="scared"] .alarm{display:block}
 @keyframes fgalarm{to{transform:translateX(-50%) translateY(-6px) scale(1.15)}}
+
+/* ---------- Trò chơi Đào vàng ---------- */
+.fgcard.gmcard{border-color:#e0a82e;background:linear-gradient(120deg,#fff3c4,#f3e2c8);box-shadow:0 6px 0 #c98a12}
+.fgcard.gmcard .fgt b{color:#9a5a00}
+.fgcard.gmcard .fgp{background:#c98a12}
+#gm{background:#2a1d12}
+#gm .fgtt small{color:#ffd98a}
+#gm .gmq{margin:0 10px 8px;background:#fff;color:#3a2a12;border-radius:18px;border:3px solid #ffcf4a;box-shadow:0 5px 0 #c98a12;padding:8px 14px 10px;text-align:center}
+#gm .gmq .lb{font-size:12px;font-weight:800;color:#a86a00;letter-spacing:.5px;text-transform:uppercase}
+#gm .gmq .pr{font-size:26px;font-weight:800;margin-top:2px;display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.25;flex-wrap:wrap}
+#gm .gmq .pr img{width:42px;height:42px;object-fit:cover;border-radius:10px}
+#gm .gmq .pr .ic{font-size:30px}
+#gm .gmq .say{width:40px;height:40px;border-radius:12px;background:#fff2c2;font-size:20px;line-height:40px;padding:0;box-shadow:0 3px 0 #e0b23a}
+#gm .gmq .ans{margin-top:4px;font-weight:800;font-size:16px;color:#d63a3c;min-height:0}
+#gm .gmq .ans.good{color:#2a7a12}
+#gm .gmf{position:relative;flex:1;min-height:260px;margin:0 10px;border-radius:22px;overflow:hidden;border:3px solid #c98a12;touch-action:none;cursor:pointer;
+  background:radial-gradient(circle at 18% 70%,rgba(0,0,0,.12) 0 22px,transparent 23px),radial-gradient(circle at 78% 85%,rgba(0,0,0,.1) 0 30px,transparent 31px),radial-gradient(circle at 60% 45%,rgba(255,255,255,.06) 0 16px,transparent 17px),linear-gradient(180deg,#7a4a24 0%,#5e3618 55%,#43250f 100%)}
+#gm .gmsky{position:absolute;left:0;right:0;top:0;background:linear-gradient(180deg,#7fd0f7,#c4ecfb);border-bottom:8px solid #5aa83a}
+#gm .gmsky::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:6px;background:#8a5a2c}
+#gm .gmsun{position:absolute;top:10px;left:6%;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#fff6a8,#ffd84a 62%,#ffc21a);box-shadow:0 0 30px #ffe15a}
+#gm .gmman{position:absolute;bottom:-6px;width:150px;margin-left:-75px;pointer-events:none}
+#gm .gmman svg{display:block;width:100%;height:auto;overflow:visible}
+#gm .gmman .wh{transform-box:fill-box;transform-origin:50% 50%}
+#gm.reel .gmman .wh{animation:gmspin .5s linear infinite}
+@keyframes gmspin{to{transform:rotate(360deg)}}
+#gm .gmrope{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+#gm .gn{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:2;pointer-events:none}
+#gm .gn.fly{transition:left .75s cubic-bezier(.3,1.4,.5,1),top .75s cubic-bezier(.3,1.4,.5,1)}
+#gm .gn.in{animation:gmin .45s ease-out both}
+@keyframes gmin{from{transform:scale(0) rotate(-30deg);opacity:0}}
+#gm .gn.out{animation:gmout .45s ease-in forwards}
+@keyframes gmout{to{transform:translateY(-60px) scale(.2);opacity:0}}
+#gm .gn.bad .gl{background:#d63a3c}
+#gm .gn.glow .gb{box-shadow:0 0 0 4px #fff,0 0 22px 8px #fff27a}
+#gm .gb{border-radius:46% 54% 42% 58%/55% 45% 55% 45%;background:radial-gradient(circle at 32% 30%,#fffbd0 0 9%,#ffe066 18%,#f4b400 55%,#b87800 100%);box-shadow:inset -4px -5px 0 rgba(120,70,0,.35),0 3px 0 rgba(0,0,0,.25)}
+#gm .gl{max-width:170px;padding:3px 9px;border-radius:10px;background:rgba(30,18,6,.82);color:#fff;font-weight:800;font-size:16px;line-height:1.2;text-align:center;white-space:normal;word-break:break-word}
+#gm .gpop{position:absolute;z-index:5;font-weight:900;font-size:28px;color:#fff;-webkit-text-stroke:2px #c98a12;paint-order:stroke fill;pointer-events:none;animation:fgpop .9s ease-out forwards}
+#gm .gmbar{display:flex;gap:10px;justify-content:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+#gm .gmbtn{padding:12px 22px;border-radius:99px;font-weight:800;font-size:18px;background:#ffcf4a;color:#5a3b00;box-shadow:0 5px 0 #c98a12}
+#gm .gmbtn.skip{background:#ffe1e1;color:#8a2c3c;box-shadow:0 5px 0 #e09a9a}
+#gm.off .gmbar{opacity:.45;pointer-events:none}
+@media (max-height:700px){#gm .gmq .pr{font-size:21px}#gm .gl{font-size:14px}#gm .gmman{width:120px;margin-left:-60px}}
 
 /* ---------- Đề ôn thi (bài kiểm tra trên giấy) ---------- */
 .paper{background:var(--card);border-radius:var(--r);box-shadow:var(--elev);padding:22px 20px 10px;border:var(--pico-border-width) solid var(--line)}
@@ -872,6 +914,7 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 <div id="sheet" onclick="if(event.target===this)closeSheet()"><div class="sh" id="shbody"></div></div>
 <div id="ride" aria-live="assertive"></div>
 <div id="fg"></div>
+<div id="gm"></div>
 <div id="wpop" onclick="if(event.target===this)closeWP()"><div class="wp" id="wpbody" role="dialog" aria-modal="true"></div></div>
 <input type="file" id="importGram" style="display:none" onchange="onImportGrammar(this)">
 <input type="file" id="avatarFile" accept="image/*" style="display:none" onchange="onAvatar(this)">
@@ -1673,7 +1716,7 @@ function reviewView(){
       <div class="stat"><b>+${td.learn}</b><span>${esc(t('st_new'))}</span></div>
       <div class="stat"><b>${td.review}</b><span>${esc(t('st_rev'))}</span></div>
       <div class="stat"><b>${streak()}</b><span>${esc(t('st_streak'))}</span></div>
-    </div>` + fruitCard() + srsPanel(learned(), t('words'), 'startReview', t('review_empty'), t('review_sub'));
+    </div>` + fruitCard() + goldCard() + srsPanel(learned(), t('words'), 'startReview', t('review_empty'), t('review_sub'));
 }
 function startReview(){
   if(capBlocked()) return;
@@ -3957,6 +4000,376 @@ function fgClose(){
   if(S.tab === 'review' && !Q) reviewView();
 }
 document.addEventListener('visibilitychange', () => { if(document.hidden && FG && FG.st === 'play') fgPause(); });
+/* ================= TRÒ CHƠI ĐÀO VÀNG =================
+   Ôn lại từ đã học: màn hình hỏi một từ, đảo chiều mỗi câu (Anh → Việt rồi Việt → Anh).
+   Dưới lòng đất có các cục vàng, mỗi cục ghi một đáp án. Móc câu đung đưa, bé chạm màn hình (hoặc phím cách / ↓)
+   để thả móc. Câu trúng cục vàng đúng → được điểm, sang từ mới. Câu nhầm cục sai → kéo lên, cục vàng bay ra chỗ khác,
+   mất 1 tim (vẫn trả lời tiếp câu đó). Hết tim là thua.
+   Mỗi từ chơi xong đều tính là đã ôn: câu sai / bấm "Không nhớ" → về cấp 1, đúng ngay và đến hạn → lên 1 cấp.
+   Chỉ GOLD_QUEST (10) từ đầu tiên mỗi ngày được cộng vào nhiệm vụ "ôn 40 từ vựng"; chơi tiếp vẫn tính là đã ôn.
+   Không cộng vào giới hạn 100 từ/ngày của phần Ôn tập.
+   DAY[ngày]: ggame = số từ đã ôn bằng trò chơi, gquest = số từ đã cộng vào nhiệm vụ (≤ 10).
+   localStorage "mochi-vi-gold": { best } (tắt/bật âm thanh dùng chung với Ném hoa quả). */
+const GKEY_GOLD = 'mochi-vi-gold', GOLD_QUEST = 10, GM_HEARTS = 3;
+let GM = null, GMS = fixObj(load(GKEY_GOLD, {}));
+function saveGMS(){ store(GKEY_GOLD, GMS); }
+function gmPool(){ return learned().filter(wd => wd.w && wd.vi); }
+function gmQuestDone(){ return Math.min(GOLD_QUEST, today().gquest || 0); }
+function gmQuestLeft(){ return GOLD_QUEST - gmQuestDone(); }
+function gmLater(fn, ms){ const g = GM; setTimeout(() => { if(GM && GM === g) fn(); }, ms); }
+function gmCut(s, n){ s = String(s).trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+function gmNorm(s){ return fgFold(String(s)).replace(/[^a-z0-9]+/g, ' ').trim(); }
+
+// Thẻ mở trò chơi trong tab Ôn tập → Ôn từ vựng.
+function goldCard(){
+  const n = gmPool().length, q = gmQuestDone();
+  return `<button class="fgcard gmcard" onclick="openGold()"><span class="fgi" aria-hidden="true">⛏️</span>
+    <span class="fgt"><b>${esc(bi('Trò chơi Đào vàng', 'Gold Digger game'))}</b>
+      <small>${esc(bi(`Thả móc câu trúng cục vàng có đáp án đúng · Anh ⇄ Việt · ôn ${n} từ đã học`, `Hook the gold with the right answer · English ⇄ Vietnamese · ${n} learned words`))}</small>
+      <small>${esc(bi(`Tính vào nhiệm vụ hôm nay: ${q}/${GOLD_QUEST} từ${q >= GOLD_QUEST ? ' ✅ (chơi tiếp vẫn được ôn)' : ''}`, `Counts toward today's quest: ${q}/${GOLD_QUEST} words${q >= GOLD_QUEST ? ' ✅ (keep playing to review)' : ''}`))}</small></span>
+    <span class="fgp">${esc(bi('Chơi', 'Play'))} ›</span></button>`;
+}
+
+// Người đào vàng + tời quay (tự vẽ). Điểm treo móc ở giữa, sát mép dưới hình.
+const GM_MAN = `<svg viewBox="0 0 150 90" aria-hidden="true">
+  <rect x="44" y="70" width="62" height="12" rx="3" fill="#8a5a2c"/><rect x="50" y="40" width="8" height="34" fill="#a8743e"/><rect x="92" y="40" width="8" height="34" fill="#a8743e"/>
+  <g class="wh"><circle cx="75" cy="52" r="18" fill="#c98a12" stroke="#7a4a14" stroke-width="4"/><path d="M75 34v36M57 52h36M62 39l26 26M88 39l-26 26" stroke="#7a4a14" stroke-width="3"/><circle cx="75" cy="52" r="5" fill="#7a4a14"/></g>
+  <rect x="58" y="74" width="34" height="8" fill="#6b3f18"/>
+  <g transform="translate(108 14)">
+    <rect x="6" y="40" width="9" height="24" rx="4" fill="#2f4a8a"/><rect x="19" y="40" width="9" height="24" rx="4" fill="#2f4a8a"/>
+    <path d="M2 30c0-8 7-12 15-12s15 4 15 12v14H2z" fill="#2fb7a4"/>
+    <rect x="-10" y="26" width="16" height="7" rx="3.5" fill="#2fb7a4" transform="rotate(-25 -2 30)"/><circle cx="-11" cy="33" r="4.5" fill="#ffd2a6"/>
+    <circle cx="17" cy="12" r="12" fill="#ffd2a6"/>
+    <path d="M3 10a14 12 0 0 1 28 0z" fill="#ffcf1a"/><rect x="1" y="8" width="32" height="4" rx="2" fill="#e0a800"/><circle cx="17" cy="3" r="3" fill="#fff6a8"/>
+    <circle cx="12" cy="15" r="2" fill="#2b2b2b"/><circle cx="21" cy="15" r="2" fill="#2b2b2b"/><path d="M13 19q4 3 8 0" stroke="#7a3b2b" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>`;
+
+function openGold(started){
+  if(!gmPool().length){ toast(bi('Học vài từ mới rồi vào chơi nhé! Trò chơi dùng các từ đã học.', 'Learn some words first! The game uses words you have learned.')); return; }
+  if(GM) gmClose();
+  if(FG) fgClose();
+  const el = document.getElementById('gm');
+  GM = {st:'intro', hearts:GM_HEARTS, score:0, n:0, nq:0, combo:0, dir:Math.random() < .5 ? 0 : 1, q:[], miss:[], opts:[],
+    hook:{t:0, a:0, L:0, mode:'swing', grab:null}, last:0, W:0, H:0, sky:0};
+  el.innerHTML = `
+    <div class="fgtop">
+      <button class="fgback" onclick="gmAskExit()" aria-label="${esc(bi('Thoát', 'Exit'))}">‹</button>
+      <div class="fgtt"><b>⛏️ ${esc(bi('Đào vàng', 'Gold Digger'))}</b><small>${esc(bi('Chạm màn hình để thả móc, câu trúng cục vàng có đáp án đúng', 'Tap to drop the hook and catch the gold with the right answer'))}</small></div>
+      <div class="fgstat" id="gmstat"></div>
+      <button class="fgic" id="gmmute" onclick="gmMute()" aria-label="${esc(bi('Âm thanh', 'Sound'))}"></button>
+      <button class="fgic" onclick="gmPause()" aria-label="${esc(bi('Tạm dừng', 'Pause'))}">⏸</button>
+    </div>
+    <div class="gmq" id="gmq" aria-live="polite"></div>
+    <div class="gmf" id="gmf">
+      <div class="gmsky" id="gmsky"><div class="gmsun"></div><div class="gmman" id="gmman">${GM_MAN}</div></div>
+      <svg class="gmrope" id="gmrope" aria-hidden="true"><line id="gmline" stroke="#3a2a12" stroke-width="3"/>
+        <g id="gmclaw"><circle r="6" fill="#6b6b6b" stroke="#333" stroke-width="2"/><path d="M-3 4 Q-16 10 -12 24 M3 4 Q16 10 12 24" stroke="#555" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg>
+      <div class="fgover" id="gmov" hidden></div>
+    </div>
+    <div class="gmbar"><button class="gmbtn" onclick="gmDrop()">⬇ ${esc(bi('Thả móc', 'Drop hook'))}</button><button class="gmbtn skip" onclick="gmGiveUp()">💡 ${esc(bi('Không nhớ', 'Show me'))}</button></div>`;
+  el.classList.add('open');
+  focusMode(true);
+  document.getElementById('gmf').addEventListener('pointerdown', gmTap);
+  document.addEventListener('keydown', gmKey);
+  window.addEventListener('resize', gmMeasure);
+  gmMeasure(); gmTop(); gmMuteIcon();
+  if(started) gmStart(); else gmIntro();
+  GM.raf = requestAnimationFrame(gmLoop);
+}
+function gmMeasure(){
+  const f = document.getElementById('gmf'); if(!GM || !f) return;
+  const oldW = GM.W, oldH = GM.H;
+  GM.W = f.clientWidth; GM.H = f.clientHeight;
+  GM.sky = Math.round(Math.max(64, Math.min(110, GM.H * 0.2)));
+  document.getElementById('gmsky').style.height = GM.sky + 'px';
+  document.getElementById('gmman').style.left = (GM.W / 2) + 'px';
+  GM.L0 = 26;
+  if(!GM.hook.L) GM.hook.L = GM.L0;
+  // Đổi kích thước (xoay iPad) → xếp lại các cục vàng cho vừa sân.
+  if(oldW && (oldW !== GM.W || oldH !== GM.H) && GM.opts.length && GM.st !== 'over') GM.opts.forEach(o => { if(o !== GM.hook.grab) gmPlace(o); });
+}
+function gmIntro(){
+  const left = gmQuestLeft();
+  gmBox(`<div class="big">⛏️💰</div><h2>${esc(bi('Đào vàng', 'Gold Digger'))}</h2>
+    <p>${esc(bi('Mỗi cục vàng dưới đất ghi một đáp án. Đọc từ trên màn hình rồi thả móc câu trúng cục vàng có nghĩa đúng!', 'Each gold nugget shows an answer. Read the word at the top and hook the nugget with the right meaning!'))}</p>
+    <ul><li>${esc(bi('Câu đảo chiều liên tục: Anh → Việt, rồi Việt → Anh.', 'Questions switch: English → Vietnamese, then Vietnamese → English.'))}</li>
+      <li>${esc(bi('Chạm vào sân (hoặc nút ⬇ Thả móc, phím cách) đúng lúc móc chỉ vào cục vàng.', 'Tap the field (or ⬇ Drop hook, or Space) when the hook points at the nugget.'))}</li>
+      <li>${esc(bi(`Câu sai: cục vàng bị kéo lên rồi bay ra chỗ khác, mất 1 tim. Hết ${GM_HEARTS} tim là thua.`, `Wrong nugget: it flies off somewhere else and you lose a heart. Lose all ${GM_HEARTS} and the game ends.`))}</li></ul>
+    <p><b>${esc(left ? bi(`Hôm nay còn ${left} từ được tính vào nhiệm vụ ôn tập (tối đa ${GOLD_QUEST} từ/ngày). Chơi tiếp sau đó vẫn được tính là đã ôn.`, `${left} more words today count toward the review quest (max ${GOLD_QUEST}/day). After that, playing still counts as review.`)
+      : bi(`Đã tính đủ ${GOLD_QUEST} từ vào nhiệm vụ hôm nay. Chơi tiếp vẫn được tính là đã ôn tập nhé!`, `${GOLD_QUEST} words already counted toward today's quest. Playing still counts as review!`))}</b></p>
+    <div class="fgbtns"><button class="fgbtn" onclick="gmStart()">▶ ${esc(bi('Bắt đầu', 'Start'))}</button></div>`);
+}
+function gmBox(html){
+  const ov = document.getElementById('gmov');
+  document.getElementById('gm').classList.toggle('off', !!html);
+  if(!html){ ov.hidden = true; ov.innerHTML = ''; return; }
+  ov.innerHTML = `<div class="fgbox">${html}</div>`; ov.hidden = false;
+}
+function gmStart(){ gmBox(''); gmNext(); }
+function gmTop(){
+  if(!GM) return;
+  const q = gmQuestDone();
+  document.getElementById('gmstat').innerHTML =
+    `<span class="hearts" aria-label="${GM.hearts} ${esc(bi('tim', 'hearts'))}">${'❤️'.repeat(Math.max(0, GM.hearts))}${'🤍'.repeat(GM_HEARTS - Math.max(0, GM.hearts))}</span>
+     <span class="chip ${q >= GOLD_QUEST ? 'full' : ''}" title="${esc(bi('Tính vào nhiệm vụ hôm nay', 'Counted toward today\'s quest'))}">🎯 ${q}/${GOLD_QUEST}</span>
+     <span class="chip">📚 ${esc(bi('Đã ôn', 'Reviewed'))} ${GM.n}</span>
+     <span class="chip full">💰 ${GM.score}</span>`;
+}
+function gmMuteIcon(){ const b = document.getElementById('gmmute'); if(b) b.textContent = FGS.mute ? '🔇' : '🔊'; }
+function gmMute(){ FGS.mute = !FGS.mute; saveFGS(); gmMuteIcon(); }
+function gmSnd(kind){
+  if(!SET.vol || FGS.mute) return;
+  const ac = audioCtx(); if(!ac) return;
+  try{
+    const v = 0.3 * SET.vol / 100 + 0.0001, t = ac.currentTime + 0.01, o = ac.destination;
+    if(kind === 'drop') tone(ac, o, 700, t, 0.35, 'triangle', v * 0.35, 240);
+    else if(kind === 'clank') tone(ac, o, 1200, t, 0.08, 'square', v * 0.25, 600);
+    else if(kind === 'miss') tone(ac, o, 300, t, 0.2, 'sine', v * 0.4, 200);
+    else if(kind === 'good') [[76, 0], [79, .08], [84, .16], [88, .24]].forEach(([n, d]) => tone(ac, o, midi(n), t + d, 0.16, 'triangle', v * 0.55));
+    else if(kind === 'bad') tone(ac, o, 420, t, 0.4, 'sawtooth', v * 0.25, 130);
+    else if(kind === 'over') [[72, 0], [67, .18], [64, .36], [60, .54]].forEach(([n, d]) => tone(ac, o, midi(n), t + d, 0.3, 'triangle', v * 0.6));
+  }catch(e){}
+}
+
+// Chọn từ: ưu tiên từ đến hạn ôn, rồi từ ở cấp thấp; không lặp lại cho tới khi hết lượt.
+function gmNext(){
+  if(!GM) return;
+  if(!GM.q.length){
+    const L = gmPool();
+    GM.q = shuffle(L.filter(isDue)).concat(shuffle(L.filter(wd => !isDue(wd))).sort((a, b) => P[a.k].box - P[b.k].box));
+    if(!GM.q.length) return gmOver();
+  }
+  let wd = GM.q.shift();
+  if(wd === GM.wd && GM.q.length){ GM.q.push(wd); wd = GM.q.shift(); }
+  GM.dir = 1 - GM.dir;   // 0: Anh → Việt (cục vàng ghi nghĩa Việt), 1: Việt → Anh (cục vàng ghi từ Anh)
+  Object.assign(GM, {wd, wrong:0, shown:false, rec:false, st:'play', msg:'', good:false});
+  gmQ(); gmMeasure();   // khung câu hỏi đổi chiều cao → đo lại sân trước khi rải vàng
+  gmBuild();
+  if(GM.dir === 0) fgSay(wd.w);
+}
+function gmLabel(wd){ return GM.dir === 0 ? gmCut(wd.vi, 34) : gmCut(wd.w, 24); }
+// Các đáp án nhiễu: ưu tiên từ đã học, rồi từ cùng bộ, rồi bất kỳ; không trùng chữ hay trùng nghĩa với đáp án đúng.
+function gmDistract(wd, n){
+  const seenW = new Set([gmNorm(wd.w)]), seenV = new Set([gmNorm(wd.vi)]), seenL = new Set([gmNorm(gmLabel(wd))]), out = [];
+  const same = ALL.filter(x => x.m && wd.m && x.m === wd.m);
+  for(const src of [shuffle(gmPool()), shuffle(same), shuffle(ALL)]){
+    for(const x of src){
+      if(out.length >= n) return out;
+      if(!x.w || !x.vi || x === wd) continue;
+      const a = gmNorm(x.w), b = gmNorm(x.vi), c = gmNorm(gmLabel(x));
+      if(!a || !b || seenW.has(a) || seenV.has(b) || seenL.has(c)) continue;
+      seenW.add(a); seenV.add(b); seenL.add(c); out.push(x);
+    }
+  }
+  return out;
+}
+function gmBuild(){
+  const f = document.getElementById('gmf');
+  GM.opts.forEach(o => o.el.remove());
+  const k = Math.min(GM.W < 520 ? 4 : 5, 3 + (GM.n >= 4) + (GM.n >= 10));
+  const words = shuffle([GM.wd].concat(gmDistract(GM.wd, k - 1)));
+  GM.opts = words.map((w, i) => {
+    const el = document.createElement('div');
+    const s = 44 + Math.round(Math.random() * 26);
+    el.className = 'gn in';
+    el.style.animationDelay = (i * 0.07) + 's';
+    el.innerHTML = `<div class="gb" style="width:${s}px;height:${Math.round(s * 0.78)}px"></div><div class="gl" ${GM.dir ? 'lang="en"' : ''}>${esc(gmLabel(w))}</div>`;
+    f.appendChild(el);
+    return {wd: w, ok: w === GM.wd, el, x: 0, y: 0, w: 0, h: 0};
+  });
+  GM.opts.forEach(o => { o.w = o.el.offsetWidth; o.h = o.el.offsetHeight; });
+  // Xếp từ cục to nhất trước cho dễ tìm chỗ.
+  GM.opts.slice().sort((a, b) => b.w * b.h - a.w * a.h).forEach(o => gmPlace(o, true));
+}
+// Tìm chỗ trống ngẫu nhiên dưới lòng đất cho một cục vàng (không chồng lên cục khác).
+function gmPlace(o, fresh){
+  const pad = 10, top = GM.sky + 40, W = GM.W, H = GM.H;
+  const others = GM.opts.filter(p => p !== o && (fresh ? p.placed : true));
+  let best = null, bestD = -1;
+  for(let i = 0; i < 160; i++){
+    const x = pad + Math.random() * Math.max(1, W - o.w - 2 * pad), y = top + Math.random() * Math.max(1, H - top - o.h - pad);
+    let d = 1e9;
+    for(const p of others){
+      const dx = Math.max(0, Math.max(p.x - (x + o.w), x - (p.x + p.w))), dy = Math.max(0, Math.max(p.y - (y + o.h), y - (p.y + p.h)));
+      d = Math.min(d, Math.hypot(dx, dy));
+    }
+    // Không đặt ngay chỗ cũ khi bay ra chỗ khác.
+    if(!fresh) d = Math.min(d, Math.hypot(x - o.x, y - o.y) / 3);
+    if(d > bestD){ best = {x, y}; bestD = d; }
+    if(d >= 18 && i > 20) break;
+  }
+  o.x = best.x; o.y = best.y; o.placed = true;
+  o.el.style.left = o.x + 'px'; o.el.style.top = o.y + 'px';
+}
+function gmQ(){
+  const el = document.getElementById('gmq'); if(!el || !GM.wd) return;
+  const wd = GM.wd;
+  const prompt = GM.dir === 0
+    ? `<span lang="en">${esc(wd.w)}</span><button class="say" onclick="fgSay(GM.wd.w)" aria-label="${esc(bi('Nghe', 'Listen'))}">🔊</button>`
+    : `${wd.img || wd.icon ? `<span class="ic">${pic(wd, '')}</span>` : ''}<span>${esc(gmCut(wd.vi, 70))}</span>`;
+  el.innerHTML = `<div class="lb">${esc(GM.dir === 0 ? bi('🇬🇧 → 🇻🇳 Câu cục vàng có nghĩa tiếng Việt của', '🇬🇧 → 🇻🇳 Hook the Vietnamese meaning of') : bi('🇻🇳 → 🇬🇧 Câu cục vàng có từ tiếng Anh nghĩa là', '🇻🇳 → 🇬🇧 Hook the English word for'))}</div>
+    <div class="pr">${prompt}</div>${GM.msg ? `<div class="ans ${GM.good ? 'good' : ''}">${esc(GM.msg)}</div>` : ''}`;
+}
+function gmTap(e){
+  if(e.target.closest('.fgover')) return;
+  e.preventDefault(); audioCtx(); gmDrop();
+}
+function gmKey(e){
+  if(!GM || e.metaKey || e.ctrlKey || e.altKey) return;
+  if(e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); return GM.st === 'pause' ? gmResume() : gmPause(); }
+  if(e.key === 'Enter' && GM.st === 'over'){ e.preventDefault(); return openGold(true); }
+  if(e.key === 'Enter' && GM.st === 'intro'){ e.preventDefault(); return gmStart(); }
+  if(e.key === ' ' || e.key === 'ArrowDown' || e.key === 'Enter'){ e.preventDefault(); gmDrop(); }
+}
+function gmDrop(){
+  if(!GM || GM.st !== 'play' || GM.hook.mode !== 'swing') return;
+  GM.hook.mode = 'down'; gmSnd('drop');
+}
+// Ghi nhận một từ đã ôn trong trò chơi (cập nhật cấp nhớ + nhiệm vụ ngày). Mỗi từ chỉ ghi một lần.
+function gmRecord(ok){
+  if(GM.rec) return;
+  GM.rec = true;
+  const wd = GM.wd;
+  if(!ok){ applyAnswer(wd, false); if(!GM.miss.includes(wd)) GM.miss.push(wd); }
+  else if(isDue(wd)) applyAnswer(wd, true);
+  GM.n++; bump('review'); bump('ggame');
+  if(gmQuestLeft() > 0){
+    bump('gquest'); bump('rvocab'); GM.nq++;
+    if(!gmQuestLeft()) toast(bi(`🎯 Đã tính đủ ${GOLD_QUEST} từ vào nhiệm vụ hôm nay. Chơi tiếp vẫn được ôn tập nhé!`, `🎯 ${GOLD_QUEST} words counted toward today's quest. Keep playing to review more!`));
+  }
+  if(checkQuests()){ fanfare(); setTimeout(() => toast(bi(`🎉 Hoàn thành nhiệm vụ hôm nay! +${money(DAILY_REWARD)} đã vào quỹ.`, `🎉 Today's quests done! +${money(DAILY_REWARD)} went into your fund.`)), 2300); }
+  renderNav();
+}
+// Móc kéo một cục vàng lên tới miệng hầm.
+function gmLanded(o){
+  if(o.ok){
+    const first = !GM.wrong && !GM.shown;
+    gmRecord(first);
+    GM.combo = first ? GM.combo + 1 : 0;
+    const pts = first ? 10 + Math.min(10, (GM.combo - 1) * 2) : 3;
+    GM.score += pts; GM.st = 'win'; GM.good = true;
+    GM.msg = (first ? (GM.combo >= 3 ? bi(`Tuyệt vời! Chuỗi ${GM.combo} từ 🔥`, `Awesome! ${GM.combo} in a row 🔥`) : bi('Chính xác! 🎉', 'Correct! 🎉')) : bi('Làm được rồi! Ôn thêm từ này nhé 💪', 'You got it! Keep practising this one 💪'))
+      + `  ${GM.wd.w} = ${gmCut(GM.wd.vi, 40)}`;
+    gmSnd('good'); fgSay(GM.wd.w);
+    const f = document.getElementById('gmf'), pop = document.createElement('div');
+    pop.className = 'gpop'; pop.textContent = `+${pts} 💰`;
+    pop.style.left = (GM.W / 2) + 'px'; pop.style.top = (GM.sky + 6) + 'px';
+    f.appendChild(pop); setTimeout(() => pop.remove(), 950);
+    o.el.classList.add('out');
+    GM.opts.filter(p => p !== o).forEach(p => p.el.classList.add('out'));
+    gmQ(); gmTop();
+    gmLater(gmNext, 1700);
+  } else {
+    GM.wrong++; GM.combo = 0; GM.hearts--;
+    gmRecord(false);
+    GM.good = false;
+    GM.msg = `✗ ${bi('Sai rồi', 'Not that one')}: ${o.wd.w} = ${gmCut(o.wd.vi, 40)}`;
+    gmSnd('bad');
+    o.el.classList.add('bad');
+    gmQ(); gmTop();
+    if(GM.hearts <= 0){ GM.st = 'busy'; gmLater(gmOver, 1300); return; }
+    // Cục vàng sai bay ra chỗ khác.
+    GM.st = 'busy';
+    gmLater(() => {
+      o.el.classList.remove('bad'); o.el.classList.add('fly');
+      gmPlace(o, false);
+      gmLater(() => { o.el.classList.remove('fly'); if(GM.st === 'busy') GM.st = 'play'; }, 800);
+    }, 450);
+  }
+}
+// "Không nhớ": tính là quên, cục vàng đúng sáng lên để bé câu nó.
+function gmGiveUp(){
+  if(!GM || GM.st !== 'play' || GM.shown) return;
+  GM.shown = true; GM.combo = 0;
+  gmRecord(false);
+  GM.good = false; GM.msg = bi('Đáp án đang sáng lên, câu nó nhé! ', 'The answer is glowing, hook it! ') + `${GM.wd.w} = ${gmCut(GM.wd.vi, 40)}`;
+  GM.opts.forEach(o => { if(o.ok) o.el.classList.add('glow'); });
+  gmQ(); gmTop(); fgSay(GM.wd.w);
+}
+function gmTip(){
+  const h = GM.hook;
+  return {x: GM.W / 2 + Math.sin(h.a) * h.L, y: GM.sky + Math.cos(h.a) * h.L};
+}
+function gmLoop(ts){
+  if(!GM) return;
+  const dt = GM.last ? Math.min(0.05, (ts - GM.last) / 1000) : 0;
+  GM.last = ts;
+  if(!GM.W) gmMeasure();
+  const h = GM.hook, live = GM.st !== 'pause' && GM.st !== 'intro' && GM.st !== 'over';
+  if(GM.W && live){
+    if(h.mode === 'swing'){
+      // Móc đung đưa, nhanh dần một chút theo số từ đã ôn.
+      h.t += dt * (1.7 + Math.min(GM.n, 30) * 0.02);
+      h.a = Math.sin(h.t) * 1.2;
+      h.L = GM.L0;
+    } else if(h.mode === 'down'){
+      h.L += dt * Math.max(260, GM.H * 0.95);
+      const p = gmTip();
+      const hit = GM.opts.find(o => !o.el.classList.contains('out') && p.x >= o.x - 6 && p.x <= o.x + o.w + 6 && p.y >= o.y - 4 && p.y <= o.y + o.h + 4);
+      if(hit){ h.grab = hit; h.mode = 'up'; gmSnd('clank'); hit.el.classList.remove('fly', 'in'); }
+      else if(p.x < 0 || p.x > GM.W || p.y > GM.H){ h.mode = 'up'; gmSnd('miss'); }
+    } else if(h.mode === 'up'){
+      const big = h.grab ? h.grab.w * h.grab.h : 0;
+      h.L -= dt * (h.grab ? Math.max(220, GM.H * 0.9 - big / 60) : Math.max(320, GM.H * 1.3));
+      if(h.grab){
+        const p = gmTip(), o = h.grab;
+        o.x = p.x - o.w / 2; o.y = p.y + 6;
+        o.el.style.left = o.x + 'px'; o.el.style.top = o.y + 'px';
+      }
+      if(h.L <= GM.L0){
+        h.L = GM.L0; h.mode = 'swing';
+        const o = h.grab; h.grab = null;
+        if(o) gmLanded(o);
+      }
+    }
+  }
+  document.getElementById('gm').classList.toggle('reel', h.mode === 'up');
+  if(GM.W){
+    const p = gmTip(), ln = document.getElementById('gmline'), cl = document.getElementById('gmclaw');
+    if(ln){
+      ln.setAttribute('x1', GM.W / 2); ln.setAttribute('y1', GM.sky - 8);
+      ln.setAttribute('x2', p.x); ln.setAttribute('y2', p.y);
+      cl.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${-h.a * 180 / Math.PI})`);
+    }
+  }
+  GM.raf = requestAnimationFrame(gmLoop);
+}
+function gmPause(){
+  if(!GM || (GM.st !== 'play' && GM.st !== 'busy')) return;
+  GM.pst = GM.st; GM.st = 'pause';
+  gmBox(`<div class="big">⏸</div><h2>${esc(bi('Tạm dừng', 'Paused'))}</h2>
+    <p>${esc(bi(`Đã ôn ${GM.n} từ · 💰 ${GM.score} điểm`, `Reviewed ${GM.n} words · 💰 ${GM.score} points`))}</p>
+    <div class="fgbtns"><button class="fgbtn ghost" onclick="gmEnd()">${esc(bi('Kết thúc', 'End game'))}</button><button class="fgbtn" onclick="gmResume()">▶ ${esc(bi('Chơi tiếp', 'Resume'))}</button></div>`);
+}
+function gmResume(){ if(!GM || GM.st !== 'pause') return; GM.st = GM.pst === 'busy' ? 'play' : GM.pst; GM.last = 0; gmBox(''); }
+function gmAskExit(){ if(!GM) return; if(GM.n && GM.st !== 'over') return gmEnd(); gmClose(); }
+function gmEnd(){ if(!GM) return; if(GM.n) gmOver(); else gmClose(); }
+function gmOver(){
+  if(!GM) return;
+  GM.st = 'over';
+  const best = GMS.best || 0, rec = GM.score > best;
+  if(rec){ GMS.best = GM.score; saveGMS(); }
+  if(GM.hearts <= 0) gmSnd('over'); else fanfare();
+  const miss = GM.miss.slice(0, 6);
+  gmBox(`<div class="big">${GM.hearts > 0 ? '🎉' : '💪'}</div><h2>${esc(GM.hearts > 0 ? bi('Giỏi lắm!', 'Well done!') : bi('Hết tim rồi!', 'Out of hearts!'))}</h2>
+    <p>💰 <b>${GM.score}</b> ${esc(bi('điểm', 'points'))}${rec && GM.score ? ` · <b>${esc(bi('Kỷ lục mới!', 'New record!'))}</b>` : ` · ${esc(bi('Kỷ lục', 'Best'))}: ${best}`}</p>
+    <p>${esc(bi(`Đã ôn ${GM.n} từ, trong đó ${GM.nq} từ được tính vào nhiệm vụ hôm nay (${gmQuestDone()}/${GOLD_QUEST}).`, `Reviewed ${GM.n} words, ${GM.nq} counted toward today's quest (${gmQuestDone()}/${GOLD_QUEST}).`))}</p>
+    ${miss.length ? `<p><b>${esc(bi('Từ cần ôn thêm:', 'Words to practise:'))}</b></p><ul lang="en">${miss.map(wd => `<li><b>${esc(wd.w)}</b> – <span lang="vi">${esc(wd.vi)}</span></li>`).join('')}</ul>` : ''}
+    <div class="fgbtns"><button class="fgbtn ghost" onclick="gmClose()">${esc(bi('Thoát', 'Exit'))}</button><button class="fgbtn" onclick="openGold(true)">🔁 ${esc(bi('Chơi lại', 'Play again'))}</button></div>`);
+}
+function gmClose(){
+  if(GM && GM.raf) cancelAnimationFrame(GM.raf);
+  GM = null;
+  document.removeEventListener('keydown', gmKey);
+  window.removeEventListener('resize', gmMeasure);
+  const el = document.getElementById('gm');
+  el.classList.remove('open', 'off', 'reel'); el.innerHTML = '';
+  focusMode(false);
+  renderNav();
+  if(S.tab === 'review' && !Q) reviewView();
+}
+document.addEventListener('visibilitychange', () => { if(document.hidden && GM && (GM.st === 'play' || GM.st === 'busy')) gmPause(); });
 
 /* ================= TAB SỔ TAY ================= */
 function notebookView(){
@@ -4752,7 +5165,7 @@ async function downloadVerbTemplate(){
 
 
 // Phiên bản app: phải trùng với CACHE trong sw.js (mochi-vNN). Tăng cả hai mỗi lần sửa app.
-const APP_VERSION = 'v63', APP_DATE = '21/12/2026';
+const APP_VERSION = 'v64', APP_DATE = '21/12/2026';
 // Kiểm tra bản mới: hỏi sw.js trên mạng; nếu có bản mới thì xóa bộ nhớ đệm cũ và tải lại trang.
 async function checkUpdate(btn){
   if(!navigator.onLine){ toast(bi('Đang không có mạng, chưa kiểm tra được.', 'You are offline.')); return; }
