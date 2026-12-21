@@ -888,6 +888,7 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 .exact .btn{margin:0}
 @media (max-width:440px){.seg2 button{font-size:14px;padding:10px 3px}}
 @media (max-width:620px){.expass{text-align:left}.exopts.c4,.exopts.c4:not(:has(.exn)){grid-template-columns:repeat(2,1fr)}.exn{grid-column:1/-1;padding:0}.exopts.c2{grid-template-columns:1fr}.paper{padding:16px 12px 8px}}
+#verbadge{position:fixed;right:calc(6px + env(safe-area-inset-right));top:calc(4px + env(safe-area-inset-top));z-index:200;pointer-events:none;font:600 11px/1 system-ui,sans-serif;color:#fff;background:rgba(40,40,60,.45);padding:3px 7px;border-radius:9px;letter-spacing:.3px}
 #nightlock{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#141b3d,#2b2160);color:#fff}
 #nightlock.open{display:flex}
 #nightlock .box{max-width:400px;width:100%;text-align:center}
@@ -903,6 +904,7 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 <div id="settings"></div>
 <div id="modal"><div class="box"><p id="mtext"></p><div id="mbtns"></div></div></div>
 <div id="toast"></div>
+<div id="verbadge" aria-hidden="true"></div>
 <div id="nightlock" role="dialog" aria-modal="true" aria-labelledby="nl-h"><div class="box">
   <div class="moon">🌙</div>
   <h2 id="nl-h"></h2>
@@ -5165,7 +5167,8 @@ async function downloadVerbTemplate(){
 
 
 // Phiên bản app: phải trùng với CACHE trong sw.js (mochi-vNN). Tăng cả hai mỗi lần sửa app.
-const APP_VERSION = 'v64', APP_DATE = '21/12/2026';
+const APP_VERSION = 'v65', APP_DATE = '21/12/2026';
+document.getElementById('verbadge').textContent = APP_VERSION;
 // Kiểm tra bản mới: hỏi sw.js trên mạng; nếu có bản mới thì xóa bộ nhớ đệm cũ và tải lại trang.
 async function checkUpdate(btn){
   if(!navigator.onLine){ toast(bi('Đang không có mạng, chưa kiểm tra được.', 'You are offline.')); return; }
