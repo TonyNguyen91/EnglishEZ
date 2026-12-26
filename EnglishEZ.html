@@ -829,6 +829,8 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 #gm .gn.glow .gb{box-shadow:0 0 0 4px #fff,0 0 22px 8px #fff27a}
 #gm .gb{border-radius:46% 54% 42% 58%/55% 45% 55% 45%;background:radial-gradient(circle at 32% 30%,#fffbd0 0 9%,#ffe066 18%,#f4b400 55%,#b87800 100%);box-shadow:inset -4px -5px 0 rgba(120,70,0,.35),0 3px 0 rgba(0,0,0,.25)}
 #gm .gl{max-width:170px;padding:3px 9px;border-radius:10px;background:rgba(30,18,6,.82);color:#fff;font-weight:800;font-size:16px;line-height:1.2;text-align:center;white-space:normal;word-break:break-word}
+#gm .gn.sm .gl{max-width:110px;font-size:13px;padding:2px 6px}
+#gm .gn.sm .gb{transform:scale(.75);margin:-6px 0}
 #gm .gpop{position:absolute;z-index:5;font-weight:900;font-size:28px;color:#fff;-webkit-text-stroke:2px #c98a12;paint-order:stroke fill;pointer-events:none;animation:fgpop .9s ease-out forwards}
 #gm .gmbar{display:flex;gap:10px;justify-content:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
 #gm .gmbtn{padding:12px 22px;border-radius:99px;font-weight:800;font-size:18px;background:#ffcf4a;color:#5a3b00;box-shadow:0 5px 0 #c98a12}
@@ -4186,7 +4188,7 @@ function openGold(started){
     <div class="gmq" id="gmq" aria-live="polite"></div>
     <div class="gmf" id="gmf">
       <div class="gmsky" id="gmsky"><div class="gmsun"></div><div class="gmman" id="gmman">${GM_MAN}</div></div>
-      <svg class="gmrope" id="gmrope" aria-hidden="true"><line id="gmline" stroke="#3a2a12" stroke-width="3"/>
+      <svg class="gmrope" id="gmrope" aria-hidden="true"><line id="gmaim" stroke="rgba(255,236,160,.6)" stroke-width="2.5" stroke-dasharray="7 9" stroke-linecap="round"/><line id="gmline" stroke="#3a2a12" stroke-width="3"/>
         <g id="gmclaw"><circle r="6" fill="#6b6b6b" stroke="#333" stroke-width="2"/><path d="M-3 4 Q-16 10 -12 24 M3 4 Q16 10 12 24" stroke="#555" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg>
       <div class="fgover" id="gmov" hidden></div>
     </div>
@@ -4210,7 +4212,7 @@ function gmMeasure(){
   GM.L0 = 26;
   if(!GM.hook.L) GM.hook.L = GM.L0;
   // Đổi kích thước (xoay iPad) → xếp lại các cục vàng cho vừa sân.
-  if(oldW && (oldW !== GM.W || oldH !== GM.H) && GM.opts.length && GM.st !== 'over') GM.opts.forEach(o => { if(o !== GM.hook.grab) gmPlace(o); });
+  if(oldW && (oldW !== GM.W || oldH !== GM.H) && GM.opts.length && GM.st !== 'over') gmLayout(GM.opts.filter(o => o !== GM.hook.grab));
 }
 function gmIntro(){
   const left = gmQuestLeft();
@@ -4302,28 +4304,54 @@ function gmBuild(){
     return {wd: w, ok: w === GM.wd, el, x: 0, y: 0, w: 0, h: 0};
   });
   GM.opts.forEach(o => { o.w = o.el.offsetWidth; o.h = o.el.offsetHeight; });
-  // Xếp từ cục to nhất trước cho dễ tìm chỗ.
-  GM.opts.slice().sort((a, b) => b.w * b.h - a.w * a.h).forEach(o => gmPlace(o, true));
-}
-// Tìm chỗ trống ngẫu nhiên dưới lòng đất cho một cục vàng (không chồng lên cục khác).
-function gmPlace(o, fresh){
-  const pad = 10, top = GM.sky + 40, W = GM.W, H = GM.H;
-  const others = GM.opts.filter(p => p !== o && (fresh ? p.placed : true));
-  let best = null, bestD = -1;
-  for(let i = 0; i < 160; i++){
-    const x = pad + Math.random() * Math.max(1, W - o.w - 2 * pad), y = top + Math.random() * Math.max(1, H - top - o.h - pad);
-    let d = 1e9;
-    for(const p of others){
-      const dx = Math.max(0, Math.max(p.x - (x + o.w), x - (p.x + p.w))), dy = Math.max(0, Math.max(p.y - (y + o.h), y - (p.y + p.h)));
-      d = Math.min(d, Math.hypot(dx, dy));
-    }
-    // Không đặt ngay chỗ cũ khi bay ra chỗ khác.
-    if(!fresh) d = Math.min(d, Math.hypot(x - o.x, y - o.y) / 3);
-    if(d > bestD){ best = {x, y}; bestD = d; }
-    if(d >= 18 && i > 20) break;
+  // Sân hẹp không đủ chỗ thì bớt đáp án nhiễu (giữ ít nhất 3 cục) để không cục nào che cục nào.
+  // Nếu vẫn chật (màn hình nhỏ) thì thu nhỏ chữ, rồi mới bớt xuống 2 cục.
+  const tryLay = () => gmLayout(GM.opts) || gmLayout(GM.opts) || gmLayout(GM.opts);
+  const drop = () => { const o = GM.opts.find(p => !p.ok); o.el.remove(); GM.opts.splice(GM.opts.indexOf(o), 1); };
+  while(!tryLay()){
+    if(GM.opts.length > 3) drop();
+    else if(!GM.opts[0].el.classList.contains('sm')) GM.opts.forEach(o => { o.el.classList.add('sm'); o.w = o.el.offsetWidth; o.h = o.el.offsetHeight; });
+    else if(GM.opts.length > 2) drop();
+    else break;
   }
-  o.x = best.x; o.y = best.y; o.placed = true;
+}
+/* Xếp vàng theo "nan quạt": chia góc móc đung đưa thành các múi, mỗi cục nằm gọn trong một múi riêng.
+   Nhờ vậy đường thả móc tới một cục không bao giờ đi xuyên qua cục khác, và không cục nào nằm sát mép
+   ngoài tầm móc. o.sec = số múi; GM_FAN = nửa góc quạt (móc đung đưa tới ±1.2 rad nên luôn với tới). */
+const GM_FAN = 1.0;
+function gmFits(o, th, d, th0, half){
+  const ox = GM.W / 2, oy = GM.sky, pad = 8;
+  const cx = ox + Math.sin(th) * d, cy = oy + Math.cos(th) * d;
+  const x = cx - o.w / 2, y = cy - o.h * 0.35;
+  let bad = Math.max(0, pad - x) + Math.max(0, x + o.w - (GM.W - pad)) + Math.max(0, GM.sky + 30 - y) + Math.max(0, y + o.h - (GM.H - pad));
+  // Góc nhìn từ điểm treo móc tới 4 góc của cục vàng phải nằm trong múi của nó.
+  [[x, y], [x + o.w, y], [x, y + o.h], [x + o.w, y + o.h]].forEach(([px, py]) => {
+    const a = Math.atan2(px - ox, Math.max(1, py - oy));
+    bad += Math.max(0, Math.abs(a - th0) - half) * 400;
+  });
+  return {x, y, bad};
+}
+function gmSlot(o){
+  const k = GM.opts.length, step = 2 * GM_FAN / k, half = step / 2 * 0.9;
+  const th0 = -GM_FAN + step * (o.sec + 0.5);
+  const dMax = Math.hypot(GM.W / 2, GM.H - GM.sky);
+  let best = null;
+  for(let i = 0; i < 90; i++){
+    const th = th0 + (Math.random() - 0.5) * step * 0.3, d = 60 + Math.random() * (dMax - 60);
+    const r = gmFits(o, th, d, th0, half);
+    if(!best || r.bad < best.bad) best = r;
+    if(best.bad === 0 && i > 25) break;
+  }
+  o.x = best.x; o.y = best.y; o.ok0 = best.bad === 0;
   o.el.style.left = o.x + 'px'; o.el.style.top = o.y + 'px';
+  return o.ok0;
+}
+function gmLayout(list){
+  const secs = shuffle(GM.opts.map((_, i) => i));
+  if(list === GM.opts) GM.opts.forEach((o, i) => { o.sec = secs[i]; });
+  let ok = true;
+  list.forEach(o => { if(!gmSlot(o)) ok = false; });
+  return ok;
 }
 function gmQ(){
   const el = document.getElementById('gmq'); if(!el || !GM.wd) return;
@@ -4395,9 +4423,14 @@ function gmLanded(o){
     // Cục vàng sai bay ra chỗ khác.
     GM.st = 'busy';
     gmLater(() => {
-      o.el.classList.remove('bad'); o.el.classList.add('fly');
-      gmPlace(o, false);
-      gmLater(() => { o.el.classList.remove('fly'); if(GM.st === 'busy') GM.st = 'play'; }, 800);
+      // Đổi múi với một cục khác → cả hai bay sang chỗ mới, vẫn không che nhau.
+      const others = GM.opts.filter(p => p !== o), p = others[Math.floor(Math.random() * others.length)];
+      o.el.classList.remove('bad');
+      const moving = p ? [o, p] : [o];
+      if(p) [o.sec, p.sec] = [p.sec, o.sec];
+      moving.forEach(q => q.el.classList.add('fly'));
+      gmLayout(moving);
+      gmLater(() => { moving.forEach(q => q.el.classList.remove('fly')); if(GM.st === 'busy') GM.st = 'play'; }, 800);
     }, 450);
   }
 }
@@ -4449,7 +4482,13 @@ function gmLoop(ts){
   }
   document.getElementById('gm').classList.toggle('reel', h.mode === 'up');
   if(GM.W){
-    const p = gmTip(), ln = document.getElementById('gmline'), cl = document.getElementById('gmclaw');
+    const p = gmTip(), ln = document.getElementById('gmline'), cl = document.getElementById('gmclaw'), aim = document.getElementById('gmaim');
+    // Vạch chấm chỉ hướng móc sẽ đi, giúp bé ngắm trước khi thả.
+    if(aim){
+      const on = h.mode === 'swing' && GM.st === 'play', far = Math.hypot(GM.W, GM.H);
+      aim.style.display = on ? '' : 'none';
+      if(on){ aim.setAttribute('x1', p.x); aim.setAttribute('y1', p.y); aim.setAttribute('x2', GM.W / 2 + Math.sin(h.a) * far); aim.setAttribute('y2', GM.sky + Math.cos(h.a) * far); }
+    }
     if(ln){
       ln.setAttribute('x1', GM.W / 2); ln.setAttribute('y1', GM.sky - 8);
       ln.setAttribute('x2', p.x); ln.setAttribute('y2', p.y);
@@ -5288,7 +5327,7 @@ async function downloadVerbTemplate(){
 
 
 // Phiên bản app: phải trùng với CACHE trong sw.js (mochi-vNN). Tăng cả hai mỗi lần sửa app.
-const APP_VERSION = 'v67', APP_DATE = '26/12/2026';
+const APP_VERSION = 'v68', APP_DATE = '26/12/2026';
 document.getElementById('verbadge').textContent = APP_VERSION;
 // Kiểm tra bản mới: hỏi sw.js trên mạng; nếu có bản mới thì xóa bộ nhớ đệm cũ và tải lại trang.
 async function checkUpdate(btn){
