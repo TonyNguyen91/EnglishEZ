@@ -538,6 +538,22 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 .pend.paid .pa{color:var(--dark)}
 .pend .pa.neg{color:var(--red)}
 .qwarn{background:color-mix(in srgb,var(--red) 10%,var(--card));border:2px solid color-mix(in srgb,var(--red) 40%,transparent);color:var(--red);border-radius:var(--r);padding:12px 14px;margin:8px 0 12px;font-size:15px;font-weight:700}
+.qrest{background:color-mix(in srgb,var(--main) 12%,var(--card));border:2px solid color-mix(in srgb,var(--main) 40%,transparent);border-radius:var(--r);padding:12px 14px;margin:8px 0 12px;font-size:15px;font-weight:700}
+/* chế độ người phát triển */
+.dev{display:block}
+.dev h3{font-size:18px;margin:0 0 4px}
+.dev p{font-size:14px;color:var(--muted);margin:0 0 10px;line-height:1.5}
+.dev .now{font-size:16px;color:var(--ink)}
+.dev .drow{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.dev .drow label{flex:1;min-width:150px;font-size:13px;color:var(--muted);margin:0}
+.dev .drow input{width:100%;margin:4px 0 0}
+.dev .drow .btn{margin:0;width:auto}
+.dev .dchk{display:flex;align-items:flex-start;gap:10px;font-size:14px;margin:12px 0 0}
+.dev .dchk input{width:24px;height:24px;min-width:24px;margin:0}
+.dev .doff{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line,rgba(128,128,128,.25));font-size:15px}
+.dev .doff span{flex:1}
+.dev .doff .btn{margin:0;width:auto;font-size:14px;padding:8px 14px}
+.dev .derr{color:var(--red);font-size:14px;min-height:20px;margin:8px 0 0}
 .fund{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid color-mix(in srgb,var(--main) 45%,transparent);padding:18px;margin:10px 0 6px;text-align:center}
 .fund.neg{border-color:color-mix(in srgb,var(--red) 45%,transparent)}
 .fund .fl{font-size:14px;color:var(--muted);font-weight:700}
@@ -1094,6 +1110,11 @@ function fixRW(v){
   if(o.pen != null && !isObj(o.pen)) o.pen = {};
   if(o.fund != null && !Number.isFinite(+o.fund)) delete o.fund; else if(o.fund != null) o.fund = +o.fund;
   if(o.checked != null && typeof o.checked !== 'string') delete o.checked;
+  // Ngày nghỉ / ngày được khôi phục và số chuỗi do bố mẹ chỉnh tay (chế độ người phát triển).
+  const isDay = k => typeof k === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(k), off = {};
+  Object.entries(fixObj(o.off)).forEach(([k, x]) => { if(isDay(k) && isObj(x)) off[k] = {back: Math.max(0, +x.back || 0), fix: !!x.fix}; });
+  o.off = off;
+  if(!isObj(o.anchor) || !isDay(o.anchor.day) || !Number.isInteger(o.anchor.n) || o.anchor.n < 0) delete o.anchor;
   return o;
 }
 let SET = fixSET(load(SKEY, {}));
@@ -1524,12 +1545,23 @@ function reviewLeft(){ return Math.max(0, REVIEW_CAP - reviewedToday()); }
 function capMsg(){ return bi(`🎯 Hôm nay đã ôn đủ ${REVIEW_CAP} từ — đạt giới hạn rồi! Mai quay lại học tiếp nhé.`, `🎯 You've reviewed ${REVIEW_CAP} words today — daily limit reached! Come back tomorrow.`); }
 function capBlocked(){ if(reviewLeft() > 0) return false; toast(capMsg()); return true; }
 function streak(){
-  const d = new Date();
-  const act = k => DAY[k] && ((DAY[k].learn || 0) + (DAY[k].review || 0) + (DAY[k].vlearn || 0) + (DAY[k].vreview || 0)) > 0;
-  if(!act(dayKey(d))) d.setDate(d.getDate() - 1);
+  const act = k => !!DAY[k] && ((DAY[k].learn || 0) + (DAY[k].review || 0) + (DAY[k].vlearn || 0) + (DAY[k].vreview || 0)) > 0;
+  return streakNow(act);
+}
+// Đếm chuỗi ngược từ ngày k. Ngày nghỉ (RW.off) không cộng vào chuỗi nhưng cũng không làm đứt chuỗi.
+// RW.anchor = {day, n}: bố mẹ đã chỉnh chuỗi thành n ngày tính đến hết ngày "day", nên đếm tới đó là dừng.
+function streakRun(k, done){
   let s = 0;
-  while(act(dayKey(d))){ s++; d.setDate(d.getDate() - 1); }
-  return s;
+  for(;; k = addDays(k, -1)){
+    if(RW.anchor && RW.anchor.day === k) return s + RW.anchor.n;
+    if(done(k)) s++;
+    else if(!RW.off[k]) return s;
+  }
+}
+// Chuỗi hiện tại: hôm nay chưa học thì tính đến hết hôm qua.
+function streakNow(done){
+  const k = dayKey(), today = done(k) || (RW.anchor && RW.anchor.day === k);
+  return streakRun(today ? k : addDays(k, -1), done);
 }
 // Ảnh đại diện: ảnh từ máy (PROF.avatar) hoặc một biểu tượng dễ thương có sẵn (PROF.emoji).
 const AVATARS = ['🐰','🐱','🐼','🦄','🐻','🐥','🦊','🐨','🐸','🐯','🐹','🐧','🐶','🦋','🐙','🐳','🍓','🌸','👸','🧚'];
@@ -3355,7 +3387,9 @@ function closeSheet(){ document.getElementById('sheet').classList.remove('open')
    không hoàn thành nhiệm vụ → −5.000đ/ngày. Quỹ có thể âm.
    Lĩnh tiền: bố mẹ nhập mật khẩu → phát toàn bộ quỹ (khi quỹ > 0), quỹ về 0.
    localStorage "mochi-vi-rewards": { days:{ "YYYY-MM-DD":{amt} }, bonus:[{id, day, n, amt}],
-     fund:number, log:[{ts, day, amt, kind, vi, en}], pen:{ "YYYY-MM-DD": amt }, checked:"YYYY-MM-DD" } */
+     fund:number, log:[{ts, day, amt, kind, vi, en}], pen:{ "YYYY-MM-DD": amt }, checked:"YYYY-MM-DD",
+     off:{ "YYYY-MM-DD":{back, fix} } (ngày nghỉ; back = tiền phạt đã hoàn, fix = ngày được khôi phục chuỗi),
+     anchor:{day, n} (chuỗi do bố mẹ chỉnh tay) } */
 const RKEY = 'mochi-vi-rewards', DAD = 'bố mẹ', KID = 'bé', DAD_PIN = '123456', DAILY_REWARD = 10000;
 const STREAK_LOSS = 50000, IDLE_FINE = 5000;
 const NEW_GOAL = 10, REVIEW_GOAL = 40;   // nhiệm vụ ngày: học 10 từ mới, ôn tối thiểu 40 từ vựng
@@ -3392,13 +3426,7 @@ function questState(){
   list.forEach(q => q.ok = q.cur >= q.goal);
   return {list, n: list.filter(q => q.ok).length, all: list.every(q => q.ok)};
 }
-function rstreak(){
-  const d = new Date();
-  if(!RW.days[dayKey(d)]) d.setDate(d.getDate() - 1);
-  let s = 0;
-  while(RW.days[dayKey(d)]){ s++; d.setDate(d.getDate() - 1); }
-  return s;
-}
+function rstreak(){ return streakNow(k => !!RW.days[k]); }
 // Cộng/trừ vào quỹ tổng và ghi sổ.
 function fundAdd(amt, kind, day, vi, en){
   RW.fund = (RW.fund || 0) + amt;
@@ -3407,7 +3435,7 @@ function fundAdd(amt, kind, day, vi, en){
   if(RW.log.length > 600) RW.log = RW.log.slice(-600);
 }
 function addDays(k, n){ const [y, m, d] = k.split('-').map(Number); return dayKey(new Date(y, m - 1, d + n)); }
-function streakAt(k){ let s = 0; while(RW.days[k]){ s++; k = addDays(k, -1); } return s; }
+function streakAt(k){ return streakRun(k, d => !!RW.days[d]); }
 // Lần đầu chạy bản có quỹ: dồn thưởng chưa duyệt vào quỹ, không phạt ngược các ngày cũ.
 function fundInit(){
   if(typeof RW.fund === 'number') return;
@@ -3426,10 +3454,9 @@ function settleFund(){
   let k = RW.checked || yest, n = 0, changed = false;
   while(k < yest && n++ < 1500){
     k = addDays(k, 1);
-    if(RW.days[k] || RW.pen[k] !== undefined) continue;
-    const prev = addDays(k, -1);
-    if(RW.days[prev]){
-      const len = streakAt(prev);
+    if(RW.days[k] || RW.off[k] || RW.pen[k] !== undefined) continue;
+    const len = streakAt(addDays(k, -1));
+    if(len > 0){
       RW.pen[k] = -STREAK_LOSS;
       fundAdd(-STREAK_LOSS, 'lost', k, `💔 Mất chuỗi ${len} ngày (${dmy(k)})`, `💔 Lost ${len}-day streak (${dmy(k)})`);
     } else if(first && first < k){
@@ -3530,6 +3557,134 @@ function withdraw(){
     toast(bi(`🎉 ${kid()} đã lĩnh ${money(amt)} từ ${DAD}!`, `🎉 ${kid()} received ${money(amt)}!`));
   }, bi('Lĩnh tiền', 'Cash out'));
 }
+
+/* ================= CHẾ ĐỘ NGƯỜI PHÁT TRIỂN =================
+   Mở trong Cài đặt → Bố mẹ bằng mật khẩu bố mẹ; đóng màn hình là khóa lại. Mọi thay đổi về tiền đều ghi vào sổ quỹ. */
+function openDev(){
+  pinAsk(bi('Nhập mật khẩu để vào chế độ người phát triển.', 'Enter the password to open developer mode.'), () => { settleFund(); renderDev(); document.getElementById('settings').scrollTop = 0; }, bi('Mở khóa', 'Unlock'));
+}
+// Tìm lần đứt chuỗi gần nhất (trong 60 ngày): các ngày bị bỏ lỡ và độ dài chuỗi trước đó.
+function lostStreak(){
+  const missed = [];
+  let k = addDays(dayKey(), -1);
+  for(let i = 0; i < 60; i++, k = addDays(k, -1)){
+    const anchored = RW.anchor && RW.anchor.day === k;
+    if(RW.days[k] || anchored){
+      if(missed.length){
+        const len = streakAt(k);
+        return len ? {missed, len, total: len + rstreak(), back: missed.reduce((n, d) => n - ((RW.pen || {})[d] || 0), 0)} : null;
+      }
+      if(anchored) return null;
+    } else if(!RW.off[k]) missed.push(k);
+  }
+  return null;
+}
+// Đánh dấu các ngày là ngày nghỉ (fix = khôi phục chuỗi) và hoàn lại tiền đã phạt của những ngày đó.
+function addOff(days, fix){
+  let back = 0;
+  days.forEach(k => {
+    const amt = -((RW.pen || {})[k] || 0);
+    RW.off[k] = {back: amt, fix};
+    if(amt){ delete RW.pen[k]; back += amt; fundAdd(amt, 'refund', k, `🛠️ Hoàn tiền phạt ngày ${dmy(k)}`, `🛠️ Penalty refunded for ${dmy(k)}`); }
+  });
+  return back;
+}
+function devDone(msg){ saveRW(); renderDev(); renderNav(); toast(msg); }
+function devErr(id, msg){ document.getElementById(id).textContent = msg; }
+function devRestore(){
+  const g = lostStreak();
+  if(!g) return;
+  addOff(g.missed, true);
+  devDone(bi(`🔥 Đã khôi phục chuỗi: ${rstreak()} ngày.`, `🔥 Streak restored: ${rstreak()} days.`));
+}
+// Các mốc thưởng chưa nhận thật mà chuỗi n ngày đã đạt tới.
+function openMiles(n){ return MILESTONES.filter(m => n >= m.n && !RW.bonus.some(b => b.n === m.n && !b.adj)); }
+function devStreakN(){ const v = document.getElementById('dvStreak').value.trim(); return /^\d{1,4}$/.test(v) ? +v : null; }
+function devMilesHint(){
+  const n = devStreakN(), ms = n === null ? [] : openMiles(n), box = document.getElementById('dvMiles');
+  box.style.display = ms.length ? '' : 'none';
+  document.getElementById('dvMilesT').textContent = bi(
+    `Coi như đã nhận thưởng mốc ${ms.map(m => m.n + ' ngày').join(', ')} (không cộng tiền). Bỏ chọn thì ${money(ms.reduce((s, m) => s + m.amt, 0))} sẽ được cộng khi bé xong nhiệm vụ lần tới.`,
+    `Treat the ${ms.map(m => m.n + '-day').join(', ')} bonus as already claimed (no money added). If unticked, ${money(ms.reduce((s, m) => s + m.amt, 0))} is added the next time the quests are finished.`);
+}
+function devSetStreak(){
+  const n = devStreakN(), k = dayKey();
+  if(n === null){ devErr('dvStreakE', bi('Nhập số ngày từ 0 đến 9999.', 'Enter a number of days from 0 to 9999.')); return; }
+  const skip = document.getElementById('dvSkip').checked;
+  RW.bonus = RW.bonus.filter(b => !b.adj);   // chỉnh lại lần nữa thì tính lại các mốc từ đầu
+  if(skip) openMiles(n).forEach(m => RW.bonus.push({id: 'adj' + m.n + ':' + k, day: k, n: m.n, amt: 0, paid: true, adj: true}));
+  RW.anchor = {day: RW.days[k] ? k : addDays(k, -1), n};
+  devDone(bi(`🔥 Đã chỉnh chuỗi thành ${n} ngày.`, `🔥 Streak set to ${n} days.`));
+}
+function devClearStreak(){
+  delete RW.anchor;
+  RW.bonus = RW.bonus.filter(b => !b.adj);
+  devDone(bi(`🔥 Đã bỏ số chỉnh tay, chuỗi tính theo lịch học: ${rstreak()} ngày.`, `🔥 Manual value removed, streak from study history: ${rstreak()} days.`));
+}
+function devSetFund(){
+  const v = document.getElementById('dvFund').value.replace(/[\s.,đ]/g, '').replace('−', '-');
+  if(!/^-?\d{1,9}$/.test(v)){ devErr('dvFundE', bi('Nhập số tiền, ví dụ 150000 hoặc -20000.', 'Enter an amount, for example 150000 or -20000.')); return; }
+  const diff = +v - (RW.fund || 0);
+  if(!diff){ devErr('dvFundE', bi('Số tiền này bằng số đang có trong quỹ.', 'This is already the current amount.')); return; }
+  fundAdd(diff, 'adjust', dayKey(), '🛠️ Bố mẹ điều chỉnh quỹ', '🛠️ Fund adjusted by parent');
+  devDone(bi(`💰 Quỹ hiện có ${money(RW.fund)}.`, `💰 The fund is now ${money(RW.fund)}.`));
+}
+function devAddOff(){
+  const a = document.getElementById('dvFrom').value, b = document.getElementById('dvTo').value || a, days = [];
+  if(!a || b < a){ devErr('dvOffE', bi('Chọn ngày bắt đầu, và ngày kết thúc không được sớm hơn.', 'Pick a start date and an end date that is not earlier.')); return; }
+  let k = a;
+  for(; k <= b && days.length <= 60; k = addDays(k, 1)) days.push(k);
+  if(days.length > 60){ devErr('dvOffE', bi('Mỗi lần chọn tối đa 60 ngày.', 'Pick at most 60 days at a time.')); return; }
+  const fresh = days.filter(d => !RW.off[d] && !RW.days[d]);
+  if(!fresh.length){ devErr('dvOffE', bi('Những ngày này đã là ngày nghỉ hoặc bé đã học xong.', 'These days are already rest days or finished study days.')); return; }
+  const back = addOff(fresh, false);
+  devDone(bi(`🏖️ Đã đặt ${fresh.length} ngày nghỉ${back ? `, hoàn lại ${money(back)}` : ''}.`, `🏖️ ${fresh.length} rest day(s) set${back ? `, ${money(back)} refunded` : ''}.`));
+}
+function devDelOff(k){
+  const x = RW.off[k];
+  if(!x) return;
+  delete RW.off[k];
+  if(x.back){ RW.pen = RW.pen || {}; RW.pen[k] = -x.back; fundAdd(-x.back, 'refund', k, `🛠️ Bỏ ngày nghỉ ${dmy(k)}, tính lại tiền phạt`, `🛠️ Rest day ${dmy(k)} removed, penalty applied again`); }
+  devDone(bi(`Đã bỏ ngày nghỉ ${dmy(k)}.`, `Rest day ${dmy(k)} removed.`));
+}
+function renderDev(){
+  const s = rstreak(), fund = RW.fund || 0, g = lostStreak(), k = dayKey();
+  const offs = Object.keys(RW.off).sort().reverse();
+  const range = g ? (g.missed.length > 1 ? `${dmy(g.missed[g.missed.length - 1])} – ${dmy(g.missed[0])}` : dmy(g.missed[0])) : '';
+  document.getElementById('settings').innerHTML = `
+    <div class="shead"><button class="x" onclick="renderSettings()" aria-label="${esc(bi('Đóng và khóa lại', 'Close and lock'))}">✕</button>🛠️ ${esc(bi('Chế độ người phát triển', 'Developer mode'))}</div>
+    <div class="sbody">
+      ${SET.pinH ? '' : `<div class="qwarn">${esc(bi('⚠️ Đang dùng mật khẩu mặc định 123456. Hãy đổi trong Cài đặt → Bố mẹ để bé không tự vào đây.', '⚠️ Still using the default password 123456. Change it in Settings → Parents so kids cannot get in.'))}</div>`}
+      <section class="card dev"><h3>💔 ${esc(bi('Khôi phục chuỗi bị mất', 'Restore a lost streak'))}</h3>
+        ${g ? `<p>${esc(bi(`Chuỗi ${g.len} ngày bị mất vì bỏ lỡ ${range}. Khôi phục: chuỗi thành ${g.total} ngày${g.back ? `, hoàn lại ${money(g.back)} tiền phạt` : ''}. Ngày bỏ lỡ không cộng thêm vào chuỗi.`, `The ${g.len}-day streak was lost on ${range}. Restoring makes it ${g.total} days${g.back ? ` and refunds ${money(g.back)}` : ''}. Missed days do not add to the streak.`))}</p>
+          <button class="btn" style="margin:0" id="dvRestore" onclick="devRestore()">🔥 ${esc(bi('Khôi phục chuỗi', 'Restore streak'))}</button>`
+          : `<p style="margin:0">${esc(bi('Không có chuỗi nào bị mất gần đây.', 'No streak was lost recently.'))}</p>`}
+      </section>
+      <section class="card dev"><h3>🔥 ${esc(bi('Chỉnh chuỗi ngày', 'Adjust the streak'))}</h3>
+        <p class="now">${esc(bi('Chuỗi hiện tại: ', 'Current streak: '))}<b>${s} ${esc(bi('ngày', 'days'))}</b></p>
+        <div class="drow"><label>${esc(bi('Số ngày mới', 'New number of days'))}<input id="dvStreak" type="text" inputmode="numeric" maxlength="4" value="${s}" oninput="devMilesHint()"></label>
+          <button class="btn" onclick="devSetStreak()">${esc(bi('Lưu chuỗi', 'Save streak'))}</button></div>
+        <label class="dchk" id="dvMiles" style="display:none"><input id="dvSkip" type="checkbox" checked><span id="dvMilesT"></span></label>
+        <div class="derr" id="dvStreakE" role="alert"></div>
+        ${RW.anchor ? `<button class="btn ghost" style="margin:0" onclick="devClearStreak()">↺ ${esc(bi('Bỏ số chỉnh tay, tính theo lịch học', 'Remove manual value, use study history'))}</button>` : ''}
+      </section>
+      <section class="card dev"><h3>💰 ${esc(bi('Chỉnh tiền trong quỹ', 'Adjust the fund'))}</h3>
+        <p class="now">${esc(bi('Quỹ hiện có: ', 'Current fund: '))}<b>${money(fund)}</b></p>
+        <div class="drow"><label>${esc(bi('Số tiền mới (đồng)', 'New amount (đ)'))}<input id="dvFund" type="text" inputmode="text" maxlength="14" value="${fund}"></label>
+          <button class="btn" onclick="devSetFund()">${esc(bi('Lưu số tiền', 'Save amount'))}</button></div>
+        <div class="derr" id="dvFundE" role="alert"></div>
+      </section>
+      <section class="card dev"><h3>🏖️ ${esc(bi('Ngày nghỉ', 'Rest days'))}</h3>
+        <p>${esc(bi('Ngày nghỉ không phải học: không mất chuỗi, không bị trừ tiền. Chọn được cả ngày đã qua và ngày sắp tới.', 'No study needed on rest days: the streak is kept and no money is lost. Past and future dates both work.'))}</p>
+        <div class="drow"><label>${esc(bi('Từ ngày', 'From'))}<input id="dvFrom" type="date" value="${k}"></label>
+          <label>${esc(bi('Đến ngày', 'To'))}<input id="dvTo" type="date" value=""></label>
+          <button class="btn" onclick="devAddOff()">${esc(bi('Đặt ngày nghỉ', 'Set rest days'))}</button></div>
+        <div class="derr" id="dvOffE" role="alert"></div>
+        ${offs.map(d => `<div class="doff"><span>${RW.off[d].fix ? '🔥' : '🏖️'} ${dmy(d)}${RW.off[d].fix ? ` · ${esc(bi('đã khôi phục', 'restored'))}` : d === k ? ` · ${esc(bi('hôm nay', 'today'))}` : ''}</span><button class="btn ghost" onclick="devDelOff('${d}')">${esc(bi('Bỏ', 'Remove'))}</button></div>`).join('')}
+      </section>
+    </div>`;
+  devMilesHint();
+}
 function questGo(id){
   const q = questState().list.find(x => x.id === id);
   if(!q || q.ok) return;
@@ -3552,7 +3707,7 @@ function questView(){
   const bubble = td ? bi(`Giỏi quá ${kid()} ơi! +${money(DAILY_REWARD)} đã vào quỹ. Hẹn gặp lại ngày mai nhé!`, `Great job ${kid()}! +${money(DAILY_REWARD)} went into your fund. See you tomorrow!`)
     : fund < 0 ? bi(`Quỹ đang âm ${money(fund)}. Học đều mỗi ngày để kéo quỹ lên nào!`, `Your fund is ${money(fund)}. Study every day to bring it back up!`)
     : bi(`Hoàn thành hết nhiệm vụ để cộng ${money(DAILY_REWARD)} vào quỹ nhé!`, `Finish every quest to add ${money(DAILY_REWARD)} to your fund!`);
-  const warn = td ? ''
+  const warn = td || RW.off[k] ? ''
     : s > 0 ? bi(`⚠️ Hôm nay chưa xong nhiệm vụ. Nếu bỏ lỡ, ${kid()} sẽ mất chuỗi ${s} ngày và quỹ bị trừ ${money(STREAK_LOSS)}!`, `⚠️ Today's quests aren't done. Miss today and you lose your ${s}-day streak and ${money(STREAK_LOSS)}!`)
     : everLearned ? bi(`⚠️ Chuỗi đã mất. Hôm nay không học sẽ bị trừ ${money(IDLE_FINE)}. Học ngay để bắt đầu chuỗi mới!`, `⚠️ Streak lost. Skip today and lose ${money(IDLE_FINE)}. Study now to start a new streak!`)
     : '';
@@ -3562,6 +3717,7 @@ function questView(){
     <div class="qsec">${esc(bi('Nhiệm vụ hàng ngày', 'Daily quests'))}</div>
     <p class="qsub">${esc(bi(`${st.n}/${st.list.length} hoàn thành`, `${st.n}/${st.list.length} complete`))}</p>
     ${warn ? `<div class="qwarn" role="alert">${esc(warn)}</div>` : ''}
+    ${!td && RW.off[k] ? `<div class="qrest">${esc(bi('🏖️ Hôm nay là ngày nghỉ, không học cũng không mất chuỗi. Nếu vẫn học xong nhiệm vụ thì vẫn được cộng thưởng và cộng chuỗi!', '🏖️ Today is a rest day, so your streak is safe. Finish the quests anyway and you still earn the reward and a streak day!'))}</div>` : ''}
     ${st.list.map(q => `<button class="qcard ${q.ok ? 'ok' : ''}" onclick="questGo('${q.id}')">
       <span class="qchip">${q.ok ? '✓' : esc(bi('Làm ngay', 'Go'))}</span>
       <span class="qi">${q.icon}</span>
@@ -3581,7 +3737,7 @@ function questView(){
       const got = gotMile(m.n), hit = got || s >= m.n, r = Math.min(s, m.n), left = m.n - r;
       return `<div class="mile"><div class="me">${m.icon}</div><b>${esc(bi(m.vi, m.en))}</b><div class="mv">+${money(m.amt)}</div>
         <div class="bar"><i style="width:${hit ? 100 : r/m.n*100}%"></i></div>
-        <small>${esc(hit ? bi('Đã nhận ✓ (chỉ 1 lần)', 'Claimed ✓ (once only)') : bi(`Còn ${left} ngày`, `${left} days to go`))}</small></div>`;
+        <small>${esc(got ? bi('Đã nhận ✓ (chỉ 1 lần)', 'Claimed ✓ (once only)') : hit ? bi('Đủ ngày! Nhận khi xong nhiệm vụ lần tới', 'Reached! Paid when you next finish the quests') : bi(`Còn ${left} ngày`, `${left} days to go`))}</small></div>`;
     }).join('')}${(() => {
       const on = gotMile(YEAR_N), r = s % KEEP_EVERY;
       return `<div class="mile"><div class="me">🏅</div><b>${esc(bi('Duy trì sau 1 năm', 'Keep-up after 1 year'))}</b><div class="mv">+${money(KEEP_DAY)}/${esc(bi('ngày', 'day'))}</div>
@@ -4698,6 +4854,8 @@ If the Voice list above shows a ⭐ or ⭐⭐ voice, pick it.`))}</p></details>
       <div class="sect">🔐 ${esc(bi('Bố mẹ', 'Parents'))}</div>
       <button class="card click" onclick="changePin()"><span class="ci">🔑</span><div class="ct">${esc(bi('Đổi mật khẩu bố mẹ', 'Change parent password'))}<small>${esc(SET.pinH ? bi('Dùng khi lĩnh tiền thưởng.', 'Used to cash out rewards.') : bi('Đang dùng mật khẩu mặc định 123456 – hãy đổi để bé không tự lĩnh tiền.', 'Still using the default 123456 – change it so kids cannot cash out alone.'))}</small></div></button>
 
+      <button class="card click" onclick="openDev()"><span class="ci">🛠️</span><div class="ct">${esc(bi('Chế độ người phát triển', 'Developer mode'))}<small>${esc(bi('Chỉnh chuỗi ngày, khôi phục chuỗi bị mất, chỉnh tiền trong quỹ, đặt ngày nghỉ. Cần mật khẩu bố mẹ.', 'Adjust the streak, restore a lost streak, change the fund, set rest days. Needs the parent password.'))}</small></div></button>
+
       <div class="sect">${esc(t('s_data'))}</div>
       <button class="card click" onclick="checkUpdate(this)"><span class="ci">🆕</span><div class="ct">${esc(bi(`Phiên bản ${APP_VERSION}`, `Version ${APP_VERSION}`))}<small>${esc(bi(`Cập nhật ngày ${APP_DATE}. Bấm để kiểm tra và tải bản mới nhất.`, `Updated ${APP_DATE}. Tap to check for and load the latest version.`))}</small></div></button>
       <button class="card click" onclick="exportProfile()"><span class="ci">📤</span><div class="ct">${esc(t('export'))}<small>${esc(t('export_desc'))}</small></div></button>
@@ -5353,7 +5511,7 @@ async function downloadVerbTemplate(){
 
 
 // Phiên bản app: phải trùng với CACHE trong sw.js (mochi-vNN). Tăng cả hai mỗi lần sửa app.
-const APP_VERSION = 'v69', APP_DATE = '26/12/2026';
+const APP_VERSION = 'v70', APP_DATE = '26/12/2026';
 document.getElementById('verbadge').textContent = APP_VERSION;
 // Kiểm tra bản mới: hỏi sw.js trên mạng; nếu có bản mới thì xóa bộ nhớ đệm cũ và tải lại trang.
 async function checkUpdate(btn){
