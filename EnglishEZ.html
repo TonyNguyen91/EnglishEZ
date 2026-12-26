@@ -1112,7 +1112,7 @@ function fixRW(v){
   if(o.checked != null && typeof o.checked !== 'string') delete o.checked;
   // Ngày nghỉ / ngày được khôi phục và số chuỗi do bố mẹ chỉnh tay (chế độ người phát triển).
   const isDay = k => typeof k === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(k), off = {};
-  Object.entries(fixObj(o.off)).forEach(([k, x]) => { if(isDay(k) && isObj(x)) off[k] = {back: Math.max(0, +x.back || 0), fix: !!x.fix}; });
+  Object.entries(fixObj(o.off)).forEach(([k, x]) => { if(isDay(k) && isObj(x)) off[k] = {back: Math.max(0, +x.back || 0), fix: !!x.fix, grace: !!x.grace}; });
   o.off = off;
   if(!isObj(o.anchor) || !isDay(o.anchor.day) || !Number.isInteger(o.anchor.n) || o.anchor.n < 0) delete o.anchor;
   return o;
@@ -3383,12 +3383,14 @@ function closeSheet(){ document.getElementById('sheet').classList.remove('open')
    Thưởng chuỗi (mỗi mốc chỉ nhận 1 lần duy nhất): 10 ngày +200.000đ, 1 tháng (30 ngày) +500.000đ,
    3 tháng (90 ngày) +1.000.000đ, 6 tháng (180 ngày) +1.500.000đ, 1 năm (365 ngày) +2.000.000đ.
    Sau khi đã nhận thưởng 1 năm: mỗi ngày duy trì chuỗi +2.000đ, cộng dồn và trả mỗi 10 ngày (+20.000đ).
-   Phạt: bỏ lỡ 1 ngày khi đang có chuỗi → mất chuỗi, quỹ −50.000đ. Sau khi mất chuỗi, mỗi ngày tiếp theo
+   Phạt: bỏ lỡ đủ số ngày liền theo MISS_LIMIT (chuỗi dưới 1 tháng: 1 ngày; từ 1 tháng: 2; từ 3 tháng: 3; từ 1 năm: 5)
+   → mất chuỗi, quỹ −50.000đ. Các ngày bỏ lỡ trước đó không bị trừ tiền và không cộng vào chuỗi. Sau khi mất chuỗi, mỗi ngày tiếp theo
    không hoàn thành nhiệm vụ → −5.000đ/ngày. Quỹ có thể âm.
    Lĩnh tiền: bố mẹ nhập mật khẩu → phát toàn bộ quỹ (khi quỹ > 0), quỹ về 0.
    localStorage "mochi-vi-rewards": { days:{ "YYYY-MM-DD":{amt} }, bonus:[{id, day, n, amt}],
      fund:number, log:[{ts, day, amt, kind, vi, en}], pen:{ "YYYY-MM-DD": amt }, checked:"YYYY-MM-DD",
-     off:{ "YYYY-MM-DD":{back, fix} } (ngày nghỉ; back = tiền phạt đã hoàn, fix = ngày được khôi phục chuỗi),
+     off:{ "YYYY-MM-DD":{back, fix} } (ngày nghỉ; back = tiền phạt đã hoàn, fix = ngày được khôi phục chuỗi,
+     grace = ngày bỏ lỡ được bỏ qua nhờ chuỗi dài),
      anchor:{day, n} (chuỗi do bố mẹ chỉnh tay) } */
 const RKEY = 'mochi-vi-rewards', DAD = 'bố mẹ', KID = 'bé', DAD_PIN = '123456', DAILY_REWARD = 10000;
 const STREAK_LOSS = 50000, IDLE_FINE = 5000;
@@ -3402,6 +3404,9 @@ const MILESTONES = [
 ];
 const KEEP_DAY = 2000, KEEP_EVERY = 10;   // sau mốc 1 năm: 2.000đ/ngày duy trì, trả mỗi 10 ngày
 const YEAR_N = 365;
+// Chuỗi càng dài càng khó mất: số ngày bỏ lỡ liền nhau thì mất chuỗi.
+const MISS_LIMIT = [{n:365, miss:5}, {n:90, miss:3}, {n:30, miss:2}];
+function missLimit(len){ const r = MISS_LIMIT.find(x => len >= x.n); return r ? r.miss : 1; }
 function gotMile(n){ return RW.bonus.some(b => b.n === n); }
 let RW = fixRW(load(RKEY, {}));
 function saveRW(){ store(RKEY, RW); }
@@ -3436,6 +3441,12 @@ function fundAdd(amt, kind, day, vi, en){
 }
 function addDays(k, n){ const [y, m, d] = k.split('-').map(Number); return dayKey(new Date(y, m - 1, d + n)); }
 function streakAt(k){ return streakRun(k, d => !!RW.days[d]); }
+// Số ngày bỏ lỡ liền nhau (đã được bỏ qua nhờ chuỗi dài) tính đến hết ngày k; ngày nghỉ ở giữa không tính.
+function missedRun(k){
+  let n = 0;
+  for(; !RW.days[k] && RW.off[k] && !RW.off[k].fix && !(RW.anchor && RW.anchor.day === k); k = addDays(k, -1)) if(RW.off[k].grace) n++;
+  return n;
+}
 // Lần đầu chạy bản có quỹ: dồn thưởng chưa duyệt vào quỹ, không phạt ngược các ngày cũ.
 function fundInit(){
   if(typeof RW.fund === 'number') return;
@@ -3455,8 +3466,10 @@ function settleFund(){
   while(k < yest && n++ < 1500){
     k = addDays(k, 1);
     if(RW.days[k] || RW.off[k] || RW.pen[k] !== undefined) continue;
-    const len = streakAt(addDays(k, -1));
-    if(len > 0){
+    const prev = addDays(k, -1), len = streakAt(prev);
+    if(len > 0 && missedRun(prev) + 1 < missLimit(len)){
+      RW.off[k] = {back: 0, fix: false, grace: true};   // chuỗi dài: chưa mất, chưa phạt
+    } else if(len > 0){
       RW.pen[k] = -STREAK_LOSS;
       fundAdd(-STREAK_LOSS, 'lost', k, `💔 Mất chuỗi ${len} ngày (${dmy(k)})`, `💔 Lost ${len}-day streak (${dmy(k)})`);
     } else if(first && first < k){
@@ -3635,7 +3648,7 @@ function devAddOff(){
   let k = a;
   for(; k <= b && days.length <= 60; k = addDays(k, 1)) days.push(k);
   if(days.length > 60){ devErr('dvOffE', bi('Mỗi lần chọn tối đa 60 ngày.', 'Pick at most 60 days at a time.')); return; }
-  const fresh = days.filter(d => !RW.off[d] && !RW.days[d]);
+  const fresh = days.filter(d => (!RW.off[d] || RW.off[d].grace) && !RW.days[d]);
   if(!fresh.length){ devErr('dvOffE', bi('Những ngày này đã là ngày nghỉ hoặc bé đã học xong.', 'These days are already rest days or finished study days.')); return; }
   const back = addOff(fresh, false);
   devDone(bi(`🏖️ Đã đặt ${fresh.length} ngày nghỉ${back ? `, hoàn lại ${money(back)}` : ''}.`, `🏖️ ${fresh.length} rest day(s) set${back ? `, ${money(back)} refunded` : ''}.`));
@@ -3680,7 +3693,7 @@ function renderDev(){
           <label>${esc(bi('Đến ngày', 'To'))}<input id="dvTo" type="date" value=""></label>
           <button class="btn" onclick="devAddOff()">${esc(bi('Đặt ngày nghỉ', 'Set rest days'))}</button></div>
         <div class="derr" id="dvOffE" role="alert"></div>
-        ${offs.map(d => `<div class="doff"><span>${RW.off[d].fix ? '🔥' : '🏖️'} ${dmy(d)}${RW.off[d].fix ? ` · ${esc(bi('đã khôi phục', 'restored'))}` : d === k ? ` · ${esc(bi('hôm nay', 'today'))}` : ''}</span><button class="btn ghost" onclick="devDelOff('${d}')">${esc(bi('Bỏ', 'Remove'))}</button></div>`).join('')}
+        ${offs.map(d => `<div class="doff"><span>${RW.off[d].fix ? '🔥' : RW.off[d].grace ? '🛡️' : '🏖️'} ${dmy(d)}${RW.off[d].grace ? ` · ${esc(bi('bỏ lỡ, chưa mất chuỗi', 'missed, streak kept'))}` : RW.off[d].fix ? ` · ${esc(bi('đã khôi phục', 'restored'))}` : d === k ? ` · ${esc(bi('hôm nay', 'today'))}` : ''}</span>${RW.off[d].grace ? '' : `<button class="btn ghost" onclick="devDelOff('${d}')">${esc(bi('Bỏ', 'Remove'))}</button>`}</div>`).join('')}
       </section>
     </div>`;
   devMilesHint();
@@ -3707,7 +3720,9 @@ function questView(){
   const bubble = td ? bi(`Giỏi quá ${kid()} ơi! +${money(DAILY_REWARD)} đã vào quỹ. Hẹn gặp lại ngày mai nhé!`, `Great job ${kid()}! +${money(DAILY_REWARD)} went into your fund. See you tomorrow!`)
     : fund < 0 ? bi(`Quỹ đang âm ${money(fund)}. Học đều mỗi ngày để kéo quỹ lên nào!`, `Your fund is ${money(fund)}. Study every day to bring it back up!`)
     : bi(`Hoàn thành hết nhiệm vụ để cộng ${money(DAILY_REWARD)} vào quỹ nhé!`, `Finish every quest to add ${money(DAILY_REWARD)} to your fund!`);
+  const lim = missLimit(s), used = missedRun(addDays(k, -1)), left = lim - used;   // còn bỏ lỡ được mấy ngày nữa thì mất chuỗi
   const warn = td || RW.off[k] ? ''
+    : s > 0 && left > 1 ? bi(`⚠️ Hôm nay chưa xong nhiệm vụ. ${used ? `${kid()[0].toUpperCase() + kid().slice(1)} đã bỏ lỡ ${used} ngày. ` : ''}Bỏ lỡ thêm ${left} ngày liền (tính cả hôm nay) là mất chuỗi ${s} ngày và quỹ bị trừ ${money(STREAK_LOSS)}!`, `⚠️ Today's quests aren't done. ${used ? `${used} day(s) already missed. ` : ''}Miss ${left} more days in a row (today included) and you lose your ${s}-day streak and ${money(STREAK_LOSS)}!`)
     : s > 0 ? bi(`⚠️ Hôm nay chưa xong nhiệm vụ. Nếu bỏ lỡ, ${kid()} sẽ mất chuỗi ${s} ngày và quỹ bị trừ ${money(STREAK_LOSS)}!`, `⚠️ Today's quests aren't done. Miss today and you lose your ${s}-day streak and ${money(STREAK_LOSS)}!`)
     : everLearned ? bi(`⚠️ Chuỗi đã mất. Hôm nay không học sẽ bị trừ ${money(IDLE_FINE)}. Học ngay để bắt đầu chuỗi mới!`, `⚠️ Streak lost. Skip today and lose ${money(IDLE_FINE)}. Study now to start a new streak!`)
     : '';
@@ -3732,7 +3747,7 @@ function questView(){
     </div>
 
     <div class="qsec" style="margin-top:22px">${esc(bi('Chuỗi ngày liên tiếp', 'Streak'))} · ${s} ${esc(bi('ngày', 'days'))} 🔥</div>
-    <p class="qsub">${esc(bi(`Ngày nào cũng hoàn thành hết nhiệm vụ để nhận thưởng lớn. Bỏ lỡ một ngày: mất chuỗi và bị trừ ${money(STREAK_LOSS)}. Sau đó mỗi ngày không học bị trừ thêm ${money(IDLE_FINE)}.`, `Finish every quest each day for big bonuses. Miss a day: the streak restarts and you lose ${money(STREAK_LOSS)}. After that, every day without study costs ${money(IDLE_FINE)}.`))}</p>
+    <p class="qsub">${esc(bi(`Ngày nào cũng hoàn thành hết nhiệm vụ để nhận thưởng lớn. Bỏ lỡ một ngày: mất chuỗi và bị trừ ${money(STREAK_LOSS)}. Sau đó mỗi ngày không học bị trừ thêm ${money(IDLE_FINE)}. Chuỗi dài thì khó mất hơn: từ 1 tháng, bỏ lỡ 2 ngày liền mới mất; từ 3 tháng là 3 ngày; từ 1 năm là 5 ngày.`, `Finish every quest each day for big bonuses. Miss a day: the streak restarts and you lose ${money(STREAK_LOSS)}. After that, every day without study costs ${money(IDLE_FINE)}. Longer streaks are safer: from 1 month it takes 2 missed days in a row, from 3 months 3 days, from 1 year 5 days.`))}</p>
     <div class="miles">${MILESTONES.map(m => {
       const got = gotMile(m.n), hit = got || s >= m.n, r = Math.min(s, m.n), left = m.n - r;
       return `<div class="mile"><div class="me">${m.icon}</div><b>${esc(bi(m.vi, m.en))}</b><div class="mv">+${money(m.amt)}</div>
@@ -5511,7 +5526,7 @@ async function downloadVerbTemplate(){
 
 
 // Phiên bản app: phải trùng với CACHE trong sw.js (mochi-vNN). Tăng cả hai mỗi lần sửa app.
-const APP_VERSION = 'v70', APP_DATE = '26/12/2026';
+const APP_VERSION = 'v71', APP_DATE = '26/12/2026';
 document.getElementById('verbadge').textContent = APP_VERSION;
 // Kiểm tra bản mới: hỏi sw.js trên mạng; nếu có bản mới thì xóa bộ nhớ đệm cũ và tải lại trang.
 async function checkUpdate(btn){
