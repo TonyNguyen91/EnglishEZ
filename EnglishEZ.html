@@ -3685,11 +3685,11 @@ function endRide(){
    Nhân vật đổi nét mặt theo khoảng cách (vui → lo → sợ → đau khi bị chạm, reo khi ném trúng).
    Mỗi từ chơi xong đều tính là đã ôn: quên (quái vật chạm / sai nhiều / phải nhìn nhiều chữ hiện mờ) → về cấp 1,
    nhớ và đến hạn → lên 1 cấp.
-   Chỉ FRUIT_QUEST (20) từ đầu tiên mỗi ngày được cộng vào nhiệm vụ "ôn 40 từ vựng"; chơi tiếp vẫn tính là đã ôn.
+   Chỉ FRUIT_QUEST (10) từ đầu tiên mỗi ngày được cộng vào nhiệm vụ "ôn 40 từ vựng"; chơi tiếp vẫn tính là đã ôn.
    Không cộng vào giới hạn 100 từ/ngày của phần Ôn tập, để trò chơi không làm khoá phần ôn chính.
-   DAY[ngày]: fgame = số từ đã ôn bằng trò chơi, fquest = số từ đã cộng vào nhiệm vụ (≤ 20).
+   DAY[ngày]: fgame = số từ đã ôn bằng trò chơi, fquest = số từ đã cộng vào nhiệm vụ (≤ 10).
    localStorage "mochi-vi-fruit": { best, mute } */
-const FKEY = 'mochi-vi-fruit', FRUIT_QUEST = 20, FG_HEARTS = 3, FG_START = .88;
+const FKEY = 'mochi-vi-fruit', FRUIT_QUEST = 10, FG_HEARTS = 3, FG_START = .88;
 const FRUITS = ['🍎','🍊','🍌','🍉','🍓','🍇','🍐','🍑','🥭','🍍','🍒','🥝'];
 let FG = null, FGS = fixObj(load(FKEY, {}));
 function saveFGS(){ store(FKEY, FGS); }
@@ -5288,7 +5288,7 @@ async function downloadVerbTemplate(){
 
 
 // Phiên bản app: phải trùng với CACHE trong sw.js (mochi-vNN). Tăng cả hai mỗi lần sửa app.
-const APP_VERSION = 'v66', APP_DATE = '21/12/2026';
+const APP_VERSION = 'v67', APP_DATE = '26/12/2026';
 document.getElementById('verbadge').textContent = APP_VERSION;
 // Kiểm tra bản mới: hỏi sw.js trên mạng; nếu có bản mới thì xóa bộ nhớ đệm cũ và tải lại trang.
 async function checkUpdate(btn){
