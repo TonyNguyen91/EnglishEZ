@@ -250,7 +250,7 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 .spw{display:inline-flex;gap:6px;white-space:nowrap}.spgap{width:22px}
 .spfix{align-self:flex-end;font-size:26px;font-weight:700;padding:0 2px}
 .spslot{width:44px;height:54px;padding:0;border:none;border-bottom:4px solid var(--line);border-radius:10px 10px 4px 4px;background:var(--soft);font-size:28px;font-weight:700;color:var(--ink);text-transform:none}
-.spslot:disabled{opacity:1}.spslot.cur{border-bottom-color:var(--main)}.spslot.on{background:var(--card);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.spslot:disabled{opacity:1}.spslot.hint{display:inline-flex;align-items:center;justify-content:center;color:var(--main);background:color-mix(in srgb,var(--main) 10%,var(--card));border-bottom-color:color-mix(in srgb,var(--main) 45%,var(--line))}.spslot.cur{border-bottom-color:var(--main)}.spslot.on{background:var(--card);box-shadow:0 2px 6px rgba(0,0,0,.08)}
 .spslot.right{border-bottom-color:var(--pico-ins-color);background:color-mix(in srgb,var(--pico-ins-color) 18%,var(--card))}
 .spslot.wrong{border-bottom-color:var(--red);background:color-mix(in srgb,var(--red) 15%,var(--card))}
 .sptiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:4px auto 14px;max-width:560px}
@@ -2512,10 +2512,36 @@ function canSpell(w){
   return /^[A-Za-z][A-Za-z '’.-]*$/.test(w) && n >= 2 && n <= 14;
 }
 const isLetter = c => /[A-Za-z]/.test(c);
+// Ôn từ vựng (Tung 26/12): nửa ghép chữ, nửa trắc nghiệm, xen kẽ nhau. Mỗi từ ghép được có
+// 1 câu ghép chữ + 1 câu trắc nghiệm (nghĩa hoặc điền từ); câu trắc nghiệm của một từ luôn đến
+// SAU câu ghép chữ của chính từ đó, để con tự nhớ cách viết trước khi nhìn thấy từ.
+function reviewMix(words){
+  const mc = wd => ({t: wd.ex && reW(wd.w).test(wd.ex) && Math.random() < 0.5 ? 'fill' : 'mean', wd});
+  const ws = shuffle(words), sp = ws.filter(wd => canSpell(wd.w)), other = ws.filter(wd => !canSpell(wd.w));
+  const out = [];
+  sp.forEach((wd, i) => { out.push({t:'spell', wd}); if(i) out.push(mc(sp[i-1])); });
+  if(sp.length) out.push(mc(sp[sp.length-1]));
+  // Từ không ghép được (quá dài, có ký tự lạ): chỉ trắc nghiệm, chèn vào chỗ ngẫu nhiên.
+  other.forEach(wd => out.splice(Math.floor(Math.random() * (out.length + 1)), 0, mc(wd)));
+  return out;
+}
+// Chọn sẵn vài ô gợi ý: luôn có chữ đầu, thêm khoảng 1/4 số chữ còn lại; luôn để trống ít nhất 2 ô.
+function spellHints(n){
+  const want = Math.min(Math.max(1, Math.round(n / 4)), n - 2), h = new Set([0]);
+  const rest = shuffle([...Array(n).keys()].slice(1));
+  while(h.size < want && rest.length) h.add(rest.pop());
+  return [...Array(n).keys()].map(j => want > 0 && h.has(j));
+}
 function spellView(q){
   const wd = q.wd;
-  if(!q.opts){ q.ans = wd.w; q.opts = shuffle([...wd.w].filter(isLetter)); }
-  if(!q.fill) q.fill = q.opts.map(() => null);
+  if(!q.opts){
+    q.ans = wd.w;
+    const ls = [...wd.w].filter(isLetter);
+    q.hint = spellHints(ls.length);
+    q.opts = shuffle(ls.filter((c, j) => !q.hint[j]));
+  }
+  // Ô gợi ý = -1 (điền sẵn, không gỡ được); ô trống = null; ô đã ghép = số thứ tự chữ cái trong q.opts.
+  if(!q.fill) q.fill = q.hint.map(h => h ? -1 : null);
   focusMode(true);
   app.innerHTML = `
     ${topBar(Q.done, Q.total, 'endSession()')}
@@ -2548,10 +2574,11 @@ function spellDraw(q){
   slots.innerHTML = q.ans.split(' ').map(part => `<span class="spw">${[...part].map(c => {
     if(!isLetter(c)) return `<span class="spfix">${esc(c)}</span>`;
     const k = j++, ti = q.fill[k];
+    if(ti === -1) return `<span class="spslot hint">${esc(c)}</span>`;
     return `<button type="button" class="spslot${ti === null ? '' : ' on'}" data-j="${k}" onclick="spellUndo(${k})">${ti === null ? '' : esc(q.opts[ti])}</button>`;
   }).join('')}</span>`).join('<span class="spgap"></span>');
   tiles.innerHTML = q.opts.map((c, i) => `<button type="button" class="sptile" onclick="spellTap(${i})" ${q.fill.includes(i) ? 'disabled' : ''}>${esc(c)}</button>`).join('');
-  const first = slots.querySelector('.spslot:not(.on)');
+  const first = slots.querySelector('.spslot:not(.on):not(.hint)');
   if(first) first.classList.add('cur');
 }
 function spellQ(){
@@ -2569,26 +2596,27 @@ function spellTap(i){
   if(!q.fill.includes(null)){
     // Ghép đủ: dựng lại từ (giữ dấu cách, gạch nối…) rồi chấm.
     let j = 0;
-    const typed = [...q.ans].map(c => isLetter(c) ? q.opts[q.fill[j++]] : c).join('');
+    const typed = [...q.ans].map(c => { if(!isLetter(c)) return c; const ti = q.fill[j++]; return ti === -1 ? c : q.opts[ti]; }).join('');
     setTimeout(() => { if(spellQ() === q) answer(typed); }, 180);
   }
 }
 function spellUndo(k){
   const q = spellQ();
-  if(!q || q.fill[k] === null) return;
+  if(!q || q.fill[k] === null || q.fill[k] === -1) return;
   q.fill[k] = null;
   spellDraw(q);
 }
 function spellBack(){
   const q = spellQ();
   if(!q) return;
-  for(let k = q.fill.length - 1; k >= 0; k--) if(q.fill[k] !== null){ q.fill[k] = null; break; }
+  for(let k = q.fill.length - 1; k >= 0; k--) if(q.fill[k] !== null && q.fill[k] !== -1){ q.fill[k] = null; break; }
   spellDraw(q);
 }
 // Sau khi chấm: tô xanh/đỏ từng ô, khoá chữ cái.
 function spellMark(q){
   const ans = [...q.ans].filter(isLetter);
   document.querySelectorAll('#spslots .spslot').forEach((b, j) => {
+    if(q.fill[j] === -1) return;
     b.disabled = true; b.classList.remove('cur');
     b.classList.add((q.opts[q.fill[j]] || '').toLowerCase() === ans[j].toLowerCase() ? 'right' : 'wrong');
   });
@@ -2610,14 +2638,12 @@ function runQuiz(words, title, backKey, backFn, mode){
   const qs = [];
   if(mode === 'glearn' || mode === 'greview') words.forEach(g => qs.push({t:'gram', g, wd:g.wd, ans:g.ans, opts:shuffle(g.opts)}));
   else if(mode === 'vlearn' || mode === 'vreview') qs.push(...vBuild(words, mode));
+  else if(mode === 'review') qs.push(...reviewMix(words));
   else words.forEach(wd => {
     qs.push({t:'mean', wd});
     if(wd.ex && reW(wd.w).test(wd.ex)) qs.push({t:'fill', wd});
   });
-  // Ôn từ vựng: thêm câu ghép chữ cái thành từ (rèn viết). Đặt lên đầu để con tự nhớ cách viết
-  // trước khi nhìn thấy từ ở các câu trắc nghiệm.
-  const spells = mode === 'review' ? shuffle(words.filter(wd => canSpell(wd.w)).map(wd => ({t:'spell', wd}))) : [];
-  Q = {qs: mode[0] === 'v' ? qs : spells.concat(shuffle(qs)), total: qs.length + spells.length, done: 0, first: 0, ok: 0, lastOk: false, answered: false,
+  Q = {qs: mode[0] === 'v' || mode === 'review' ? qs : shuffle(qs), total: qs.length, done: 0, first: 0, ok: 0, lastOk: false, answered: false,
        title, backKey, backFn, mode, words, res: {}, committed: false, history: [], historyIndex: null};
   quizView();
 }
@@ -5288,7 +5314,7 @@ async function downloadVerbTemplate(){
 
 
 // Phiên bản app: phải trùng với CACHE trong sw.js (mochi-vNN). Tăng cả hai mỗi lần sửa app.
-const APP_VERSION = 'v67', APP_DATE = '26/12/2026';
+const APP_VERSION = 'v68', APP_DATE = '26/12/2026';
 document.getElementById('verbadge').textContent = APP_VERSION;
 // Kiểm tra bản mới: hỏi sw.js trên mạng; nếu có bản mới thì xóa bộ nhớ đệm cũ và tải lại trang.
 async function checkUpdate(btn){
