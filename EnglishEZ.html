@@ -550,9 +550,34 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 .dev .drow .btn{margin:0;width:auto}
 .dev .dchk{display:flex;align-items:flex-start;gap:10px;font-size:14px;margin:12px 0 0}
 .dev .dchk input{width:24px;height:24px;min-width:24px;margin:0}
-.dev .doff{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line,rgba(128,128,128,.25));font-size:15px}
-.dev .doff span{flex:1}
-.dev .doff .btn{margin:0;width:auto;font-size:14px;padding:8px 14px}
+.sbody.wide{max-width:1040px}
+.calhead{display:flex;align-items:center;justify-content:center;gap:18px;margin:4px 0 8px}
+.calhead b{font-size:26px;min-width:80px;text-align:center}
+.calhead .btn{margin:0;width:auto;padding:6px 20px;font-size:22px}
+.callg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin-bottom:12px}
+.callg span{display:flex;align-items:center;gap:7px}
+.callg .cd{width:26px;height:26px;font-size:12px}
+#cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(224px,1fr));gap:20px 22px}
+.cmon>b{display:block;text-align:center;margin-bottom:4px}
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;justify-items:center}
+.cgrid>i{font-style:normal;font-size:11px;font-weight:700;color:var(--muted)}
+.cd{all:unset;box-sizing:border-box;width:100%;max-width:38px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:2.5px solid transparent;font-size:14px;font-style:normal;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cd:focus-visible{outline:2px solid var(--main)}
+.cd.past{color:var(--muted)}
+.cd.today{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.cd.done{background:color-mix(in srgb,var(--main) 20%,transparent)}
+.cd.grace{border:2.5px dashed var(--muted)}
+.cd.rest{border:2.5px solid var(--red);color:var(--red);font-weight:800}
+.cd.rest.fix{border-color:var(--orange);color:var(--orange)}
+.cd.chg{box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 22%,transparent)}
+.cd:disabled{cursor:default}
+.calbar{position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--card);border-top:1px solid rgba(128,128,128,.25);padding:12px 0 calc(6px + env(safe-area-inset-bottom));margin-top:14px;z-index:1}
+.calbar span{flex:1;min-width:150px;font-size:14px;color:var(--muted)}
+.calbar .btn{margin:0;width:auto}
+.buyback{display:flex;flex-direction:column;gap:6px;border:2px solid color-mix(in srgb,var(--orange) 55%,transparent);background:color-mix(in srgb,var(--orange) 10%,var(--card));border-radius:var(--r);padding:14px;margin:8px 0 12px}
+.buyback b{font-size:17px}
+.buyback span{font-size:14px;color:var(--muted)}
+.buyback .cta{margin:6px 0 0;width:100%;font-size:17px;padding:13px}
 .dev .derr{color:var(--red);font-size:14px;min-height:20px;margin:8px 0 0}
 .fund{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid color-mix(in srgb,var(--main) 45%,transparent);padding:18px;margin:10px 0 6px;text-align:center}
 .fund.neg{border-color:color-mix(in srgb,var(--red) 45%,transparent)}
@@ -1112,7 +1137,7 @@ function fixRW(v){
   if(o.checked != null && typeof o.checked !== 'string') delete o.checked;
   // Ngày nghỉ / ngày được khôi phục và số chuỗi do bố mẹ chỉnh tay (chế độ người phát triển).
   const isDay = k => typeof k === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(k), off = {};
-  Object.entries(fixObj(o.off)).forEach(([k, x]) => { if(isDay(k) && isObj(x)) off[k] = {back: Math.max(0, +x.back || 0), fix: !!x.fix, grace: !!x.grace}; });
+  Object.entries(fixObj(o.off)).forEach(([k, x]) => { if(isDay(k) && isObj(x)) off[k] = {back: Math.max(0, +x.back || 0), fix: !!x.fix, grace: !!x.grace, buy: Math.max(0, +x.buy || 0)}; });
   o.off = off;
   if(!isObj(o.anchor) || !isDay(o.anchor.day) || !Number.isInteger(o.anchor.n) || o.anchor.n < 0) delete o.anchor;
   return o;
@@ -3384,16 +3409,19 @@ function closeSheet(){ document.getElementById('sheet').classList.remove('open')
    3 tháng (90 ngày) +1.000.000đ, 6 tháng (180 ngày) +1.500.000đ, 1 năm (365 ngày) +2.000.000đ.
    Sau khi đã nhận thưởng 1 năm: mỗi ngày duy trì chuỗi +2.000đ, cộng dồn và trả mỗi 10 ngày (+20.000đ).
    Phạt: bỏ lỡ đủ số ngày liền theo MISS_LIMIT (chuỗi dưới 1 tháng: 1 ngày; từ 1 tháng: 2; từ 3 tháng: 3; từ 1 năm: 5)
-   → mất chuỗi, quỹ −50.000đ. Các ngày bỏ lỡ trước đó không bị trừ tiền và không cộng vào chuỗi. Sau khi mất chuỗi, mỗi ngày tiếp theo
+   → mất chuỗi, quỹ bị trừ theo LOSS_FINE (dưới 1 tháng 50.000đ; từ 1 tháng 100.000đ; từ 3 tháng 200.000đ; từ 1 năm 500.000đ).
+   Đúng ngày hôm sau ngày mất chuỗi có thể dùng BUY_PRICE trong quỹ để mua lại chuỗi (tiền phạt không hoàn lại). Các ngày bỏ lỡ trước đó không bị trừ tiền và không cộng vào chuỗi. Sau khi mất chuỗi, mỗi ngày tiếp theo
    không hoàn thành nhiệm vụ → −5.000đ/ngày. Quỹ có thể âm.
    Lĩnh tiền: bố mẹ nhập mật khẩu → phát toàn bộ quỹ (khi quỹ > 0), quỹ về 0.
    localStorage "mochi-vi-rewards": { days:{ "YYYY-MM-DD":{amt} }, bonus:[{id, day, n, amt}],
      fund:number, log:[{ts, day, amt, kind, vi, en}], pen:{ "YYYY-MM-DD": amt }, checked:"YYYY-MM-DD",
      off:{ "YYYY-MM-DD":{back, fix} } (ngày nghỉ; back = tiền phạt đã hoàn, fix = ngày được khôi phục chuỗi,
-     grace = ngày bỏ lỡ được bỏ qua nhờ chuỗi dài),
+     grace = ngày bỏ lỡ được bỏ qua nhờ chuỗi dài, buy = số tiền bé đã trả để mua lại ngày đó),
      anchor:{day, n} (chuỗi do bố mẹ chỉnh tay) } */
 const RKEY = 'mochi-vi-rewards', DAD = 'bố mẹ', KID = 'bé', DAD_PIN = '123456', DAILY_REWARD = 10000;
-const STREAK_LOSS = 50000, IDLE_FINE = 5000;
+const IDLE_FINE = 5000, BUY_PRICE = 100000;
+const LOSS_FINE = [{n:365, amt:500000}, {n:90, amt:200000}, {n:30, amt:100000}, {n:0, amt:50000}];
+function lossFine(len){ return LOSS_FINE.find(x => len >= x.n).amt; }
 const NEW_GOAL = 10, REVIEW_GOAL = 40;   // nhiệm vụ ngày: học 10 từ mới, ôn tối thiểu 40 từ vựng
 const MILESTONES = [
   {n:10, amt:200000, icon:'🔥', vi:'10 ngày liên tiếp', en:'10-day streak'},
@@ -3470,8 +3498,9 @@ function settleFund(){
     if(len > 0 && missedRun(prev) + 1 < missLimit(len)){
       RW.off[k] = {back: 0, fix: false, grace: true};   // chuỗi dài: chưa mất, chưa phạt
     } else if(len > 0){
-      RW.pen[k] = -STREAK_LOSS;
-      fundAdd(-STREAK_LOSS, 'lost', k, `💔 Mất chuỗi ${len} ngày (${dmy(k)})`, `💔 Lost ${len}-day streak (${dmy(k)})`);
+      const fine = lossFine(len);
+      RW.pen[k] = -fine;
+      fundAdd(-fine, 'lost', k, `💔 Mất chuỗi ${len} ngày (${dmy(k)})`, `💔 Lost ${len}-day streak (${dmy(k)})`);
     } else if(first && first < k){
       RW.pen[k] = -IDLE_FINE;
       fundAdd(-IDLE_FINE, 'idle', k, `😴 Không học ngày ${dmy(k)}`, `😴 No study on ${dmy(k)}`);
@@ -3574,7 +3603,7 @@ function withdraw(){
 /* ================= CHẾ ĐỘ NGƯỜI PHÁT TRIỂN =================
    Mở trong Cài đặt → Bố mẹ bằng mật khẩu bố mẹ; đóng màn hình là khóa lại. Mọi thay đổi về tiền đều ghi vào sổ quỹ. */
 function openDev(){
-  pinAsk(bi('Nhập mật khẩu để vào chế độ người phát triển.', 'Enter the password to open developer mode.'), () => { settleFund(); renderDev(); document.getElementById('settings').scrollTop = 0; }, bi('Mở khóa', 'Unlock'));
+  pinAsk(bi('Nhập mật khẩu để vào chế độ người phát triển.', 'Enter the password to open developer mode.'), () => { settleFund(); calYear = new Date().getFullYear(); calDiff = {}; renderDev(); document.getElementById('settings').scrollTop = 0; }, bi('Mở khóa', 'Unlock'));
 }
 // Tìm lần đứt chuỗi gần nhất (trong 60 ngày): các ngày bị bỏ lỡ và độ dài chuỗi trước đó.
 function lostStreak(){
@@ -3642,31 +3671,70 @@ function devSetFund(){
   fundAdd(diff, 'adjust', dayKey(), '🛠️ Bố mẹ điều chỉnh quỹ', '🛠️ Fund adjusted by parent');
   devDone(bi(`💰 Quỹ hiện có ${money(RW.fund)}.`, `💰 The fund is now ${money(RW.fund)}.`));
 }
-function devAddOff(){
-  const a = document.getElementById('dvFrom').value, b = document.getElementById('dvTo').value || a, days = [];
-  if(!a || b < a){ devErr('dvOffE', bi('Chọn ngày bắt đầu, và ngày kết thúc không được sớm hơn.', 'Pick a start date and an end date that is not earlier.')); return; }
-  let k = a;
-  for(; k <= b && days.length <= 60; k = addDays(k, 1)) days.push(k);
-  if(days.length > 60){ devErr('dvOffE', bi('Mỗi lần chọn tối đa 60 ngày.', 'Pick at most 60 days at a time.')); return; }
-  const fresh = days.filter(d => (!RW.off[d] || RW.off[d].grace) && !RW.days[d]);
-  if(!fresh.length){ devErr('dvOffE', bi('Những ngày này đã là ngày nghỉ hoặc bé đã học xong.', 'These days are already rest days or finished study days.')); return; }
-  const back = addOff(fresh, false);
-  devDone(bi(`🏖️ Đã đặt ${fresh.length} ngày nghỉ${back ? `, hoàn lại ${money(back)}` : ''}.`, `🏖️ ${fresh.length} rest day(s) set${back ? `, ${money(back)} refunded` : ''}.`));
-}
-function devDelOff(k){
+/* Lịch năm chọn ngày nghỉ: chạm để khoanh tròn / bỏ khoanh, chỉ có hiệu lực khi bấm Lưu.
+   calDiff = {ngày: true (thêm) | false (bỏ)} là các thay đổi chưa lưu. */
+let calYear = 0, calDiff = {};
+function isRest(k){ return !!RW.off[k] && !RW.off[k].grace; }
+function calOn(k){ return k in calDiff ? calDiff[k] : isRest(k); }
+function calClass(k){
   const x = RW.off[k];
-  if(!x) return;
+  return 'cd' + (calOn(k) ? ' rest' + (x && x.fix ? ' fix' : '') : '') + (RW.days[k] ? ' done' : '') + (x && x.grace ? ' grace' : '')
+    + (k in calDiff ? ' chg' : '') + (k === dayKey() ? ' today' : k < dayKey() ? ' past' : '');
+}
+function calHTML(){
+  const wd = SET.lang === 'en' ? ['Mo','Tu','We','Th','Fr','Sa','Su'] : ['T2','T3','T4','T5','T6','T7','CN'];
+  let h = '';
+  for(let m = 0; m < 12; m++){
+    const lead = (new Date(calYear, m, 1).getDay() + 6) % 7, n = new Date(calYear, m + 1, 0).getDate();
+    const name = SET.lang === 'en' ? new Date(calYear, m, 1).toLocaleDateString('en-GB', {month:'long'}) : 'Tháng ' + (m + 1);
+    h += `<div class="cmon"><b>${name}</b><div class="cgrid">${wd.map(x => `<i>${x}</i>`).join('')}${'<span></span>'.repeat(lead)}`;
+    for(let d = 1; d <= n; d++){
+      const k = dayKey(new Date(calYear, m, d));
+      h += `<button class="${calClass(k)}" data-d="${k}" aria-pressed="${calOn(k)}" aria-label="${dmy(k)}" onclick="calTap(this)" ${RW.days[k] && !isRest(k) ? 'disabled' : ''}>${d}</button>`;
+    }
+    h += '</div></div>';
+  }
+  return h;
+}
+function calGo(step){ calYear += step; calDraw(); }
+function calDraw(){ document.getElementById('calY').textContent = calYear; document.getElementById('cal').innerHTML = calHTML(); calBar(); }
+function calTap(el){
+  const k = el.dataset.d;
+  if(k in calDiff) delete calDiff[k]; else calDiff[k] = !isRest(k);
+  el.className = calClass(k); el.setAttribute('aria-pressed', calOn(k)); calBar();
+}
+function calBar(){
+  const v = Object.values(calDiff), add = v.filter(Boolean).length, del = v.length - add;
+  document.getElementById('calMsg').textContent = !v.length ? bi('Chưa có thay đổi nào.', 'No changes yet.')
+    : bi('Chưa lưu: ', 'Not saved: ') + [add && bi(`thêm ${add} ngày nghỉ`, `${add} rest day(s) added`), del && bi(`bỏ ${del} ngày`, `${del} removed`)].filter(Boolean).join(', ');
+  document.getElementById('calSave').disabled = document.getElementById('calUndo').disabled = !v.length;
+}
+function calUndo(){ calDiff = {}; calDraw(); }
+function calSave(){
+  const ks = Object.keys(calDiff).sort(), add = ks.filter(k => calDiff[k] && !isRest(k) && !RW.days[k]), del = ks.filter(k => !calDiff[k] && isRest(k));
+  const before = RW.fund || 0;
+  addOff(add, false); del.forEach(delOff);
+  calDiff = {};
+  const diff = RW.fund - before;
+  devDone(bi(`🏖️ Đã lưu lịch nghỉ${diff ? `, quỹ ${signed(diff)}` : ''}.`, `🏖️ Rest days saved${diff ? `, fund ${signed(diff)}` : ''}.`));
+}
+// Bỏ ngày nghỉ: tính lại tiền phạt đã hoàn, hoặc trả lại tiền bé đã mua ngày đó.
+function delOff(k){
+  const x = RW.off[k];
   delete RW.off[k];
   if(x.back){ RW.pen = RW.pen || {}; RW.pen[k] = -x.back; fundAdd(-x.back, 'refund', k, `🛠️ Bỏ ngày nghỉ ${dmy(k)}, tính lại tiền phạt`, `🛠️ Rest day ${dmy(k)} removed, penalty applied again`); }
-  devDone(bi(`Đã bỏ ngày nghỉ ${dmy(k)}.`, `Rest day ${dmy(k)} removed.`));
+  if(x.buy) fundAdd(x.buy, 'refund', k, `🛠️ Hủy mua lại chuỗi ngày ${dmy(k)}`, `🛠️ Buy-back of ${dmy(k)} cancelled`);
+}
+function closeDev(){
+  if(!Object.keys(calDiff).length){ renderSettings(); return; }
+  ask(bi('Lịch nghỉ có thay đổi chưa lưu. Thoát mà không lưu?', 'The rest-day calendar has unsaved changes. Leave without saving?'), bi('Thoát, không lưu', 'Leave without saving'), 'red', () => { calDiff = {}; renderSettings(); });
 }
 function renderDev(){
-  const s = rstreak(), fund = RW.fund || 0, g = lostStreak(), k = dayKey();
-  const offs = Object.keys(RW.off).sort().reverse();
+  const s = rstreak(), fund = RW.fund || 0, g = lostStreak();
   const range = g ? (g.missed.length > 1 ? `${dmy(g.missed[g.missed.length - 1])} – ${dmy(g.missed[0])}` : dmy(g.missed[0])) : '';
   document.getElementById('settings').innerHTML = `
-    <div class="shead"><button class="x" onclick="renderSettings()" aria-label="${esc(bi('Đóng và khóa lại', 'Close and lock'))}">✕</button>🛠️ ${esc(bi('Chế độ người phát triển', 'Developer mode'))}</div>
-    <div class="sbody">
+    <div class="shead"><button class="x" onclick="closeDev()" aria-label="${esc(bi('Đóng và khóa lại', 'Close and lock'))}">✕</button>🛠️ ${esc(bi('Chế độ người phát triển', 'Developer mode'))}</div>
+    <div class="sbody wide">
       ${SET.pinH ? '' : `<div class="qwarn">${esc(bi('⚠️ Đang dùng mật khẩu mặc định 123456. Hãy đổi trong Cài đặt → Bố mẹ để bé không tự vào đây.', '⚠️ Still using the default password 123456. Change it in Settings → Parents so kids cannot get in.'))}</div>`}
       <section class="card dev"><h3>💔 ${esc(bi('Khôi phục chuỗi bị mất', 'Restore a lost streak'))}</h3>
         ${g ? `<p>${esc(bi(`Chuỗi ${g.len} ngày bị mất vì bỏ lỡ ${range}. Khôi phục: chuỗi thành ${g.total} ngày${g.back ? `, hoàn lại ${money(g.back)} tiền phạt` : ''}. Ngày bỏ lỡ không cộng thêm vào chuỗi.`, `The ${g.len}-day streak was lost on ${range}. Restoring makes it ${g.total} days${g.back ? ` and refunds ${money(g.back)}` : ''}. Missed days do not add to the streak.`))}</p>
@@ -3688,15 +3756,42 @@ function renderDev(){
         <div class="derr" id="dvFundE" role="alert"></div>
       </section>
       <section class="card dev"><h3>🏖️ ${esc(bi('Ngày nghỉ', 'Rest days'))}</h3>
-        <p>${esc(bi('Ngày nghỉ không phải học: không mất chuỗi, không bị trừ tiền. Chọn được cả ngày đã qua và ngày sắp tới.', 'No study needed on rest days: the streak is kept and no money is lost. Past and future dates both work.'))}</p>
-        <div class="drow"><label>${esc(bi('Từ ngày', 'From'))}<input id="dvFrom" type="date" value="${k}"></label>
-          <label>${esc(bi('Đến ngày', 'To'))}<input id="dvTo" type="date" value=""></label>
-          <button class="btn" onclick="devAddOff()">${esc(bi('Đặt ngày nghỉ', 'Set rest days'))}</button></div>
-        <div class="derr" id="dvOffE" role="alert"></div>
-        ${offs.map(d => `<div class="doff"><span>${RW.off[d].fix ? '🔥' : RW.off[d].grace ? '🛡️' : '🏖️'} ${dmy(d)}${RW.off[d].grace ? ` · ${esc(bi('bỏ lỡ, chưa mất chuỗi', 'missed, streak kept'))}` : RW.off[d].fix ? ` · ${esc(bi('đã khôi phục', 'restored'))}` : d === k ? ` · ${esc(bi('hôm nay', 'today'))}` : ''}</span>${RW.off[d].grace ? '' : `<button class="btn ghost" onclick="devDelOff('${d}')">${esc(bi('Bỏ', 'Remove'))}</button>`}</div>`).join('')}
+        <p>${esc(bi('Chạm vào ngày để khoanh tròn: ngày đó được nghỉ, không mất chuỗi, không bị trừ tiền. Chạm lần nữa để bỏ. Xong thì bấm Lưu lịch nghỉ.', 'Tap a day to circle it: no study needed, the streak is kept and no money is lost. Tap again to clear it. Then press Save.'))}</p>
+        <div class="calhead"><button class="btn ghost" onclick="calGo(-1)" aria-label="${esc(bi('Năm trước', 'Previous year'))}">‹</button><b id="calY"></b><button class="btn ghost" onclick="calGo(1)" aria-label="${esc(bi('Năm sau', 'Next year'))}">›</button></div>
+        <div class="callg"><span><i class="cd rest">8</i>${esc(bi('Ngày nghỉ', 'Rest day'))}</span><span><i class="cd rest fix">8</i>${esc(bi('Đã khôi phục hoặc mua lại', 'Restored or bought back'))}</span><span><i class="cd done">8</i>${esc(bi('Đã học xong', 'Quests done'))}</span><span><i class="cd grace">8</i>${esc(bi('Bỏ lỡ, chưa mất chuỗi', 'Missed, streak kept'))}</span></div>
+        <div id="cal"></div>
+        <div class="calbar"><span id="calMsg" role="status"></span><button class="btn ghost" id="calUndo" onclick="calUndo()">${esc(bi('Hoàn tác', 'Undo'))}</button><button class="btn" id="calSave" onclick="calSave()">💾 ${esc(bi('Lưu lịch nghỉ', 'Save rest days'))}</button></div>
       </section>
     </div>`;
-  devMilesHint();
+  calDraw(); devMilesHint();
+}
+// Mua lại chuỗi: chỉ được trong đúng ngày hôm sau ngày bị mất chuỗi, trả bằng tiền trong quỹ.
+function buyable(){
+  const y = addDays(dayKey(), -1);
+  if(RW.days[y] || RW.off[y] || !(RW.pen || {})[y]) return null;
+  const len = streakAt(addDays(y, -1));
+  return len > 0 ? {day: y, len, total: len + rstreak(), ok: (RW.fund || 0) >= BUY_PRICE} : null;
+}
+function buyStreak(){
+  const b = buyable();
+  if(!b || !b.ok) return;
+  ask(bi(`Dùng ${money(BUY_PRICE)} trong quỹ để mua lại chuỗi ${b.len} ngày? Quỹ còn ${money(RW.fund - BUY_PRICE)}.`, `Spend ${money(BUY_PRICE)} from the fund to buy back your ${b.len}-day streak? ${money(RW.fund - BUY_PRICE)} will be left.`), bi('Mua lại chuỗi', 'Buy it back'), '', () => {
+    settleFund();
+    const x = buyable();   // kiểm tra lại: có thể vừa qua ngày mới khi đang mở hộp xác nhận
+    if(!x || !x.ok){ toast(bi('Không còn mua lại được chuỗi này nữa.', 'This streak can no longer be bought back.')); questView(); return; }
+    RW.off[x.day] = {back: 0, fix: true, buy: BUY_PRICE};
+    fundAdd(-BUY_PRICE, 'buy', x.day, `🛒 Mua lại chuỗi ${x.len} ngày (${dmy(x.day)})`, `🛒 Bought back ${x.len}-day streak (${dmy(x.day)})`);
+    saveRW(); beep(true); renderNav(); questView();
+    toast(bi(`🔥 Đã mua lại chuỗi: ${rstreak()} ngày!`, `🔥 Streak bought back: ${rstreak()} days!`));
+  });
+}
+function buyCard(){
+  const b = buyable();
+  if(!b) return '';
+  return `<div class="buyback"><b>🛒 ${esc(bi(`Mua lại chuỗi ${b.len} ngày`, `Buy back your ${b.len}-day streak`))}</b>
+    <span>${esc(b.ok ? bi(`Giá ${money(BUY_PRICE)}, trừ vào quỹ. Chỉ mua được trong hôm nay, sang ngày mai là hết hạn!`, `Costs ${money(BUY_PRICE)} from your fund. Today only, gone tomorrow!`)
+      : bi(`Giá ${money(BUY_PRICE)}, nhưng quỹ chỉ có ${money(RW.fund || 0)} nên chưa mua được. Hết hôm nay là hết hạn.`, `Costs ${money(BUY_PRICE)}, but the fund only has ${money(RW.fund || 0)}. The offer ends today.`))}</span>
+    <button class="cta orange" onclick="buyStreak()" ${b.ok ? '' : 'disabled'}>${esc(bi(`Mua lại với giá ${money(BUY_PRICE)}`, `Buy back for ${money(BUY_PRICE)}`))}</button></div>`;
 }
 function questGo(id){
   const q = questState().list.find(x => x.id === id);
@@ -3722,8 +3817,8 @@ function questView(){
     : bi(`Hoàn thành hết nhiệm vụ để cộng ${money(DAILY_REWARD)} vào quỹ nhé!`, `Finish every quest to add ${money(DAILY_REWARD)} to your fund!`);
   const lim = missLimit(s), used = missedRun(addDays(k, -1)), left = lim - used;   // còn bỏ lỡ được mấy ngày nữa thì mất chuỗi
   const warn = td || RW.off[k] ? ''
-    : s > 0 && left > 1 ? bi(`⚠️ Hôm nay chưa xong nhiệm vụ. ${used ? `${kid()[0].toUpperCase() + kid().slice(1)} đã bỏ lỡ ${used} ngày. ` : ''}Bỏ lỡ thêm ${left} ngày liền (tính cả hôm nay) là mất chuỗi ${s} ngày và quỹ bị trừ ${money(STREAK_LOSS)}!`, `⚠️ Today's quests aren't done. ${used ? `${used} day(s) already missed. ` : ''}Miss ${left} more days in a row (today included) and you lose your ${s}-day streak and ${money(STREAK_LOSS)}!`)
-    : s > 0 ? bi(`⚠️ Hôm nay chưa xong nhiệm vụ. Nếu bỏ lỡ, ${kid()} sẽ mất chuỗi ${s} ngày và quỹ bị trừ ${money(STREAK_LOSS)}!`, `⚠️ Today's quests aren't done. Miss today and you lose your ${s}-day streak and ${money(STREAK_LOSS)}!`)
+    : s > 0 && left > 1 ? bi(`⚠️ Hôm nay chưa xong nhiệm vụ. ${used ? `${kid()[0].toUpperCase() + kid().slice(1)} đã bỏ lỡ ${used} ngày. ` : ''}Bỏ lỡ thêm ${left} ngày liền (tính cả hôm nay) là mất chuỗi ${s} ngày và quỹ bị trừ ${money(lossFine(s))}!`, `⚠️ Today's quests aren't done. ${used ? `${used} day(s) already missed. ` : ''}Miss ${left} more days in a row (today included) and you lose your ${s}-day streak and ${money(lossFine(s))}!`)
+    : s > 0 ? bi(`⚠️ Hôm nay chưa xong nhiệm vụ. Nếu bỏ lỡ, ${kid()} sẽ mất chuỗi ${s} ngày và quỹ bị trừ ${money(lossFine(s))}!`, `⚠️ Today's quests aren't done. Miss today and you lose your ${s}-day streak and ${money(lossFine(s))}!`)
     : everLearned ? bi(`⚠️ Chuỗi đã mất. Hôm nay không học sẽ bị trừ ${money(IDLE_FINE)}. Học ngay để bắt đầu chuỗi mới!`, `⚠️ Streak lost. Skip today and lose ${money(IDLE_FINE)}. Study now to start a new streak!`)
     : '';
   const log = (RW.log || []).slice(-15).reverse();
@@ -3732,7 +3827,8 @@ function questView(){
     <div class="qsec">${esc(bi('Nhiệm vụ hàng ngày', 'Daily quests'))}</div>
     <p class="qsub">${esc(bi(`${st.n}/${st.list.length} hoàn thành`, `${st.n}/${st.list.length} complete`))}</p>
     ${warn ? `<div class="qwarn" role="alert">${esc(warn)}</div>` : ''}
-    ${!td && RW.off[k] ? `<div class="qrest">${esc(bi('🏖️ Hôm nay là ngày nghỉ, không học cũng không mất chuỗi. Nếu vẫn học xong nhiệm vụ thì vẫn được cộng thưởng và cộng chuỗi!', '🏖️ Today is a rest day, so your streak is safe. Finish the quests anyway and you still earn the reward and a streak day!'))}</div>` : ''}
+    ${buyCard()}
+    ${!td && RW.off[k] && !RW.off[k].grace ? `<div class="qrest">${esc(bi('🏖️ Hôm nay là ngày nghỉ, không học cũng không mất chuỗi. Nếu vẫn học xong nhiệm vụ thì vẫn được cộng thưởng và cộng chuỗi!', '🏖️ Today is a rest day, so your streak is safe. Finish the quests anyway and you still earn the reward and a streak day!'))}</div>` : ''}
     ${st.list.map(q => `<button class="qcard ${q.ok ? 'ok' : ''}" onclick="questGo('${q.id}')">
       <span class="qchip">${q.ok ? '✓' : esc(bi('Làm ngay', 'Go'))}</span>
       <span class="qi">${q.icon}</span>
@@ -3747,7 +3843,7 @@ function questView(){
     </div>
 
     <div class="qsec" style="margin-top:22px">${esc(bi('Chuỗi ngày liên tiếp', 'Streak'))} · ${s} ${esc(bi('ngày', 'days'))} 🔥</div>
-    <p class="qsub">${esc(bi(`Ngày nào cũng hoàn thành hết nhiệm vụ để nhận thưởng lớn. Bỏ lỡ một ngày: mất chuỗi và bị trừ ${money(STREAK_LOSS)}. Sau đó mỗi ngày không học bị trừ thêm ${money(IDLE_FINE)}. Chuỗi dài thì khó mất hơn: từ 1 tháng, bỏ lỡ 2 ngày liền mới mất; từ 3 tháng là 3 ngày; từ 1 năm là 5 ngày.`, `Finish every quest each day for big bonuses. Miss a day: the streak restarts and you lose ${money(STREAK_LOSS)}. After that, every day without study costs ${money(IDLE_FINE)}. Longer streaks are safer: from 1 month it takes 2 missed days in a row, from 3 months 3 days, from 1 year 5 days.`))}</p>
+    <p class="qsub">${esc(bi(`Ngày nào cũng hoàn thành hết nhiệm vụ để nhận thưởng lớn. Bỏ lỡ một ngày: mất chuỗi và bị trừ ${money(lossFine(0))}. Sau đó mỗi ngày không học bị trừ thêm ${money(IDLE_FINE)}. Chuỗi dài thì khó mất hơn: từ 1 tháng, bỏ lỡ 2 ngày liền mới mất; từ 3 tháng là 3 ngày; từ 1 năm là 5 ngày. Nhưng mất thì bị trừ nhiều hơn: ${money(lossFine(30))}, ${money(lossFine(90))} và ${money(lossFine(365))}.`, `Finish every quest each day for big bonuses. Miss a day: the streak restarts and you lose ${money(lossFine(0))}. After that, every day without study costs ${money(IDLE_FINE)}. Longer streaks are safer: from 1 month it takes 2 missed days in a row, from 3 months 3 days, from 1 year 5 days. But losing one costs more: ${money(lossFine(30))}, ${money(lossFine(90))} and ${money(lossFine(365))}.`))}</p>
     <div class="miles">${MILESTONES.map(m => {
       const got = gotMile(m.n), hit = got || s >= m.n, r = Math.min(s, m.n), left = m.n - r;
       return `<div class="mile"><div class="me">${m.icon}</div><b>${esc(bi(m.vi, m.en))}</b><div class="mv">+${money(m.amt)}</div>
@@ -3769,7 +3865,7 @@ function questView(){
     </div>
     ${log.length ? `<div class="qsec" style="margin-top:20px;font-size:14px">${esc(bi('Sổ quỹ (gần đây)', 'Fund history (recent)'))}</div>
       ${log.map(x => `<div class="pend ${x.amt >= 0 ? 'paid' : ''}"><span class="pt">${esc(bi(x.vi, x.en))}<small>${esc(new Date(x.ts).toLocaleDateString(SET.lang === 'en' ? 'en-GB' : 'vi-VN'))}</small></span><span class="pa ${x.amt < 0 ? 'neg' : ''}">${x.kind === 'withdraw' ? esc(money(-x.amt)) : esc(signed(x.amt))}</span></div>`).join('')}` : ''}
-    <p class="tag center" style="margin:22px 0 8px">${esc(bi(`Mỗi ngày xong hết nhiệm vụ: +${money(DAILY_REWARD)}. Thưởng chuỗi, mỗi mốc chỉ nhận 1 lần: 10 ngày +200.000đ · 1 tháng +500.000đ · 3 tháng +1.000.000đ · 6 tháng +1.500.000đ · 1 năm +2.000.000đ. Sau 1 năm: duy trì mỗi ngày +2.000đ, cộng dồn nhận mỗi 10 ngày. Mất chuỗi: −${money(STREAK_LOSS)}, sau đó mỗi ngày không học: −${money(IDLE_FINE)}. Tiền tích vào quỹ, ${DAD} xác nhận khi lĩnh thì quỹ về 0.`, `All quests done each day: +${money(DAILY_REWARD)}. Streak bonuses, each once only: 10 days +200,000đ · 1 month +500,000đ · 3 months +1,000,000đ · 6 months +1,500,000đ · 1 year +2,000,000đ. After 1 year: +2,000đ per day kept, paid every 10 days. Losing a streak: −${money(STREAK_LOSS)}, then −${money(IDLE_FINE)} per day without study. Money builds up in the fund; when parents confirm a cash-out it resets to 0.`))}</p>`;
+    <p class="tag center" style="margin:22px 0 8px">${esc(bi(`Mỗi ngày xong hết nhiệm vụ: +${money(DAILY_REWARD)}. Thưởng chuỗi, mỗi mốc chỉ nhận 1 lần: 10 ngày +200.000đ · 1 tháng +500.000đ · 3 tháng +1.000.000đ · 6 tháng +1.500.000đ · 1 năm +2.000.000đ. Sau 1 năm: duy trì mỗi ngày +2.000đ, cộng dồn nhận mỗi 10 ngày. Mất chuỗi: −${money(lossFine(0))} (từ 1 tháng −${money(lossFine(30))}, từ 3 tháng −${money(lossFine(90))}, từ 1 năm −${money(lossFine(365))}), có thể mua lại chuỗi với giá ${money(BUY_PRICE)} trong ngày hôm sau. Sau đó mỗi ngày không học: −${money(IDLE_FINE)}. Tiền tích vào quỹ, ${DAD} xác nhận khi lĩnh thì quỹ về 0.`, `All quests done each day: +${money(DAILY_REWARD)}. Streak bonuses, each once only: 10 days +200,000đ · 1 month +500,000đ · 3 months +1,000,000đ · 6 months +1,500,000đ · 1 year +2,000,000đ. After 1 year: +2,000đ per day kept, paid every 10 days. Losing a streak: −${money(lossFine(0))} (from 1 month −${money(lossFine(30))}, 3 months −${money(lossFine(90))}, 1 year −${money(lossFine(365))}); it can be bought back for ${money(BUY_PRICE)} on the next day only. Then −${money(IDLE_FINE)} per day without study. Money builds up in the fund; when parents confirm a cash-out it resets to 0.`))}</p>`;
 }
 
 /* ================= MÀN HÌNH XE CHẠY + ĐẾM NGƯỢC 3-2-1 ================= */
@@ -5526,7 +5622,7 @@ async function downloadVerbTemplate(){
 
 
 // Phiên bản app: phải trùng với CACHE trong sw.js (mochi-vNN). Tăng cả hai mỗi lần sửa app.
-const APP_VERSION = 'v71', APP_DATE = '26/12/2026';
+const APP_VERSION = 'v72', APP_DATE = '26/12/2026';
 document.getElementById('verbadge').textContent = APP_VERSION;
 // Kiểm tra bản mới: hỏi sw.js trên mạng; nếu có bản mới thì xóa bộ nhớ đệm cũ và tải lại trang.
 async function checkUpdate(btn){
