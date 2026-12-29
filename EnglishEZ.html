@@ -221,6 +221,13 @@ input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]),se
 .pin{width:100%;font-size:26px!important;letter-spacing:.5em;text-align:center;margin:4px 0 6px!important}
 .pin.bad{--pico-border-color:var(--red);border-color:var(--red);animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.wdl{display:block;text-align:left;font-size:14px;color:var(--muted);margin:12px 0 4px}
+#wdAmt{width:100%;font-size:28px;font-weight:700;text-align:center;margin:0 0 8px}
+.wdq{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.wdq button{width:auto;margin:0;min-height:44px;padding:8px 14px;font-size:15px;font-weight:700;border-radius:999px;background:transparent;color:var(--dark);border:2px solid color-mix(in srgb,var(--main) 45%,transparent)}
+.wdq button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:#fff}
+.wdleft{font-size:15px;color:var(--muted);margin:10px 0 0;min-height:22px}
+.wdleft.bad{color:var(--red)}
 .perr{color:var(--red);min-height:22px;font-size:14px;margin-bottom:8px}
 input[type=range]{width:170px;margin:0}
 input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
@@ -418,11 +425,11 @@ input[type=color]{width:42px;height:34px;padding:2px;margin:0;border-radius:8px}
 
 /* ---------- Hộp thoại, bảng chọn, thông báo (kiểu modal Pico) ---------- */
 #modal,#sheet,#wpop{position:fixed;inset:0;display:none;background:rgba(0,0,0,.45)}
-#modal{z-index:30;align-items:center;justify-content:center;padding:20px}
+#modal{z-index:30;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
 #sheet{z-index:25;align-items:flex-end;justify-content:center}
 #wpop{z-index:28;align-items:flex-end;justify-content:center}
 #modal.open,#sheet.open,#wpop.open{display:flex}
-#modal .box{background:var(--card);border-radius:var(--r);padding:24px;max-width:420px;width:100%;text-align:center;box-shadow:var(--elev);animation:pop-in .2s ease-out}
+#modal .box{margin:auto;background:var(--card);border-radius:var(--r);padding:24px;max-width:420px;width:100%;text-align:center;box-shadow:var(--elev);animation:pop-in .2s ease-out}
 @keyframes pop-in{from{transform:scale(.95);opacity:0}}
 #modal .box p{font-size:17px;line-height:1.5;margin:0 0 18px}
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--pico-contrast-background,#181c25);color:var(--pico-contrast-inverse,#fff);padding:12px 20px;border-radius:var(--r);z-index:40;display:none;font-size:16px;max-width:90%;box-shadow:var(--elev)}
@@ -3412,7 +3419,7 @@ function closeSheet(){ document.getElementById('sheet').classList.remove('open')
    → mất chuỗi, quỹ bị trừ theo LOSS_FINE (dưới 1 tháng 50.000đ; từ 1 tháng 100.000đ; từ 3 tháng 200.000đ; từ 1 năm 500.000đ).
    Đúng ngày hôm sau ngày mất chuỗi có thể dùng BUY_PRICE trong quỹ để mua lại chuỗi (tiền phạt không hoàn lại). Các ngày bỏ lỡ trước đó không bị trừ tiền và không cộng vào chuỗi. Sau khi mất chuỗi, mỗi ngày tiếp theo
    không hoàn thành nhiệm vụ → −5.000đ/ngày. Quỹ có thể âm.
-   Lĩnh tiền: bố mẹ nhập mật khẩu → phát toàn bộ quỹ (khi quỹ > 0), quỹ về 0.
+   Lĩnh tiền: bố mẹ nhập số tiền (≤ quỹ, có nút Tất cả) và mật khẩu → trừ số đó, phần còn lại giữ trong quỹ.
    localStorage "mochi-vi-rewards": { days:{ "YYYY-MM-DD":{amt} }, bonus:[{id, day, n, amt}],
      fund:number, log:[{ts, day, amt, kind, vi, en}], pen:{ "YYYY-MM-DD": amt }, checked:"YYYY-MM-DD",
      off:{ "YYYY-MM-DD":{back, fix} } (ngày nghỉ; back = tiền phạt đã hoàn, fix = ngày được khôi phục chuỗi,
@@ -3570,13 +3577,15 @@ function changePin(){
     setTimeout(() => a.focus(), 60);
   }, 0), bi('Tiếp tục', 'Continue'));
 }
-function pinAsk(msg, onOk, okLabel){
-  document.getElementById('mtext').innerHTML = `<b style="font-size:20px">🔐 ${esc(bi(DAD[0].toUpperCase() + DAD.slice(1) + ' xác nhận', 'Parent confirms'))}</b><br>${esc(msg)}
+// extra (tùy chọn) = {html, check}: thêm ô nhập phía trên mật khẩu; check() trả về false thì chưa duyệt.
+function pinAsk(msg, onOk, okLabel, extra){
+  document.getElementById('mtext').innerHTML = `<b style="font-size:20px">🔐 ${esc(bi(DAD[0].toUpperCase() + DAD.slice(1) + ' xác nhận', 'Parent confirms'))}</b><br>${esc(msg)}${extra ? extra.html : ''}
     <input id="pin" class="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••••" aria-label="${esc(bi('Mật khẩu của bố', 'Dad\'s password'))}">
     <div class="perr" id="perr" role="alert"></div>`;
   document.getElementById('mbtns').innerHTML = `<button class="btn ghost" onclick="closeModal()">${esc(t('cancel'))}</button><button class="btn" id="mok" style="background:#ff9f0a">${esc(okLabel || bi('Duyệt thưởng', 'Approve'))}</button>`;
   const pin = document.getElementById('pin');
   const tryIt = () => {
+    if(extra && !extra.check()) return;
     if(pinOk(pin.value)){ closeModal(); onOk(); return; }
     pin.classList.remove('bad'); void pin.offsetWidth; pin.classList.add('bad');
     document.getElementById('perr').textContent = bi('Sai mật khẩu, thử lại nhé.', 'Wrong password, try again.');
@@ -3585,19 +3594,60 @@ function pinAsk(msg, onOk, okLabel){
   document.getElementById('mok').onclick = tryIt;
   pin.onkeydown = e => { if(e.key === 'Enter') tryIt(); };
   document.getElementById('modal').classList.add('open');
-  setTimeout(() => pin.focus(), 60);
+  if(!extra) setTimeout(() => pin.focus(), 60);
 }
-// Lĩnh tiền: bố mẹ nhập mật khẩu, phát toàn bộ quỹ rồi quỹ về 0.
+// Lĩnh tiền: bố mẹ nhập số tiền muốn lĩnh (một phần hoặc tất cả) và mật khẩu; phần còn lại giữ trong quỹ.
+const WD_QUICK = [20000, 50000, 100000, 200000, 500000];
+function wdVal(){ return +document.getElementById('wdAmt').value.replace(/\D/g, ''); }
+function wdSet(n){
+  const el = document.getElementById('wdAmt');
+  el.value = n ? n.toLocaleString('vi-VN') : '';
+  wdShow();
+}
+// Vừa gõ vừa chấm phần nghìn, giữ nguyên vị trí con trỏ.
+function wdType(el){
+  const right = el.value.slice(el.selectionStart).replace(/\D/g, '').length;
+  const n = +el.value.replace(/\D/g, '').slice(0, 10);
+  wdSet(n);
+  let p = el.value.length;
+  for(let c = right; p > 0 && c > 0; p--) if(/\d/.test(el.value[p - 1])) c--;
+  el.setSelectionRange(p, p);
+}
+function wdShow(){
+  const n = wdVal(), left = RW.fund - n, over = left < 0, el = document.getElementById('wdLeft');
+  el.classList.toggle('bad', over);
+  el.textContent = over ? bi(`Quỹ chỉ có ${money(RW.fund)}.`, `The fund only has ${money(RW.fund)}.`)
+    : bi(`Còn lại trong quỹ: ${money(left)}`, `Left in the fund: ${money(left)}`);
+  document.querySelectorAll('#modal .wdq button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === n));
+}
 function withdraw(){
   settleFund();
-  const amt = RW.fund;
-  if(!(amt > 0)) return;
-  pinAsk(bi(`Phát ${money(amt)} trong quỹ cho ${kid()}? Sau khi lĩnh, quỹ sẽ về 0.`, `Give ${money(amt)} from the fund to ${kid()}? The fund resets to 0.`), () => {
-    fundAdd(-amt, 'withdraw', dayKey(), '💵 Lĩnh tiền thưởng', '💵 Cashed out');
-    RW.fund = 0;
+  if(!(RW.fund > 0)) return;
+  const quick = WD_QUICK.filter(n => n < RW.fund);
+  const btn = (n, label) => `<button type="button" data-n="${n}" aria-pressed="false" onclick="wdSet(${n})">${esc(label)}</button>`;
+  pinAsk(bi(`Quỹ hiện có ${money(RW.fund)}. ${kid()[0].toUpperCase() + kid().slice(1)} muốn lĩnh bao nhiêu?`, `The fund has ${money(RW.fund)}. How much to cash out?`), () => {
+    const amt = wdVal();
+    fundAdd(-amt, 'withdraw', dayKey(), `💵 Lĩnh tiền thưởng (quỹ còn ${money(RW.fund - amt)})`, `💵 Cashed out (${money(RW.fund - amt)} left)`);
     saveRW(); beep(true); renderNav(); questView();
-    toast(bi(`🎉 ${kid()} đã lĩnh ${money(amt)} từ ${DAD}!`, `🎉 ${kid()} received ${money(amt)}!`));
-  }, bi('Lĩnh tiền', 'Cash out'));
+    toast(bi(`🎉 ${kid()} đã lĩnh ${money(amt)} từ ${DAD}! Quỹ còn ${money(RW.fund)}.`, `🎉 ${kid()} received ${money(amt)}! ${money(RW.fund)} left.`));
+  }, bi('Lĩnh tiền', 'Cash out'), {
+    html: `<label class="wdl" for="wdAmt">${esc(bi('Số tiền muốn lĩnh (đồng)', 'Amount to cash out (đ)'))}</label>
+      <input id="wdAmt" type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="0" oninput="wdType(this)" onkeydown="if(event.key === 'Enter') document.getElementById('pin').focus()">
+      <div class="wdq">${quick.map(n => btn(n, money(n))).join('')}${btn(RW.fund, bi('Tất cả', 'All'))}</div>
+      <div class="wdleft" id="wdLeft" aria-live="polite"></div>
+      <label class="wdl" for="pin">${esc(bi('Mật khẩu bố mẹ', 'Parent password'))}</label>`,
+    check(){
+      settleFund();   // hộp thoại có thể mở qua nửa đêm, quỹ vừa bị trừ
+      const n = wdVal(), err = document.getElementById('perr');
+      wdShow();
+      if(n > 0 && n <= RW.fund) return true;
+      err.textContent = n > 0 ? bi('Số tiền lĩnh lớn hơn số tiền trong quỹ.', 'That is more than the fund has.') : bi('Nhập số tiền muốn lĩnh.', 'Enter an amount to cash out.');
+      document.getElementById('wdAmt').focus(); beep(false);
+      return false;
+    }
+  });
+  wdShow();
+  setTimeout(() => document.getElementById('wdAmt').focus(), 60);
 }
 
 /* ================= CHẾ ĐỘ NGƯỜI PHÁT TRIỂN =================
@@ -3865,7 +3915,7 @@ function questView(){
     </div>
     ${log.length ? `<div class="qsec" style="margin-top:20px;font-size:14px">${esc(bi('Sổ quỹ (gần đây)', 'Fund history (recent)'))}</div>
       ${log.map(x => `<div class="pend ${x.amt >= 0 ? 'paid' : ''}"><span class="pt">${esc(bi(x.vi, x.en))}<small>${esc(new Date(x.ts).toLocaleDateString(SET.lang === 'en' ? 'en-GB' : 'vi-VN'))}</small></span><span class="pa ${x.amt < 0 ? 'neg' : ''}">${x.kind === 'withdraw' ? esc(money(-x.amt)) : esc(signed(x.amt))}</span></div>`).join('')}` : ''}
-    <p class="tag center" style="margin:22px 0 8px">${esc(bi(`Mỗi ngày xong hết nhiệm vụ: +${money(DAILY_REWARD)}. Thưởng chuỗi, mỗi mốc chỉ nhận 1 lần: 10 ngày +200.000đ · 1 tháng +500.000đ · 3 tháng +1.000.000đ · 6 tháng +1.500.000đ · 1 năm +2.000.000đ. Sau 1 năm: duy trì mỗi ngày +2.000đ, cộng dồn nhận mỗi 10 ngày. Mất chuỗi: −${money(lossFine(0))} (từ 1 tháng −${money(lossFine(30))}, từ 3 tháng −${money(lossFine(90))}, từ 1 năm −${money(lossFine(365))}), có thể mua lại chuỗi với giá ${money(BUY_PRICE)} trong ngày hôm sau. Sau đó mỗi ngày không học: −${money(IDLE_FINE)}. Tiền tích vào quỹ, ${DAD} xác nhận khi lĩnh thì quỹ về 0.`, `All quests done each day: +${money(DAILY_REWARD)}. Streak bonuses, each once only: 10 days +200,000đ · 1 month +500,000đ · 3 months +1,000,000đ · 6 months +1,500,000đ · 1 year +2,000,000đ. After 1 year: +2,000đ per day kept, paid every 10 days. Losing a streak: −${money(lossFine(0))} (from 1 month −${money(lossFine(30))}, 3 months −${money(lossFine(90))}, 1 year −${money(lossFine(365))}); it can be bought back for ${money(BUY_PRICE)} on the next day only. Then −${money(IDLE_FINE)} per day without study. Money builds up in the fund; when parents confirm a cash-out it resets to 0.`))}</p>`;
+    <p class="tag center" style="margin:22px 0 8px">${esc(bi(`Mỗi ngày xong hết nhiệm vụ: +${money(DAILY_REWARD)}. Thưởng chuỗi, mỗi mốc chỉ nhận 1 lần: 10 ngày +200.000đ · 1 tháng +500.000đ · 3 tháng +1.000.000đ · 6 tháng +1.500.000đ · 1 năm +2.000.000đ. Sau 1 năm: duy trì mỗi ngày +2.000đ, cộng dồn nhận mỗi 10 ngày. Mất chuỗi: −${money(lossFine(0))} (từ 1 tháng −${money(lossFine(30))}, từ 3 tháng −${money(lossFine(90))}, từ 1 năm −${money(lossFine(365))}), có thể mua lại chuỗi với giá ${money(BUY_PRICE)} trong ngày hôm sau. Sau đó mỗi ngày không học: −${money(IDLE_FINE)}. Tiền tích vào quỹ, muốn lĩnh bao nhiêu thì ${DAD} nhập số tiền và xác nhận, phần còn lại vẫn giữ trong quỹ.`, `All quests done each day: +${money(DAILY_REWARD)}. Streak bonuses, each once only: 10 days +200,000đ · 1 month +500,000đ · 3 months +1,000,000đ · 6 months +1,500,000đ · 1 year +2,000,000đ. After 1 year: +2,000đ per day kept, paid every 10 days. Losing a streak: −${money(lossFine(0))} (from 1 month −${money(lossFine(30))}, 3 months −${money(lossFine(90))}, 1 year −${money(lossFine(365))}); it can be bought back for ${money(BUY_PRICE)} on the next day only. Then −${money(IDLE_FINE)} per day without study. Money builds up in the fund; parents enter how much to cash out and confirm, the rest stays in the fund.`))}</p>`;
 }
 
 /* ================= MÀN HÌNH XE CHẠY + ĐẾM NGƯỢC 3-2-1 ================= */
@@ -5622,7 +5672,7 @@ async function downloadVerbTemplate(){
 
 
 // Phiên bản app: phải trùng với CACHE trong sw.js (mochi-vNN). Tăng cả hai mỗi lần sửa app.
-const APP_VERSION = 'v72', APP_DATE = '26/12/2026';
+const APP_VERSION = 'v73', APP_DATE = '29/12/2026';
 document.getElementById('verbadge').textContent = APP_VERSION;
 // Kiểm tra bản mới: hỏi sw.js trên mạng; nếu có bản mới thì xóa bộ nhớ đệm cũ và tải lại trang.
 async function checkUpdate(btn){
