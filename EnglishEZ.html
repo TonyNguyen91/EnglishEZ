@@ -4034,13 +4034,25 @@ function endRide(){
    Không cộng vào giới hạn 100 từ/ngày của phần Ôn tập, để trò chơi không làm khoá phần ôn chính.
    DAY[ngày]: fgame = số từ đã ôn bằng trò chơi, fquest = số từ đã cộng vào nhiệm vụ (≤ 10).
    localStorage "mochi-vi-fruit": { best, mute } */
+/* Mỗi từ chỉ được ôn bằng trò chơi MỘT lần duy nhất (tính chung mọi trò chơi); các lần sau ôn theo cách truyền thống.
+   localStorage "mochi-vi-gamed": { "<khoá từ>": "ngày đã ôn bằng trò chơi" }. Trò chơi ôn từ mới thêm sau này cũng phải
+   lọc từ bằng gameFresh() và ghi lại bằng gameMark(). */
+const GAMEDKEY = 'mochi-vi-gamed';
+let GAMED = fixObj(load(GAMEDKEY, {}));
+function gameFresh(wd){ return !GAMED[wd.k]; }
+function gameMark(wd){ GAMED[wd.k] = dayKey(); store(GAMEDKEY, GAMED); }
+function gameEmptyMsg(any){
+  return any ? bi('Các từ đã học đều đã ôn bằng trò chơi 1 lần rồi. Khi từ đến giờ ôn, con ôn bằng nút "Ôn tập ngay", hoặc học thêm từ mới để chơi nhé!', 'Every learned word has had its one game review. Use the normal review when words are due, or learn new words to play again!')
+    : bi('Học vài từ mới rồi vào chơi nhé! Trò chơi dùng các từ đã học.', 'Learn some words first! The game uses words you have learned.');
+}
+function gameOnceMsg(){ return bi('Mỗi từ chỉ được ôn bằng trò chơi 1 lần. Những lần sau con ôn ở phần Ôn tập nhé.', 'Each word can be reviewed in a game only once. After that, use the normal review.'); }
 const FKEY = 'mochi-vi-fruit', FRUIT_QUEST = 10, FG_HEARTS = 3, FG_START = .88;
 const FRUITS = ['🍎','🍊','🍌','🍉','🍓','🍇','🍐','🍑','🥭','🍍','🍒','🥝'];
 let FG = null, FGS = fixObj(load(FKEY, {}));
 function saveFGS(){ store(FKEY, FGS); }
 function fgFold(c){ return c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
 function fgNeed(c){ return /^[a-z]$/.test(fgFold(c)); }
-function fgPool(){ return learned().filter(wd => { const n = [...wd.w].filter(fgNeed).length; return n >= 1 && n <= 22; }); }
+function fgPool(){ return learned().filter(wd => { if(!gameFresh(wd)) return false; const n = [...wd.w].filter(fgNeed).length; return n >= 1 && n <= 22; }); }
 function fgQuestDone(){ return Math.min(FRUIT_QUEST, today().fquest || 0); }
 function fgQuestLeft(){ return FRUIT_QUEST - fgQuestDone(); }
 function fgLater(fn, ms){ const g = FG; setTimeout(() => { if(FG && FG === g) fn(); }, ms); }
@@ -4050,7 +4062,7 @@ function fruitCard(){
   const n = fgPool().length, q = fgQuestDone();
   return `<button class="fgcard" onclick="openFruit()"><span class="fgi" aria-hidden="true">🍎</span>
     <span class="fgt"><b>${esc(bi('Trò chơi Ném hoa quả', 'Fruit Toss game'))}</b>
-      <small>${esc(bi(`Gõ đúng từ để ném hoa quả đẩy lùi quái vật · ôn ${n} từ đã học`, `Type the word to throw fruit at the monster · ${n} learned words`))}</small>
+      <small>${esc(bi(`Gõ đúng từ để ném hoa quả đẩy lùi quái vật · còn ${n} từ chưa ôn bằng trò chơi`, `Type the word to throw fruit at the monster · ${n} words left to play`))}</small>
       <small>${esc(bi(`Tính vào nhiệm vụ hôm nay: ${q}/${FRUIT_QUEST} từ${q >= FRUIT_QUEST ? ' ✅ (chơi tiếp vẫn được ôn)' : ''}`, `Counts toward today's quest: ${q}/${FRUIT_QUEST} words${q >= FRUIT_QUEST ? ' ✅ (keep playing to review)' : ''}`))}</small></span>
     <span class="fgp">${esc(bi('Chơi', 'Play'))} ›</span></button>`;
 }
@@ -4111,7 +4123,7 @@ const FG_MON = `<svg viewBox="0 0 140 150" aria-hidden="true">
 </svg>`;
 
 function openFruit(started){
-  if(!fgPool().length){ toast(bi('Học vài từ mới rồi vào chơi nhé! Trò chơi dùng các từ đã học.', 'Learn some words first! The game uses words you have learned.')); return; }
+  if(!fgPool().length){ toast(gameEmptyMsg(learned().length)); return; }
   if(FG) fgClose();
   const el = document.getElementById('fg');
   FG = {st:'intro', hearts:FG_HEARTS, score:0, n:0, nq:0, combo:0, mon:FG_START, tgt:FG_START, q:[], miss:[], last:0, fr:[], W:0, H:0,
@@ -4153,7 +4165,8 @@ function fgIntro(){
     <ul><li>${esc(bi('Gõ sai một chữ: quái vật tiến thêm một bước.', 'Wrong letter: the monster steps closer.'))}</li>
       <li>${esc(bi('Gõ đúng thật nhanh và đúng liên tiếp nhiều từ: ném nhiều quả hơn, quái vật bị đẩy xa hơn.', 'Type fast and get several in a row: more fruit, and the monster is pushed further back.'))}</li>
       <li>${esc(bi('Quái vật càng tới gần, các chữ cái càng hiện mờ ra để giúp bạn, sát người thì chỉ còn giấu 1 chữ.', 'The closer the monster gets, the more letters fade in to help you, until only one is hidden.'))}</li>
-      <li>${esc(bi(`Không nhớ thì quái vật chạm vào bạn: mất 1 tim. Hết ${FG_HEARTS} tim là thua.`, `If you can't remember, the monster reaches you and you lose a heart. Lose all ${FG_HEARTS} and the game ends.`))}</li></ul>
+      <li>${esc(bi(`Không nhớ thì quái vật chạm vào bạn: mất 1 tim. Hết ${FG_HEARTS} tim là thua.`, `If you can't remember, the monster reaches you and you lose a heart. Lose all ${FG_HEARTS} and the game ends.`))}</li>
+      <li>${esc(gameOnceMsg())}</li></ul>
     <p><b>${esc(left ? bi(`Hôm nay còn ${left} từ được tính vào nhiệm vụ ôn tập (tối đa ${FRUIT_QUEST} từ/ngày). Chơi tiếp sau đó vẫn được tính là đã ôn.`, `${left} more words today count toward the review quest (max ${FRUIT_QUEST}/day). After that, playing still counts as review.`)
       : bi(`Đã tính đủ ${FRUIT_QUEST} từ vào nhiệm vụ hôm nay. Chơi tiếp vẫn được tính là đã ôn tập nhé!`, `${FRUIT_QUEST} words already counted toward today's quest. Playing still counts as review!`))}</b></p>
     <div class="fgbtns"><button class="fgbtn" onclick="fgStart()">▶ ${esc(bi('Bắt đầu', 'Start'))}</button></div>`);
@@ -4294,7 +4307,7 @@ function fgRecord(ok){
   const wd = FG.wd;
   if(!ok){ applyAnswer(wd, false); if(!FG.miss.includes(wd)) FG.miss.push(wd); }
   else if(isDue(wd)) applyAnswer(wd, true);
-  FG.n++; bump('review'); bump('fgame');
+  gameMark(wd); FG.n++; bump('review'); bump('fgame');
   if(fgQuestLeft() > 0){
     bump('fquest'); bump('rvocab'); FG.nq++;
     if(!fgQuestLeft()) toast(bi(`🎯 Đã tính đủ ${FRUIT_QUEST} từ vào nhiệm vụ hôm nay. Chơi tiếp vẫn được ôn tập nhé!`, `🎯 ${FRUIT_QUEST} words counted toward today's quest. Keep playing to review more!`));
@@ -4452,8 +4465,9 @@ function fgOver(){
   fgBox(`<div class="big">${FG.hearts > 0 ? '🎉' : '💪'}</div><h2>${esc(FG.hearts > 0 ? bi('Giỏi lắm!', 'Well done!') : bi('Hết tim rồi!', 'Out of hearts!'))}</h2>
     <p>🏆 <b>${FG.score}</b> ${esc(bi('điểm', 'points'))}${rec && FG.score ? ` · <b>${esc(bi('Kỷ lục mới!', 'New record!'))}</b>` : ` · ${esc(bi('Kỷ lục', 'Best'))}: ${best}`}</p>
     <p>${esc(bi(`Đã ôn ${FG.n} từ, trong đó ${FG.nq} từ được tính vào nhiệm vụ hôm nay (${fgQuestDone()}/${FRUIT_QUEST}).`, `Reviewed ${FG.n} words, ${FG.nq} counted toward today's quest (${fgQuestDone()}/${FRUIT_QUEST}).`))}</p>
+    ${fgPool().length ? '' : `<p>${esc(gameEmptyMsg(true))}</p>`}
     ${miss.length ? `<p><b>${esc(bi('Từ cần ôn thêm:', 'Words to practise:'))}</b></p><ul lang="en">${miss.map(wd => `<li><b>${esc(wd.w)}</b> – <span lang="vi">${esc(wd.vi)}</span></li>`).join('')}</ul>` : ''}
-    <div class="fgbtns"><button class="fgbtn ghost" onclick="fgClose()">${esc(bi('Thoát', 'Exit'))}</button><button class="fgbtn" onclick="openFruit(true)">🔁 ${esc(bi('Chơi lại', 'Play again'))}</button></div>`);
+    <div class="fgbtns"><button class="fgbtn ghost" onclick="fgClose()">${esc(bi('Thoát', 'Exit'))}</button>${fgPool().length ? `<button class="fgbtn" onclick="openFruit(true)">🔁 ${esc(bi('Chơi tiếp từ khác', 'Play more words'))}</button>` : ''}</div>`);
 }
 function fgClose(){
   if(FG && FG.raf) cancelAnimationFrame(FG.raf);
@@ -4481,7 +4495,7 @@ document.addEventListener('visibilitychange', () => { if(document.hidden && FG &
 const GKEY_GOLD = 'mochi-vi-gold', GOLD_QUEST = 10, GM_HEARTS = 3;
 let GM = null, GMS = fixObj(load(GKEY_GOLD, {}));
 function saveGMS(){ store(GKEY_GOLD, GMS); }
-function gmPool(){ return learned().filter(wd => wd.w && wd.vi); }
+function gmPool(){ return learned().filter(wd => wd.w && wd.vi && gameFresh(wd)); }
 function gmQuestDone(){ return Math.min(GOLD_QUEST, today().gquest || 0); }
 function gmQuestLeft(){ return GOLD_QUEST - gmQuestDone(); }
 function gmLater(fn, ms){ const g = GM; setTimeout(() => { if(GM && GM === g) fn(); }, ms); }
@@ -4493,7 +4507,7 @@ function goldCard(){
   const n = gmPool().length, q = gmQuestDone();
   return `<button class="fgcard gmcard" onclick="openGold()"><span class="fgi" aria-hidden="true">⛏️</span>
     <span class="fgt"><b>${esc(bi('Trò chơi Đào vàng', 'Gold Digger game'))}</b>
-      <small>${esc(bi(`Thả móc câu trúng cục vàng có đáp án đúng · Anh ⇄ Việt · ôn ${n} từ đã học`, `Hook the gold with the right answer · English ⇄ Vietnamese · ${n} learned words`))}</small>
+      <small>${esc(bi(`Thả móc câu trúng cục vàng có đáp án đúng · Anh ⇄ Việt · còn ${n} từ chưa ôn bằng trò chơi`, `Hook the gold with the right answer · English ⇄ Vietnamese · ${n} words left to play`))}</small>
       <small>${esc(bi(`Tính vào nhiệm vụ hôm nay: ${q}/${GOLD_QUEST} từ${q >= GOLD_QUEST ? ' ✅ (chơi tiếp vẫn được ôn)' : ''}`, `Counts toward today's quest: ${q}/${GOLD_QUEST} words${q >= GOLD_QUEST ? ' ✅ (keep playing to review)' : ''}`))}</small></span>
     <span class="fgp">${esc(bi('Chơi', 'Play'))} ›</span></button>`;
 }
@@ -4514,7 +4528,7 @@ const GM_MAN = `<svg viewBox="0 0 150 90" aria-hidden="true">
 </svg>`;
 
 function openGold(started){
-  if(!gmPool().length){ toast(bi('Học vài từ mới rồi vào chơi nhé! Trò chơi dùng các từ đã học.', 'Learn some words first! The game uses words you have learned.')); return; }
+  if(!gmPool().length){ toast(gameEmptyMsg(learned().length)); return; }
   if(GM) gmClose();
   if(FG) fgClose();
   const el = document.getElementById('gm');
@@ -4563,7 +4577,8 @@ function gmIntro(){
     <p>${esc(bi('Mỗi cục vàng dưới đất ghi một đáp án. Đọc từ trên màn hình rồi thả móc câu trúng cục vàng có nghĩa đúng!', 'Each gold nugget shows an answer. Read the word at the top and hook the nugget with the right meaning!'))}</p>
     <ul><li>${esc(bi('Câu đảo chiều liên tục: Anh → Việt, rồi Việt → Anh.', 'Questions switch: English → Vietnamese, then Vietnamese → English.'))}</li>
       <li>${esc(bi('Chạm vào sân (hoặc nút ⬇ Thả móc, phím cách) đúng lúc móc chỉ vào cục vàng.', 'Tap the field (or ⬇ Drop hook, or Space) when the hook points at the nugget.'))}</li>
-      <li>${esc(bi(`Câu sai: cục vàng bị kéo lên rồi bay ra chỗ khác, mất 1 tim. Hết ${GM_HEARTS} tim là thua.`, `Wrong nugget: it flies off somewhere else and you lose a heart. Lose all ${GM_HEARTS} and the game ends.`))}</li></ul>
+      <li>${esc(bi(`Câu sai: cục vàng bị kéo lên rồi bay ra chỗ khác, mất 1 tim. Hết ${GM_HEARTS} tim là thua.`, `Wrong nugget: it flies off somewhere else and you lose a heart. Lose all ${GM_HEARTS} and the game ends.`))}</li>
+      <li>${esc(gameOnceMsg())}</li></ul>
     <p><b>${esc(left ? bi(`Hôm nay còn ${left} từ được tính vào nhiệm vụ ôn tập (tối đa ${GOLD_QUEST} từ/ngày). Chơi tiếp sau đó vẫn được tính là đã ôn.`, `${left} more words today count toward the review quest (max ${GOLD_QUEST}/day). After that, playing still counts as review.`)
       : bi(`Đã tính đủ ${GOLD_QUEST} từ vào nhiệm vụ hôm nay. Chơi tiếp vẫn được tính là đã ôn tập nhé!`, `${GOLD_QUEST} words already counted toward today's quest. Playing still counts as review!`))}</b></p>
     <div class="fgbtns"><button class="fgbtn" onclick="gmStart()">▶ ${esc(bi('Bắt đầu', 'Start'))}</button></div>`);
@@ -4621,7 +4636,7 @@ function gmLabel(wd){ return GM.dir === 0 ? gmCut(wd.vi, 34) : gmCut(wd.w, 24); 
 function gmDistract(wd, n){
   const seenW = new Set([gmNorm(wd.w)]), seenV = new Set([gmNorm(wd.vi)]), seenL = new Set([gmNorm(gmLabel(wd))]), out = [];
   const same = ALL.filter(x => x.m && wd.m && x.m === wd.m);
-  for(const src of [shuffle(gmPool()), shuffle(same), shuffle(ALL)]){
+  for(const src of [shuffle(learned()), shuffle(same), shuffle(ALL)]){
     for(const x of src){
       if(out.length >= n) return out;
       if(!x.w || !x.vi || x === wd) continue;
@@ -4727,7 +4742,7 @@ function gmRecord(ok){
   const wd = GM.wd;
   if(!ok){ applyAnswer(wd, false); if(!GM.miss.includes(wd)) GM.miss.push(wd); }
   else if(isDue(wd)) applyAnswer(wd, true);
-  GM.n++; bump('review'); bump('ggame');
+  gameMark(wd); GM.n++; bump('review'); bump('ggame');
   if(gmQuestLeft() > 0){
     bump('gquest'); bump('rvocab'); GM.nq++;
     if(!gmQuestLeft()) toast(bi(`🎯 Đã tính đủ ${GOLD_QUEST} từ vào nhiệm vụ hôm nay. Chơi tiếp vẫn được ôn tập nhé!`, `🎯 ${GOLD_QUEST} words counted toward today's quest. Keep playing to review more!`));
@@ -4860,8 +4875,9 @@ function gmOver(){
   gmBox(`<div class="big">${GM.hearts > 0 ? '🎉' : '💪'}</div><h2>${esc(GM.hearts > 0 ? bi('Giỏi lắm!', 'Well done!') : bi('Hết tim rồi!', 'Out of hearts!'))}</h2>
     <p>💰 <b>${GM.score}</b> ${esc(bi('điểm', 'points'))}${rec && GM.score ? ` · <b>${esc(bi('Kỷ lục mới!', 'New record!'))}</b>` : ` · ${esc(bi('Kỷ lục', 'Best'))}: ${best}`}</p>
     <p>${esc(bi(`Đã ôn ${GM.n} từ, trong đó ${GM.nq} từ được tính vào nhiệm vụ hôm nay (${gmQuestDone()}/${GOLD_QUEST}).`, `Reviewed ${GM.n} words, ${GM.nq} counted toward today's quest (${gmQuestDone()}/${GOLD_QUEST}).`))}</p>
+    ${gmPool().length ? '' : `<p>${esc(gameEmptyMsg(true))}</p>`}
     ${miss.length ? `<p><b>${esc(bi('Từ cần ôn thêm:', 'Words to practise:'))}</b></p><ul lang="en">${miss.map(wd => `<li><b>${esc(wd.w)}</b> – <span lang="vi">${esc(wd.vi)}</span></li>`).join('')}</ul>` : ''}
-    <div class="fgbtns"><button class="fgbtn ghost" onclick="gmClose()">${esc(bi('Thoát', 'Exit'))}</button><button class="fgbtn" onclick="openGold(true)">🔁 ${esc(bi('Chơi lại', 'Play again'))}</button></div>`);
+    <div class="fgbtns"><button class="fgbtn ghost" onclick="gmClose()">${esc(bi('Thoát', 'Exit'))}</button>${gmPool().length ? `<button class="fgbtn" onclick="openGold(true)">🔁 ${esc(bi('Chơi tiếp từ khác', 'Play more words'))}</button>` : ''}</div>`);
 }
 function gmClose(){
   if(GM && GM.raf) cancelAnimationFrame(GM.raf);
@@ -5048,7 +5064,7 @@ function onAvatar(inp){
 
 function askReset(){
   ask(t('c_reset'), t('del'), 'red', () => {
-    P = {}; DAY = {}; CUSTOM = []; GP = {}; SKIP = {}; XVI = {};
+    P = {}; DAY = {}; CUSTOM = []; GP = {}; SKIP = {}; XVI = {}; GAMED = {}; store(GAMEDKEY, GAMED);
     store(KEY, P); store(DKEY, DAY); store(CKEY, CUSTOM); store(GKEY, GP); saveSkip();
     buildAll(); renderSettings(); toast(t('reset_done'));
   });
@@ -5067,7 +5083,7 @@ function b64dec(b64){
 }
 async function exportProfile(){
   const data = {format:'mcmc', version:1, exportedAt: new Date().toISOString(),
-                profile: PROF, settings: SET, progress: P, days: DAY, custom: CUSTOM, skip: SKIP, mergedVi: XVI,
+                profile: PROF, settings: SET, progress: P, days: DAY, custom: CUSTOM, skip: SKIP, mergedVi: XVI, gamed: GAMED,
                 modules: USER_MODS.map(cleanModule), grammar: GRAM_USER.map(cleanGrammar), verbs: VUSER.map(cleanVerbs),
                 grammarProgress: GP, rewards: RW};   // kèm module đã nhập để máy khác học tiếp được
   const text = 'MCMC1\n' + b64enc(JSON.stringify(data));
@@ -5112,7 +5128,7 @@ function onImport(inp){
       PROF = fixPROF(d.profile);
       SET = fixSET(d.settings);
       if(!SET.pinH && keepPin) SET.pinH = keepPin;   // hồ sơ cũ chưa có mật khẩu → giữ mật khẩu bố mẹ trên máy này
-      P = fixP(d.progress); DAY = fixObj(d.days); CUSTOM = fixCUSTOM(d.custom); SKIP = fixObj(d.skip); XVI = fixXVI(d.mergedVi); saveSkip();
+      P = fixP(d.progress); DAY = fixObj(d.days); CUSTOM = fixCUSTOM(d.custom); SKIP = fixObj(d.skip); XVI = fixXVI(d.mergedVi); saveSkip(); GAMED = fixObj(d.gamed); store(GAMEDKEY, GAMED);
       store(PKEY, PROF); store(SKEY, SET); store(KEY, P); store(DKEY, DAY); store(CKEY, CUSTOM);
       GP = fixObj(d.grammarProgress); store(GKEY, GP);
       if(isObj(d.rewards)){ RW = fixRW(d.rewards); saveRW(); }
@@ -5672,7 +5688,7 @@ async function downloadVerbTemplate(){
 
 
 // Phiên bản app: phải trùng với CACHE trong sw.js (mochi-vNN). Tăng cả hai mỗi lần sửa app.
-const APP_VERSION = 'v73', APP_DATE = '29/12/2026';
+const APP_VERSION = 'v74', APP_DATE = '02/01/2027';
 document.getElementById('verbadge').textContent = APP_VERSION;
 // Kiểm tra bản mới: hỏi sw.js trên mạng; nếu có bản mới thì xóa bộ nhớ đệm cũ và tải lại trang.
 async function checkUpdate(btn){
